@@ -47,17 +47,16 @@ Run locally on your own machine (nothing is written to disk):
 node scripts/admin-setup.mjs
 ```
 
-1. Enter a passphrase of at least 20 characters and 4+ uncommon words twice (input is hidden).
-2. Scan the terminal QR code with your authenticator app (1Password, Apple Passwords, Google Authenticator, or Authy).
-3. Enter a live 6-digit code from the app to confirm enrolment before the script continues.
-4. Save the 10 single-use recovery codes (`XXXX-XXXX-XXXX-XXXX`) in your password manager immediately—they are printed once.
-5. Copy `ADMIN_PASSPHRASE_HASH`, `ADMIN_TOTP_SECRET`, and `ADMIN_SESSION_SECRET` into Vercel as Sensitive environment variables, and save the recovery-hash JSON array into KV (`banyansutra:recovery_hashes`).
+1. Type any password of at least 10 characters—or simply press **Enter** to auto-generate a strong, memorable password (save it in your password manager).
+2. Scan the QR code (or enter the manual setup key) in your authenticator app (Google Authenticator, Apple Passwords, 1Password, or Authy). You can test a 6-digit code right away or press Enter to skip.
+3. Copy the 3 printed values (`ADMIN_PASSPHRASE_HASH`, `ADMIN_TOTP_SECRET`, and `ADMIN_SESSION_SECRET`) into Vercel as Sensitive environment variables.
+4. *(Optional)* Run `node scripts/admin-setup.mjs --recovery` if you also want 10 single-use backup codes saved under `banyansutra:recovery_hashes` in KV.
 
 ---
 
 ## 4. Owner Pre-Launch Checklist
 
-- [ ] Run `node scripts/admin-setup.mjs` and configure all Sensitive Vercel env vars + KV recovery hashes (see `docs/ADMIN_OPERATIONS_GUIDE.md`).
+- [ ] Run `node scripts/admin-setup.mjs` and configure all Sensitive Vercel env vars (see `docs/ADMIN_OPERATIONS_GUIDE.md`).
 - [ ] Replace `https://[YOUR-DOMAIN]` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`).
 - [ ] Replace `/public/og-image.png` (1200×630) and `/public/images/hero-placeholder.jpg` (or upload real hero & advisor photos via `/admin`).
 - [ ] Review the clearly labeled ballpark cost estimates on `#cost`, and sign into `/admin` whenever ready to publish verified sources, dates, INR/USD exchange rate, and NABH/JCI partner hospital entries.
@@ -72,7 +71,7 @@ Full launch verification steps live in `docs/LAUNCH_CHECKLIST.md`.
 ## 5. How to Publish and Revert
 
 1. Visit `/admin` (never linked from the public homepage and marked `noindex`).
-2. Sign in with your passphrase and current 6-digit authenticator code (or a single-use recovery code).
+2. Sign in with your password and current 6-digit authenticator code (or a single-use recovery code if configured).
 3. Edit any tab and click **Save draft**. Sensitive edits (changing WhatsApp number, advisor photo, or FAQ) require a fresh 6-digit authenticator code.
 4. Open **Publish & history**, review the changed sections, enter a fresh 6-digit code, and confirm **Publish to live site**.
    - **Ballpark vs. sourced cost figures:** You can publish numeric ballpark ranges right away (they render on `#cost` clearly labeled as indicative ballpark estimates, with no placeholder strings shown). Whenever you add verified source names, non-future dates, and an INR/USD exchange rate (50–150), the homepage upgrades automatically to display full citations and FX details.
@@ -84,7 +83,7 @@ For a full tab-by-tab owner handbook, see `docs/ADMIN_OPERATIONS_GUIDE.md`.
 
 ---
 
-## 6. How to Rotate the Passphrase and TOTP Secret
+## 6. How to Rotate the Password or Authenticator Secret
 
 Run locally:
 
@@ -92,9 +91,8 @@ Run locally:
 node scripts/admin-rotate.mjs
 ```
 
-1. Enter your current `ADMIN_TOTP_SECRET` (hidden) and a live 6-digit code from your authenticator app.
-2. Choose to rotate the passphrase, the TOTP secret (with new QR code + confirmation code), or both.
-3. Update the printed Sensitive variable(s) manually in Vercel Project Settings, redeploy, and click **Sign out all sessions** in `/admin`.
+1. Choose to rotate the password, the authenticator secret, or both.
+2. Update the printed Sensitive variable(s) manually in Vercel Project Settings, redeploy, and click **Sign out all sessions** in `/admin`.
 
 ---
 

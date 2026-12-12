@@ -8,6 +8,7 @@ interface AdminLoginProps {
 
 export function AdminLogin({ onSignedIn }: AdminLoginProps) {
   const [passphrase, setPassphrase] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [useRecovery, setUseRecovery] = useState(false);
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -50,15 +51,24 @@ export function AdminLogin({ onSignedIn }: AdminLoginProps) {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
-            <label
-              htmlFor="admin-passphrase"
-              className="block text-[15px] font-medium text-[var(--ink)] mb-1.5"
-            >
-              Passphrase
-            </label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label
+                htmlFor="admin-passphrase"
+                className="block text-[15px] font-medium text-[var(--ink)]"
+              >
+                Password
+              </label>
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="text-[13px] font-medium text-[var(--green)] underline underline-offset-2 cursor-pointer"
+              >
+                {showPassword ? 'Hide' : 'Show'}
+              </button>
+            </div>
             <input
               id="admin-passphrase"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               value={passphrase}
               onChange={(e) => setPassphrase(e.target.value)}

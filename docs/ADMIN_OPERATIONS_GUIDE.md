@@ -45,16 +45,16 @@ banyansutra:recovery_hashes
 ```bash
 node scripts/admin-setup.mjs
 ```
-1. Enter a passphrase of at least 20 characters and 4+ uncommon words (twice; hidden input).
-2. Scan the QR code with your authenticator app (1Password, Apple Passwords, Google Authenticator, or Authy) and verify a live 6-digit code.
-3. Save the 10 single-use recovery codes (`XXXX-XXXX-XXXX-XXXX`) in your password manager—they are displayed once.
-4. Copy the three printed env vars into Vercel (Sensitive) and save the recovery-hash JSON into `banyansutra:recovery_hashes`.
+1. Type any password of at least 10 characters—or simply press **Enter** to auto-generate a strong, memorable password (save it in your password manager).
+2. Scan the QR code (or type the manual setup key) into your authenticator app (Google Authenticator, Apple Passwords, 1Password, or Authy). You can test a 6-digit code right away or press Enter to skip.
+3. Copy the three printed env vars (`ADMIN_PASSPHRASE_HASH`, `ADMIN_TOTP_SECRET`, `ADMIN_SESSION_SECRET`) into Vercel (marked **Sensitive**).
+4. *(Optional)* Run `node scripts/admin-setup.mjs --recovery` if you also want 10 single-use backup codes to store in KV (`banyansutra:recovery_hashes`).
 
-### Rotating Passphrase or TOTP Secret
+### Rotating Password or Authenticator Secret
 ```bash
 node scripts/admin-rotate.mjs
 ```
-Verify your current TOTP secret + live code, generate the new secret(s), update the Sensitive variable(s) in Vercel, redeploy, and click **Sign out all sessions** in `/admin`.
+Choose password, authenticator secret, or both, update the Sensitive variable(s) in Vercel, redeploy, and click **Sign out all sessions** in `/admin`.
 
 ### Emergency Lockout Recovery (Lost Authenticator & Recovery Codes)
 1. Sign into your **Vercel account** (protected by Vercel 2FA).
