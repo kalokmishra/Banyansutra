@@ -13,13 +13,13 @@
 
 ---
 
-### 1. Patient & Logistics Summary
+### 1. Case & Logistics Summary
 
-- **Patient Age / Gender:** `[Age / Gender]`
-- **Current Location / Nationality:** `[City, Country]`
+- **Age / Gender:** `[Age / Gender]`
+- **Writing From / Nationality:** `[City, Country]`
 - **Traveling Companions:** `[Solo / 1 Family Attendant / 2 Family Attendants]`
 - **Preferred Arrival Window:** `[Within 30 days / 1–3 months / Exploring]`
-- **Procedure Category:** `[Procedure Category]`
+- **Procedure:** `[Procedure]`
 - **Medical History / Medications:** `[Diabetes / Hypertension / Blood thinners / None reported]`
 - **Attached Clinical Records:** `[Secure link to MRI / X-Ray / CBCT / Echo / Lab Summary]`
 
@@ -29,11 +29,11 @@ So the family can compare written estimates side by side before booking flights,
 
 1. **Proposed Lead Surgeon:** Full name, fellowship/training credentials, and KMC/NMC registration number.
 2. **Proposed Clinical Protocol & Implant:** Surgical approach and FDA/CE-approved implant manufacturer & model.
-3. **Expected Stay Breakdown:** Inpatient nights (ward vs. ICU), room category (Private Single Room with companion bed), and estimated total days in Bengaluru before surgeon-issued fit-to-fly review.
+3. **Expected Stay Breakdown:** Inpatient nights (ward vs. ICU), room category (Private Single Room with companion bed), and estimated total days in Bengaluru before surgeon-issued travel clearance review coordinated by the hospital.
 4. **Written Estimate (USD & INR with FX basis):** Standard international walk-in billing rate (walk-in rate parity).
 5. **Explicit Inclusions & Exclusions:** What is covered vs. billed at actuals, including **per-day ICU contingency rate** and **extra ward night rate**.
 6. **15-Minute Surgeon Video Call Slots:** Two proposed time slots (IST) for a multi-party Zoom/WhatsApp call with the operating surgeon and family members abroad.
 
-### 3. Direct Payment Confirmation (No Patient Funds Handled)
+### 3. Direct Payment Confirmation (We Never Handle Patient Funds)
 
-All surgical deposits and discharge balances will be settled **directly by the patient or family at your Hospital International Billing Desk** via wire transfer or card. BanyanSutra does not receive or hold patient funds.
+All surgical deposits and discharge balances will be settled **directly by the family at your Hospital International Billing Desk** via wire transfer or card. BanyanSutra does not receive or hold patient funds.
