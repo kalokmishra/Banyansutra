@@ -20,7 +20,6 @@ export interface AdminContentPayload {
   published: SiteContent;
   history: PublishedVersionSummary[];
   auditLog: AuditEntry[];
-  recoveryCodesRemaining: number;
 }
 
 async function apiRequest<T>(
@@ -53,23 +52,14 @@ async function apiRequest<T>(
 }
 
 export function checkSession() {
-  return apiRequest<{ authenticated: boolean; recoveryCodesRemaining: number }>(
-    '/api/admin/session'
-  );
+  return apiRequest<{ authenticated: boolean }>('/api/admin/session');
 }
 
-export function loginAdmin(payload: {
-  passphrase: string;
-  totp?: string;
-  recoveryCode?: string;
-}) {
-  return apiRequest<{ ok?: boolean; recoveryCodesRemaining?: number; error?: string }>(
-    '/api/admin/login',
-    {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }
-  );
+export function loginAdmin(passcode: string) {
+  return apiRequest<{ ok?: boolean; error?: string }>('/api/admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ passcode }),
+  });
 }
 
 export function logoutAdmin() {
@@ -90,22 +80,21 @@ export function fetchAdminContent() {
   return apiRequest<AdminContentPayload & { error?: string }>('/api/admin/content');
 }
 
-export function saveAdminDraft(draft: SiteContent, totp?: string) {
+export function saveAdminDraft(draft: SiteContent) {
   return apiRequest<{
     ok?: boolean;
     draft?: SiteContent;
     changedKeys?: string[];
     error?: string;
     details?: string[];
-    requiresTotp?: boolean;
   }>('/api/admin/content', {
     method: 'PUT',
     isWrite: true,
-    body: JSON.stringify({ draft, totp: totp?.trim() || undefined }),
+    body: JSON.stringify({ draft }),
   });
 }
 
-export function publishAdminDraft(totp: string) {
+export function publishAdminDraft() {
   return apiRequest<{
     ok?: boolean;
     version?: PublishedVersionSummary;
@@ -115,11 +104,11 @@ export function publishAdminDraft(totp: string) {
   }>('/api/admin/publish', {
     method: 'POST',
     isWrite: true,
-    body: JSON.stringify({ totp: totp.trim() }),
+    body: JSON.stringify({}),
   });
 }
 
-export function revertAdminVersion(versionId: string, totp: string) {
+export function revertAdminVersion(versionId: string) {
   return apiRequest<{
     ok?: boolean;
     version?: PublishedVersionSummary;
@@ -128,7 +117,7 @@ export function revertAdminVersion(versionId: string, totp: string) {
   }>('/api/admin/revert', {
     method: 'POST',
     isWrite: true,
-    body: JSON.stringify({ versionId, totp: totp.trim() }),
+    body: JSON.stringify({ versionId }),
   });
 }
 
@@ -136,7 +125,6 @@ export function uploadAdminPhoto(payload: {
   slot: 'hero' | 'advisor';
   dataBase64: string;
   alt: string;
-  totp?: string;
 }) {
   return apiRequest<{
     ok?: boolean;
@@ -150,7 +138,7 @@ export function uploadAdminPhoto(payload: {
   });
 }
 
-export function removeAdminPhoto(slot: 'hero' | 'advisor', totp?: string) {
+export function removeAdminPhoto(slot: 'hero' | 'advisor') {
   return apiRequest<{
     ok?: boolean;
     photos?: SiteContent['photos'];
@@ -158,7 +146,7 @@ export function removeAdminPhoto(slot: 'hero' | 'advisor', totp?: string) {
   }>('/api/admin/photo', {
     method: 'DELETE',
     isWrite: true,
-    body: JSON.stringify({ slot, totp: totp?.trim() || undefined }),
+    body: JSON.stringify({ slot }),
   });
 }
 

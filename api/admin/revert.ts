@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
 import {
   appendAuditLog,
-  consumeTotpCode,
   requireAdminSession,
   requireWriteCsrfHeader,
 } from '../_lib/auth.js';
@@ -11,14 +10,13 @@ import { readJsonBody, sendJson, type ApiRequest, type ApiResponse } from '../_l
 
 const revertBodySchema = z.object({
   versionId: z.string().trim().min(1).max(80),
-  totp: z.string().trim().regex(/^\d{6}$/, 'Enter a current 6-digit authenticator code.'),
 });
 
 export async function handleRevert(
   req: ApiRequest,
   res: ApiResponse,
   kv: KeyValueStore,
-  opts?: { sessionSecret?: string; totpSecret?: string; deployHookUrl?: string }
+  opts?: { sessionSecret?: string; deployHookUrl?: string }
 ): Promise<void> {
   if (req.method !== 'POST') {
     sendJson(res, 405, { error: 'Method not allowed.' });
@@ -31,14 +29,7 @@ export async function handleRevert(
   const rawBody = await readJsonBody(req);
   const parsed = revertBodySchema.safeParse(rawBody ?? {});
   if (!parsed.success) {
-    sendJson(res, 400, { error: 'Version ID and a current 6-digit authenticator code are required.' });
-    return;
-  }
-
-  const totpSecret = opts?.totpSecret ?? process.env.ADMIN_TOTP_SECRET ?? '';
-  const totpOk = await consumeTotpCode(kv, parsed.data.totp, totpSecret);
-  if (!totpOk) {
-    sendJson(res, 403, { error: 'Authenticator code was not accepted.' });
+    sendJson(res, 400, { error: 'Version ID is required.' });
     return;
   }
 
@@ -51,7 +42,7 @@ export async function handleRevert(
 
   await appendAuditLog(kv, {
     action: 'revert',
-    factor: 'session+totp',
+    factor: 'session',
     ip: auth.ip,
     detail: `reverted to ${parsed.data.versionId}`,
   });

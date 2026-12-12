@@ -1,5 +1,5 @@
 import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
-import { getRecoveryCodesRemaining, requireAdminSession } from '../_lib/auth.js';
+import { requireAdminSession } from '../_lib/auth.js';
 import { sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.js';
 
 export async function handleSession(
@@ -15,11 +15,7 @@ export async function handleSession(
   const auth = await requireAdminSession(req, res, kv, sessionSecret);
   if (!auth) return;
 
-  const recoveryCodesRemaining = await getRecoveryCodesRemaining(kv);
-  sendJson(res, 200, {
-    authenticated: true,
-    recoveryCodesRemaining,
-  });
+  sendJson(res, 200, { authenticated: true });
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {

@@ -104,6 +104,35 @@ export async function verifyPassphrase(
   return validFormat && candidate.length > 0 && matched;
 }
 
+/**
+ * Timing-safe comparison for a server-configured ADMIN_PASSCODE environment secret.
+ * Hashes both sides with SHA-256 before timingSafeEqual so passcode length never leaks.
+ */
+export function verifyPlainPasscode(
+  candidate: string | undefined | null,
+  expected: string | undefined | null
+): boolean {
+  const rawCandidate = typeof candidate === 'string' ? candidate : '';
+  const rawExpected = typeof expected === 'string' ? expected : '';
+  const candidateDigest = crypto.createHash('sha256').update(rawCandidate, 'utf8').digest();
+  const expectedDigest = crypto.createHash('sha256').update(rawExpected, 'utf8').digest();
+  const matched = crypto.timingSafeEqual(candidateDigest, expectedDigest);
+  return rawExpected.length > 0 && rawCandidate.length > 0 && matched;
+}
+
+/**
+ * Derives a deterministic 256-bit HMAC session signing key from a server secret when
+ * ADMIN_SESSION_SECRET is not set separately.
+ */
+export function deriveSessionSecret(sourceSecret: string | undefined | null): string {
+  const clean = typeof sourceSecret === 'string' ? sourceSecret.trim() : '';
+  if (!clean) return '';
+  return crypto
+    .createHmac('sha256', 'banyansutra-admin-session-key-v1')
+    .update(clean, 'utf8')
+    .digest('base64');
+}
+
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 export function base32Decode(input: string): Buffer {

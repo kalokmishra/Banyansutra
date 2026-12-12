@@ -409,7 +409,6 @@ export function ContactTab({ draft, onChange }: TabProps) {
 
 export function PhotosTab({ draft, onChange }: TabProps) {
   const [status, setStatus] = useState('');
-  const [advisorTotp, setAdvisorTotp] = useState('');
   const [busySlot, setBusySlot] = useState<'hero' | 'advisor' | null>(null);
 
   const handleUpload = async (slot: 'hero' | 'advisor', e: ChangeEvent<HTMLInputElement>) => {
@@ -425,13 +424,11 @@ export function PhotosTab({ draft, onChange }: TabProps) {
         slot,
         dataBase64,
         alt: draft.photos[slot].alt,
-        totp: slot === 'advisor' ? advisorTotp : undefined,
       });
       if (!res.ok || !res.data.photos) {
         setStatus(res.data.error || 'Upload failed.');
       } else {
         onChange({ ...draft, photos: res.data.photos });
-        setAdvisorTotp('');
         setStatus(`${slot === 'hero' ? 'Hero' : 'Advisor'} photo uploaded to Vercel Blob.`);
       }
     } catch (err) {
@@ -445,12 +442,11 @@ export function PhotosTab({ draft, onChange }: TabProps) {
     setStatus('');
     setBusySlot(slot);
     try {
-      const res = await removeAdminPhoto(slot, slot === 'advisor' ? advisorTotp : undefined);
+      const res = await removeAdminPhoto(slot);
       if (!res.ok || !res.data.photos) {
         setStatus(res.data.error || 'Could not remove photo.');
       } else {
         onChange({ ...draft, photos: res.data.photos });
-        setAdvisorTotp('');
         setStatus('Reverted to neutral fallback.');
       }
     } finally {
@@ -476,22 +472,6 @@ export function PhotosTab({ draft, onChange }: TabProps) {
             <h3 className="font-serif text-[20px] font-medium text-[var(--green)]">
               {slot === 'hero' ? 'Hero image' : 'Advisor photo'}
             </h3>
-
-            {slot === 'advisor' && (
-              <div className="max-w-[260px]">
-                <label htmlFor="advisor-photo-totp" className={labelCls}>
-                  Fresh 6-digit code (required to change advisor photo)
-                </label>
-                <input
-                  id="advisor-photo-totp"
-                  type="text"
-                  inputMode="numeric"
-                  value={advisorTotp}
-                  onChange={(e) => setAdvisorTotp(e.target.value)}
-                  className={`${inputCls} font-mono`}
-                />
-              </div>
-            )}
 
             <div>
               <label htmlFor={`photo-alt-${slot}`} className={labelCls}>Alt text</label>

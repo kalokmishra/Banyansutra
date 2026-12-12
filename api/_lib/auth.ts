@@ -3,6 +3,7 @@ import type { KeyValueStore } from './kv.js';
 import {
   SESSION_COOKIE_NAME,
   buildSessionCookieHeader,
+  deriveSessionSecret,
   signSessionToken,
   verifyPassphrase,
   verifySessionToken,
@@ -54,9 +55,17 @@ export interface SessionRecord {
 export interface AuditLogEntry {
   timestamp: string;
   action: string;
-  factor: 'passphrase+totp' | 'passphrase+recovery' | 'session' | 'session+totp' | 'none';
+  factor: 'passcode' | 'passphrase+totp' | 'passphrase+recovery' | 'session' | 'session+totp' | 'none';
   ip: string;
   detail?: string;
+}
+
+export function resolveAdminSessionSecret(explicitSecret?: string): string {
+  if (explicitSecret && explicitSecret.trim()) return explicitSecret.trim();
+  if (process.env.ADMIN_SESSION_SECRET?.trim()) return process.env.ADMIN_SESSION_SECRET.trim();
+  const fallbackSource =
+    process.env.ADMIN_PASSCODE?.trim() || process.env.ADMIN_PASSPHRASE_HASH?.trim() || '';
+  return deriveSessionSecret(fallbackSource);
 }
 
 export async function isRateLimited(kv: KeyValueStore, ip: string): Promise<boolean> {
@@ -272,17 +281,18 @@ export async function requireAdminSession(
   req: ApiRequest,
   res: ApiResponse,
   kv: KeyValueStore,
-  sessionSecret: string = process.env.ADMIN_SESSION_SECRET || ''
+  sessionSecret?: string
 ): Promise<{ session: SessionRecord; ip: string } | null> {
   const ip = getClientIp(req);
-  if (!sessionSecret) {
+  const resolvedSecret = resolveAdminSessionSecret(sessionSecret);
+  if (!resolvedSecret) {
     sendJson(res, 401, { error: 'Unauthorized.' });
     return null;
   }
 
   const cookies = parseCookies(getHeader(req, 'cookie'));
   const token = cookies[SESSION_COOKIE_NAME];
-  const session = await validateSessionFromToken(kv, token, sessionSecret);
+  const session = await validateSessionFromToken(kv, token, resolvedSecret);
 
   if (!session) {
     sendJson(res, 401, { error: 'Unauthorized.' });

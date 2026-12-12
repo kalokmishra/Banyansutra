@@ -39,7 +39,7 @@ Typography on the BanyanSutra website (`Newsreader`, `Plus Jakarta Sans`, and `J
 
 ## 5. Admin Security Audit Logs (IP Retention)
 
-For our internal `/admin` dashboard, the security audit log records the timestamp, action, authentication factor used, and caller IP address. **IP addresses in admin audit logs are used only for security logging and are automatically deleted after 90 days.** Public visitors browsing the homepage are not logged in the admin audit trail.
+For our internal `/admin` dashboard, the security audit log records the timestamp, action, authentication method used, and caller IP address. **IP addresses in admin audit logs are used only for security logging and are automatically deleted after 90 days.** Public visitors browsing the homepage are not logged in the admin audit trail.
 
 ## 6. Inquiry Record Retention & Deletion Rights (India DPDP Act 2023 Aligned)
 

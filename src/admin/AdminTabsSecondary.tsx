@@ -378,8 +378,8 @@ interface PublishTabProps {
   published: SiteContent;
   history: PublishedVersionSummary[];
   auditLog: AuditEntry[];
-  onPublish: (totp: string) => Promise<void>;
-  onRevert: (versionId: string, totp: string) => Promise<void>;
+  onPublish: () => Promise<void>;
+  onRevert: (versionId: string) => Promise<void>;
   busy: boolean;
 }
 
@@ -404,7 +404,6 @@ export function PublishTab({
   onRevert,
   busy,
 }: PublishTabProps) {
-  const [totp, setTotp] = useState('');
   const [confirmMode, setConfirmMode] = useState<'none' | 'publish' | string>('none');
 
   const changedSections = DIFF_SECTIONS.filter(
@@ -436,20 +435,6 @@ export function PublishTab({
           </ul>
         )}
 
-        <div className="max-w-[260px]">
-          <label htmlFor="publish-totp" className={labelCls}>
-            Fresh 6-digit authenticator code
-          </label>
-          <input
-            id="publish-totp"
-            type="text"
-            inputMode="numeric"
-            value={totp}
-            onChange={(e) => setTotp(e.target.value)}
-            className={`${inputCls} font-mono`}
-          />
-        </div>
-
         {confirmMode === 'publish' ? (
           <div className="rounded-[12px] border border-[var(--sand)] bg-white p-4 space-y-3">
             <p className="text-[15px] font-medium text-[var(--ink)]">
@@ -460,9 +445,8 @@ export function PublishTab({
                 type="button"
                 disabled={busy}
                 onClick={async () => {
-                  await onPublish(totp);
+                  await onPublish();
                   setConfirmMode('none');
-                  setTotp('');
                 }}
                 className="min-h-[44px] px-5 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[14.5px] font-medium cursor-pointer"
               >
@@ -514,9 +498,8 @@ export function PublishTab({
                       type="button"
                       disabled={busy}
                       onClick={async () => {
-                        await onRevert(v.versionId, totp);
+                        await onRevert(v.versionId);
                         setConfirmMode('none');
-                        setTotp('');
                       }}
                       className="min-h-[44px] px-4 py-1.5 rounded-full bg-[var(--green)] text-white text-[13.5px] cursor-pointer"
                     >

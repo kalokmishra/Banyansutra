@@ -2,9 +2,7 @@ import { z } from 'zod';
 import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
 import {
   appendAuditLog,
-  consumeTotpCode,
   getAuditLog,
-  getRecoveryCodesRemaining,
   requireAdminSession,
   requireWriteCsrfHeader,
 } from '../_lib/auth.js';
@@ -20,33 +18,25 @@ import { readJsonBody, sendJson, type ApiRequest, type ApiResponse } from '../_l
 
 const updateDraftBodySchema = z.object({
   draft: siteContentSchema,
-  totp: z.string().max(16).optional(),
 });
 
 export async function handleContent(
   req: ApiRequest,
   res: ApiResponse,
   kv: KeyValueStore,
-  opts?: { sessionSecret?: string; totpSecret?: string }
+  opts?: { sessionSecret?: string }
 ): Promise<void> {
   const auth = await requireAdminSession(req, res, kv, opts?.sessionSecret);
   if (!auth) return;
 
   if (req.method === 'GET') {
-    const [draft, published, history, auditLog, recoveryCodesRemaining] = await Promise.all([
+    const [draft, published, history, auditLog] = await Promise.all([
       getDraftContent(kv),
       getPublishedContent(kv),
       getPublishedHistory(kv),
       getAuditLog(kv, 100),
-      getRecoveryCodesRemaining(kv),
     ]);
-    sendJson(res, 200, {
-      draft,
-      published,
-      history,
-      auditLog,
-      recoveryCodesRemaining,
-    });
+    sendJson(res, 200, { draft, published, history, auditLog });
     return;
   }
 
@@ -63,36 +53,12 @@ export async function handleContent(
     }
 
     const currentDraft = await getDraftContent(kv);
-    const nextDraft = parsed.data.draft;
-
-    // Sensitive edits require a fresh TOTP code: WhatsApp number, advisor photo, or FAQ
-    const whatsappChanged =
-      currentDraft.contact.whatsappNumber !== nextDraft.contact.whatsappNumber;
-    const advisorPhotoChanged =
-      JSON.stringify(currentDraft.photos.advisor) !== JSON.stringify(nextDraft.photos.advisor);
-    const faqChanged = JSON.stringify(currentDraft.faq) !== JSON.stringify(nextDraft.faq);
-
-    const requiresFreshTotp = whatsappChanged || advisorPhotoChanged || faqChanged;
-    if (requiresFreshTotp) {
-      const totpSecret = opts?.totpSecret ?? process.env.ADMIN_TOTP_SECRET ?? '';
-      const totpOk = parsed.data.totp
-        ? await consumeTotpCode(kv, parsed.data.totp, totpSecret)
-        : false;
-      if (!totpOk) {
-        sendJson(res, 403, {
-          error: 'A fresh six-digit authenticator code is required to change WhatsApp, advisor photo, or FAQ.',
-          requiresTotp: true,
-        });
-        return;
-      }
-    }
-
-    const saved = await saveDraftContent(kv, nextDraft);
+    const saved = await saveDraftContent(kv, parsed.data.draft);
     const changedKeys = computeChangedSections(currentDraft, saved);
 
     await appendAuditLog(kv, {
       action: 'save_draft',
-      factor: requiresFreshTotp ? 'session+totp' : 'session',
+      factor: 'session',
       ip: auth.ip,
       detail: changedKeys.length > 0 ? changedKeys.join(', ') : 'no diff',
     });

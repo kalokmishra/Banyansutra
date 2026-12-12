@@ -44,7 +44,6 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 
 export default function AdminApp() {
   const [authState, setAuthState] = useState<'loading' | 'unauthenticated' | 'authenticated'>('loading');
-  const [recoveryRemaining, setRecoveryRemaining] = useState<number>(10);
   const [activeTab, setActiveTab] = useState<TabKey>('cost');
 
   const [draft, setDraft] = useState<SiteContent | null>(null);
@@ -53,7 +52,6 @@ export default function AdminApp() {
   const [history, setHistory] = useState<PublishedVersionSummary[]>([]);
   const [auditLog, setAuditLog] = useState<AuditEntry[]>([]);
 
-  const [saveTotp, setSaveTotp] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -81,7 +79,6 @@ export default function AdminApp() {
       setPublished(res.data.published);
       setHistory(res.data.history ?? []);
       setAuditLog(res.data.auditLog ?? []);
-      setRecoveryRemaining(res.data.recoveryCodesRemaining ?? 0);
     } else {
       setErrorMessage(res.data.error || 'Could not load admin content.');
     }
@@ -91,7 +88,6 @@ export default function AdminApp() {
     checkSession()
       .then((res) => {
         if (res.ok && res.data.authenticated) {
-          setRecoveryRemaining(res.data.recoveryCodesRemaining ?? 0);
           setAuthState('authenticated');
           return loadContent();
         }
@@ -105,22 +101,13 @@ export default function AdminApp() {
     return JSON.stringify(draft) !== JSON.stringify(savedDraft);
   }, [draft, savedDraft]);
 
-  const needsTotpToSave = useMemo(() => {
-    if (!draft || !savedDraft) return false;
-    return (
-      draft.contact.whatsappNumber !== savedDraft.contact.whatsappNumber ||
-      JSON.stringify(draft.photos.advisor) !== JSON.stringify(savedDraft.photos.advisor) ||
-      JSON.stringify(draft.faq) !== JSON.stringify(savedDraft.faq)
-    );
-  }, [draft, savedDraft]);
-
   const handleSaveDraft = async () => {
     if (!draft) return;
     setBusy(true);
     setErrorMessage('');
     setStatusMessage('');
     try {
-      const res = await saveAdminDraft(draft, saveTotp);
+      const res = await saveAdminDraft(draft);
       if (res.status === 401) {
         setAuthState('unauthenticated');
         return;
@@ -132,7 +119,6 @@ export default function AdminApp() {
       } else {
         setDraft(res.data.draft);
         setSavedDraft(res.data.draft);
-        setSaveTotp('');
         setStatusMessage('Draft saved.');
         await loadContent();
       }
@@ -141,12 +127,12 @@ export default function AdminApp() {
     }
   };
 
-  const handlePublish = async (totp: string) => {
+  const handlePublish = async () => {
     setBusy(true);
     setErrorMessage('');
     setStatusMessage('');
     try {
-      const res = await publishAdminDraft(totp);
+      const res = await publishAdminDraft();
       if (res.status === 401) {
         setAuthState('unauthenticated');
         return;
@@ -166,12 +152,12 @@ export default function AdminApp() {
     }
   };
 
-  const handleRevert = async (versionId: string, totp: string) => {
+  const handleRevert = async (versionId: string) => {
     setBusy(true);
     setErrorMessage('');
     setStatusMessage('');
     try {
-      const res = await revertAdminVersion(versionId, totp);
+      const res = await revertAdminVersion(versionId);
       if (res.status === 401) {
         setAuthState('unauthenticated');
         return;
@@ -210,8 +196,7 @@ export default function AdminApp() {
   if (authState === 'unauthenticated') {
     return (
       <AdminLogin
-        onSignedIn={(remaining) => {
-          setRecoveryRemaining(remaining);
+        onSignedIn={() => {
           setAuthState('authenticated');
           loadContent();
         }}
@@ -255,15 +240,6 @@ export default function AdminApp() {
       </header>
 
       <main className="max-w-[1120px] mx-auto px-4 md:px-8 py-6 space-y-6">
-        {recoveryRemaining < 3 && (
-          <div
-            role="alert"
-            className="rounded-[16px] border border-[var(--accent)] bg-white p-4 text-[14.5px] text-[var(--accent-hover)] font-medium"
-          >
-            Warning: Only {recoveryRemaining} recovery code(s) remain. Generate fresh recovery codes soon.
-          </div>
-        )}
-
         <div aria-live="polite" className="space-y-1">
           {errorMessage && (
             <p role="alert" className="text-[14.5px] font-medium text-[var(--accent-hover)]">
@@ -328,25 +304,6 @@ export default function AdminApp() {
 
             {activeTab !== 'publish' && (
               <div className="pt-5 border-t border-[var(--sand)] flex flex-col sm:flex-row sm:items-end gap-4">
-                {needsTotpToSave && (
-                  <div className="max-w-[260px]">
-                    <label
-                      htmlFor="save-sensitive-totp"
-                      className="block text-[13.5px] font-medium text-[var(--ink)] mb-1"
-                    >
-                      Fresh 6-digit code (sensitive change)
-                    </label>
-                    <input
-                      id="save-sensitive-totp"
-                      type="text"
-                      inputMode="numeric"
-                      value={saveTotp}
-                      onChange={(e) => setSaveTotp(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-[10px] border border-[var(--sand)] bg-[var(--bg)] font-mono text-[15px]"
-                    />
-                  </div>
-                )}
-
                 <button
                   type="button"
                   disabled={busy || !hasUnsavedChanges}

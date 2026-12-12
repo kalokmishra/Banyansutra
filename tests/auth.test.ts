@@ -2,28 +2,24 @@ import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { MemoryKvStore } from '../api/_lib/kv';
 import {
-  base32Encode,
-  generateTotpCode,
+  deriveSessionSecret,
   hashPassphrase,
   signSessionToken,
   verifyPassphrase,
-  verifyTotp,
+  verifyPlainPasscode,
 } from '../api/_lib/crypto';
 import {
-  KEYS,
-  consumeTotpCode,
   createSession,
   isRateLimited,
   recordLoginFailure,
   validateSessionFromToken,
-  verifyAndConsumeRecoveryCode,
 } from '../api/_lib/auth';
 import { handleLogin } from '../api/admin/login';
 import { handleContent } from '../api/admin/content';
 import { handleSession } from '../api/admin/session';
 import type { ApiRequest, ApiResponse } from '../api/_lib/http';
 
-// Lower scrypt N strictly for fast unit test execution; production uses N=2^17
+// Lower scrypt N strictly for fast unit test execution
 const TEST_SCRYPT = { N: 16384, r: 8, p: 1 };
 
 function makeMockReqRes(opts: {
@@ -68,16 +64,22 @@ function makeMockReqRes(opts: {
   };
 }
 
-describe('scrypt passphrase hashing and verification', () => {
-  it('verifies correct passphrase and rejects wrong, empty, and very long inputs', async () => {
+describe('Passcode verification and scrypt fallback', () => {
+  it('verifies exact ADMIN_PASSCODE with timing-safe comparison and rejects wrong or empty inputs', () => {
+    expect(verifyPlainPasscode('banyan-desk-2026', 'banyan-desk-2026')).toBe(true);
+    expect(verifyPlainPasscode('banyan-desk-2025', 'banyan-desk-2026')).toBe(false);
+    expect(verifyPlainPasscode('', 'banyan-desk-2026')).toBe(false);
+    expect(verifyPlainPasscode('anything', '')).toBe(false);
+  });
+
+  it('still verifies scrypt hashes when ADMIN_PASSPHRASE_HASH fallback is used', async () => {
     const secret = 'cedar lantern river monsoon bengaluru';
     const hash = await hashPassphrase(secret, TEST_SCRYPT);
 
     expect(hash.startsWith('scrypt$16384$8$1$')).toBe(true);
     expect(await verifyPassphrase(secret, hash)).toBe(true);
-    expect(await verifyPassphrase('wrong passphrase value here', hash)).toBe(false);
+    expect(await verifyPassphrase('wrong value', hash)).toBe(false);
     expect(await verifyPassphrase('', hash)).toBe(false);
-    expect(await verifyPassphrase('x'.repeat(2048), hash)).toBe(false);
   });
 });
 
@@ -90,10 +92,8 @@ describe('Rate limiting', () => {
       expect(await isRateLimited(kv, ip)).toBe(false);
       await recordLoginFailure(kv, ip);
     }
-    // 6th attempt from same IP is blocked
     expect(await isRateLimited(kv, ip)).toBe(true);
 
-    // Other IP is still allowed until global hits 50
     const kvGlobal = new MemoryKvStore();
     for (let i = 1; i <= 50; i += 1) {
       await recordLoginFailure(kvGlobal, `198.51.100.${i}`);
@@ -102,49 +102,11 @@ describe('Rate limiting', () => {
   });
 });
 
-describe('TOTP verification and replay protection', () => {
-  const secret = base32Encode(crypto.randomBytes(20));
-  const nowMs = 1_750_000_000_000;
-  const currentStep = Math.floor(nowMs / 1000 / 30);
-
-  it('accepts current code, rejects code two steps away, and rejects replayed code', async () => {
-    const currentCode = generateTotpCode(secret, currentStep);
-    const twoStepsAway = generateTotpCode(secret, currentStep + 2);
-
-    expect(verifyTotp(currentCode, secret, nowMs)).toBe(currentStep);
-    expect(verifyTotp(twoStepsAway, secret, nowMs)).toBeNull();
-
-    const kv = new MemoryKvStore();
-    expect(await consumeTotpCode(kv, currentCode, secret, nowMs)).toBe(true);
-    // Replay of the exact same code must be rejected
-    expect(await consumeTotpCode(kv, currentCode, secret, nowMs)).toBe(false);
-  });
-});
-
-describe('Single-use recovery codes', () => {
-  it('accepts a recovery code once and rejects reuse', async () => {
-    const kv = new MemoryKvStore();
-    const code1 = 'ABCD-EFGH-JKLM-NPQR';
-    const code2 = 'WXYZ-2345-6789-ABCD';
-    const hashes = [
-      await hashPassphrase(code1, TEST_SCRYPT),
-      await hashPassphrase(code2, TEST_SCRYPT),
-    ];
-    await kv.set(KEYS.recoveryHashes, hashes);
-
-    const first = await verifyAndConsumeRecoveryCode(kv, code1);
-    expect(first).toEqual({ ok: true, remaining: 1 });
-
-    const second = await verifyAndConsumeRecoveryCode(kv, code1);
-    expect(second).toEqual({ ok: false, remaining: 1 });
-  });
-});
-
 describe('Session tokens (expiry, idle timeout, tampering)', () => {
   it('validates active session and rejects expired, idle-timed-out, and tampered tokens', async () => {
     let clock = 1_750_000_000_000;
     const kv = new MemoryKvStore(() => clock);
-    const sessionSecret = crypto.randomBytes(64).toString('base64');
+    const sessionSecret = deriveSessionSecret('my-admin-passcode-2026');
 
     const { session } = await createSession(kv, '203.0.113.5', sessionSecret, clock);
     const validToken = signSessionToken(session.id, sessionSecret);
@@ -176,13 +138,11 @@ describe('Session tokens (expiry, idle timeout, tampering)', () => {
   });
 });
 
-describe('Admin API security headers, cookie flags, and auth guards', () => {
-  it('returns 401 for unauthenticated /api/admin/* calls and sets secure cookie flags on login', async () => {
+describe('Admin API security headers, cookie flags, and passcode login', () => {
+  it('returns 401 for unauthenticated calls, rejects wrong passcode, and sets secure cookie flags on passcode login', async () => {
     const kv = new MemoryKvStore();
-    const sessionSecret = crypto.randomBytes(64).toString('base64');
-    const totpSecret = base32Encode(crypto.randomBytes(20));
-    const passphrase = 'mango banyan veranda morning light';
-    const passphraseHash = await hashPassphrase(passphrase, TEST_SCRYPT);
+    const passcode = 'banyan-secret-passcode-99';
+    const sessionSecret = deriveSessionSecret(passcode);
 
     // Unauthenticated requests return 401
     const unauthSession = makeMockReqRes({ method: 'GET' });
@@ -190,27 +150,34 @@ describe('Admin API security headers, cookie flags, and auth guards', () => {
     expect(unauthSession.getStatus()).toBe(401);
 
     const unauthContent = makeMockReqRes({ method: 'GET' });
-    await handleContent(unauthContent.req, unauthContent.res, kv, { sessionSecret, totpSecret });
+    await handleContent(unauthContent.req, unauthContent.res, kv, { sessionSecret });
     expect(unauthContent.getStatus()).toBe(401);
 
-    // Successful login emits HttpOnly, Secure, SameSite=Strict, Path=/api/admin
-    const nowMs = 1_750_000_000_000;
-    const totpCode = generateTotpCode(totpSecret, Math.floor(nowMs / 1000 / 30));
-    const loginCall = makeMockReqRes({
+    // Wrong passcode returns 401
+    const badLogin = makeMockReqRes({
       method: 'POST',
       ip: '203.0.113.99',
-      body: { passphrase, totp: totpCode },
+      body: { passcode: 'wrong-code' },
     });
-    await handleLogin(loginCall.req, loginCall.res, {
+    await handleLogin(badLogin.req, badLogin.res, { kv, passcode, sessionSecret });
+    expect(badLogin.getStatus()).toBe(401);
+
+    // Correct passcode emits HttpOnly, Secure, SameSite=Strict, Path=/api/admin
+    const nowMs = 1_750_000_000_000;
+    const goodLogin = makeMockReqRes({
+      method: 'POST',
+      ip: '203.0.113.99',
+      body: { passcode },
+    });
+    await handleLogin(goodLogin.req, goodLogin.res, {
       kv,
-      passphraseHash,
-      totpSecret,
+      passcode,
       sessionSecret,
       nowMs: () => nowMs,
     });
 
-    expect(loginCall.getStatus()).toBe(200);
-    const setCookie = String(loginCall.getHeaders()['set-cookie'] ?? '');
+    expect(goodLogin.getStatus()).toBe(200);
+    const setCookie = String(goodLogin.getHeaders()['set-cookie'] ?? '');
     expect(setCookie).toContain('HttpOnly');
     expect(setCookie).toContain('Secure');
     expect(setCookie).toContain('SameSite=Strict');

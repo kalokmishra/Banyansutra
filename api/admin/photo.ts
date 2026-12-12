@@ -5,7 +5,6 @@ import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
 import { inspectImageBuffer } from '../_lib/crypto.js';
 import {
   appendAuditLog,
-  consumeTotpCode,
   requireAdminSession,
   requireWriteCsrfHeader,
 } from '../_lib/auth.js';
@@ -19,19 +18,17 @@ const uploadPhotoSchema = z.object({
   slot: z.enum(['hero', 'advisor']),
   dataBase64: z.string().min(16),
   alt: z.string().trim().max(240),
-  totp: z.string().max(16).optional(),
 });
 
 const removePhotoSchema = z.object({
   slot: z.enum(['hero', 'advisor']),
-  totp: z.string().max(16).optional(),
 });
 
 export async function handlePhoto(
   req: ApiRequest,
   res: ApiResponse,
   kv: KeyValueStore,
-  opts?: { sessionSecret?: string; totpSecret?: string }
+  opts?: { sessionSecret?: string }
 ): Promise<void> {
   const auth = await requireAdminSession(req, res, kv, opts?.sessionSecret);
   if (!auth) return;
@@ -43,17 +40,6 @@ export async function handlePhoto(
     if (!parsed.success) {
       sendJson(res, 400, { error: 'Invalid photo slot.' });
       return;
-    }
-
-    if (parsed.data.slot === 'advisor') {
-      const totpSecret = opts?.totpSecret ?? process.env.ADMIN_TOTP_SECRET ?? '';
-      const ok = parsed.data.totp
-        ? await consumeTotpCode(kv, parsed.data.totp, totpSecret)
-        : false;
-      if (!ok) {
-        sendJson(res, 403, { error: 'A fresh six-digit authenticator code is required to change the advisor photo.' });
-        return;
-      }
     }
 
     const draft = await getDraftContent(kv);
@@ -70,7 +56,7 @@ export async function handlePhoto(
     await saveDraftContent(kv, nextDraft);
     await appendAuditLog(kv, {
       action: `photo_remove_${parsed.data.slot}`,
-      factor: parsed.data.slot === 'advisor' ? 'session+totp' : 'session',
+      factor: 'session',
       ip: auth.ip,
     });
 
@@ -88,17 +74,6 @@ export async function handlePhoto(
   if (!parsed.success) {
     sendJson(res, 400, { error: 'Invalid photo payload.' });
     return;
-  }
-
-  if (parsed.data.slot === 'advisor') {
-    const totpSecret = opts?.totpSecret ?? process.env.ADMIN_TOTP_SECRET ?? '';
-    const ok = parsed.data.totp
-      ? await consumeTotpCode(kv, parsed.data.totp, totpSecret)
-      : false;
-    if (!ok) {
-      sendJson(res, 403, { error: 'A fresh six-digit authenticator code is required to change the advisor photo.' });
-      return;
-    }
   }
 
   const strippedBase64 = parsed.data.dataBase64.replace(/^data:[^;]+;base64,/, '');
@@ -143,7 +118,7 @@ export async function handlePhoto(
   await saveDraftContent(kv, nextDraft);
   await appendAuditLog(kv, {
     action: `photo_upload_${parsed.data.slot}`,
-    factor: parsed.data.slot === 'advisor' ? 'session+totp' : 'session',
+    factor: 'session',
     ip: auth.ip,
   });
 

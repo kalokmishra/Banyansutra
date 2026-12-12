@@ -12,10 +12,10 @@
 - Wired `BanyanSutraLogoMark` to the new emblem across the header, footer, advisor fallback card, and `/admin` pages, and updated `index.html` favicon and `apple-touch-icon` to match.
 - Wired `StepIcon` and `JourneyAccentIcon` in `HowItWorksSection.tsx` so all three step cards and the post-decision travel note display the six matching line-art icons.
 
-### Two-Factor Admin Dashboard (`/admin`) & Expanded Public Homepage
-- Added password + TOTP two-factor `/admin` dashboard (never linked from the public homepage, `noindex` headers) backed by Vercel Serverless Functions (`/api/admin/*`), Node built-in `crypto` (scrypt `N=2^17` + HMAC-SHA256 signed cookies), single-use recovery codes, rate limiting, and 90-day IP-retained security audit logs.
+### Passcode-Protected Admin Dashboard (`/admin`) & Expanded Public Homepage
+- Simplified `/admin` authentication to a single `ADMIN_PASSCODE` Sensitive secret in Vercel (no authenticator app, QR code, or local setup script required), protected with timing-safe SHA-256 verification, rate limiting, `HttpOnly; Secure; SameSite=Strict` HMAC-signed session cookies, CSRF write headers, and 90-day IP-retained security audit logs.
 - Added Vercel KV / Upstash Redis content storage with 10-version publish history & rollback, Vercel Blob photo uploads, and build-time `scripts/fetch-content.mjs` + SSR prerendering (`scripts/prerender.mjs`).
-- Added CLI setup and rotation scripts (`scripts/admin-setup.mjs`, `scripts/admin-rotate.mjs`) and a Vitest suite (`tests/auth.test.ts`, `tests/content.test.ts`).
+- Added a Vitest test suite (`tests/auth.test.ts`, `tests/content.test.ts`).
 - Expanded the public homepage to seven focused sections (`#top`, `#how-it-works`, `#cost`, `#accreditation`, `#people`, `#faq`, `#start`):
   - `AccreditationSection.tsx`: Links directly to official NABH and JCI public verification lists and renders verified partner entries published via `/admin`.
   - `FaqSection.tsx`: Three expandable plain-language FAQs managed in `/admin`.

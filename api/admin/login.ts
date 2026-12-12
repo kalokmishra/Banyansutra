@@ -1,14 +1,12 @@
 import { z } from 'zod';
 import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
-import { verifyPassphrase } from '../_lib/crypto.js';
+import { verifyPassphrase, verifyPlainPasscode } from '../_lib/crypto.js';
 import {
   appendAuditLog,
-  consumeTotpCode,
   createSession,
-  getRecoveryCodesRemaining,
   isRateLimited,
   recordLoginFailure,
-  verifyAndConsumeRecoveryCode,
+  resolveAdminSessionSecret,
 } from '../_lib/auth.js';
 import {
   getClientIp,
@@ -19,20 +17,19 @@ import {
 } from '../_lib/http.js';
 
 const loginBodySchema = z.object({
-  passphrase: z.string().max(512).optional().default(''),
-  totp: z.string().max(16).optional(),
-  recoveryCode: z.string().max(64).optional(),
+  passcode: z.string().max(512).optional(),
+  passphrase: z.string().max(512).optional(),
 });
 
 export interface LoginDeps {
   kv: KeyValueStore;
-  passphraseHash: string;
-  totpSecret: string;
-  sessionSecret: string;
+  passcode?: string;
+  passphraseHash?: string;
+  sessionSecret?: string;
   nowMs?: () => number;
 }
 
-const GENERIC_ERROR = 'Sign-in failed.';
+const GENERIC_ERROR = 'Incorrect passcode.';
 
 export async function handleLogin(
   req: ApiRequest,
@@ -50,55 +47,44 @@ export async function handleLogin(
   // Rate limit checked BEFORE any credential check
   if (await isRateLimited(deps.kv, ip)) {
     await appendAuditLog(deps.kv, { action: 'login_blocked', factor: 'none', ip }, now);
-    sendJson(res, 429, { error: GENERIC_ERROR });
+    sendJson(res, 429, { error: 'Too many attempts. Please wait 15 minutes and try again.' });
     return;
   }
 
   const rawBody = await readJsonBody(req);
   const parsed = loginBodySchema.safeParse(rawBody ?? {});
-  const passphrase = parsed.success ? parsed.data.passphrase : '';
-  const totp = parsed.success ? parsed.data.totp?.trim() : undefined;
-  const recoveryCode = parsed.success ? parsed.data.recoveryCode?.trim() : undefined;
+  const candidate = parsed.success
+    ? (parsed.data.passcode ?? parsed.data.passphrase ?? '')
+    : '';
 
-  // Always execute scrypt so timing does not reveal which check failed
-  const passphraseOk = await verifyPassphrase(passphrase, deps.passphraseHash);
+  const configuredPasscode = deps.passcode ?? '';
+  const configuredHash = deps.passphraseHash ?? '';
 
-  let secondFactorOk = false;
-  let factorUsed: 'passphrase+totp' | 'passphrase+recovery' = 'passphrase+totp';
-
-  if (passphraseOk && deps.sessionSecret) {
-    if (totp) {
-      secondFactorOk = await consumeTotpCode(deps.kv, totp, deps.totpSecret, now);
-      factorUsed = 'passphrase+totp';
-    } else if (recoveryCode) {
-      const result = await verifyAndConsumeRecoveryCode(deps.kv, recoveryCode);
-      secondFactorOk = result.ok;
-      factorUsed = 'passphrase+recovery';
-    }
+  let passcodeOk = false;
+  if (configuredPasscode) {
+    passcodeOk = verifyPlainPasscode(candidate, configuredPasscode);
+  } else if (configuredHash) {
+    passcodeOk = await verifyPassphrase(candidate, configuredHash);
   }
 
-  if (!passphraseOk || !secondFactorOk) {
+  const sessionSecret = resolveAdminSessionSecret(deps.sessionSecret);
+
+  if (!passcodeOk || !sessionSecret) {
     await recordLoginFailure(deps.kv, ip);
     await appendAuditLog(deps.kv, { action: 'login_failed', factor: 'none', ip }, now);
     sendJson(res, 401, { error: GENERIC_ERROR });
     return;
   }
 
-  const { cookieHeader } = await createSession(deps.kv, ip, deps.sessionSecret, now);
-  const recoveryCodesRemaining = await getRecoveryCodesRemaining(deps.kv);
+  const { cookieHeader } = await createSession(deps.kv, ip, sessionSecret, now);
 
   await appendAuditLog(
     deps.kv,
-    { action: 'login_success', factor: factorUsed, ip },
+    { action: 'login_success', factor: 'passcode', ip },
     now
   );
 
-  sendJson(
-    res,
-    200,
-    { ok: true, recoveryCodesRemaining },
-    { 'Set-Cookie': cookieHeader }
-  );
+  sendJson(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader });
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
@@ -106,11 +92,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     const kv = getKvStore();
     await handleLogin(req, res, {
       kv,
+      passcode: process.env.ADMIN_PASSCODE || '',
       passphraseHash: process.env.ADMIN_PASSPHRASE_HASH || '',
-      totpSecret: process.env.ADMIN_TOTP_SECRET || '',
-      sessionSecret: process.env.ADMIN_SESSION_SECRET || '',
+      sessionSecret: resolveAdminSessionSecret(),
     });
   } catch {
-    sendJson(res, 500, { error: GENERIC_ERROR });
+    sendJson(res, 500, { error: 'Sign-in failed.' });
   }
 }
