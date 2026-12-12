@@ -1,0 +1,6 @@
+{
+  "name": "DeccanCare",
+  "description": "Bengaluru medical value and patient logistics desk for NRIs and international patients comparing direct hospital quotes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
