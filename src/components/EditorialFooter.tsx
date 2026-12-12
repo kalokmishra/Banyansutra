@@ -11,7 +11,7 @@ export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
     <footer className="border-t border-[var(--sand)] bg-[var(--bg)] pb-24 md:pb-12">
       <div className="max-w-[1120px] mx-auto px-5 md:px-8 pt-10 md:pt-12 space-y-6">
         <div className="flex items-center gap-3">
-          <BanyanSutraLogoMark className="w-8 h-8 shrink-0" />
+          <BanyanSutraLogoMark className="w-9 h-9 shrink-0" />
           <p className="font-serif text-[19px] font-medium text-[var(--ink)]">
             {siteConfig.brand.name} — {siteConfig.brand.subLabel}
           </p>

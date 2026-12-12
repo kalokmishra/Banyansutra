@@ -57,13 +57,15 @@ node scripts/admin-setup.mjs
 
 ## 4. Owner Pre-Launch Checklist
 
-- [ ] Run `node scripts/admin-setup.mjs` and configure all Sensitive Vercel env vars + KV recovery hashes.
+- [ ] Run `node scripts/admin-setup.mjs` and configure all Sensitive Vercel env vars + KV recovery hashes (see `docs/ADMIN_OPERATIONS_GUIDE.md`).
 - [ ] Replace `https://[YOUR-DOMAIN]` in `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`).
-- [ ] Replace placeholder `/public/og-image.png` (1200×630) and `/public/images/hero-placeholder.jpg` (or publish real photos via `/admin`).
-- [ ] Sign into `/admin` and publish real, sourced US and Bengaluru cost ranges, verified dates, FX rate/source/date, and verified NABH/JCI partner hospital entries.
+- [ ] Replace `/public/og-image.png` (1200×630) and `/public/images/hero-placeholder.jpg` (or upload real hero & advisor photos via `/admin`).
+- [ ] Review the clearly labeled ballpark cost estimates on `#cost`, and sign into `/admin` whenever ready to publish verified sources, dates, INR/USD exchange rate, and NABH/JCI partner hospital entries.
 - [ ] Test WhatsApp links (`+91 78146 81855`) on iOS, Android, and desktop.
 - [ ] Confirm inquiry record retention period (`[TO CONFIRM]`) in `docs/PRIVACY_AND_MEDICAL_DATA_POLICY.md` and `src/components/LegalDocumentModal.tsx`.
 - [ ] Review funding disclosure and non-clinical terms with legal counsel.
+
+Full launch verification steps live in `docs/LAUNCH_CHECKLIST.md`.
 
 ---
 
@@ -73,9 +75,12 @@ node scripts/admin-setup.mjs
 2. Sign in with your passphrase and current 6-digit authenticator code (or a single-use recovery code).
 3. Edit any tab and click **Save draft**. Sensitive edits (changing WhatsApp number, advisor photo, or FAQ) require a fresh 6-digit authenticator code.
 4. Open **Publish & history**, review the changed sections, enter a fresh 6-digit code, and confirm **Publish to live site**.
-   - Publishing validates that every cost figure has a source and non-future date, FX rate is 50–150 INR/USD, and every accreditation entry has a verified date.
+   - **Ballpark vs. sourced cost figures:** You can publish numeric ballpark ranges right away (they render on `#cost` clearly labeled as indicative ballpark estimates, with no placeholder strings shown). Whenever you add verified source names, non-future dates, and an INR/USD exchange rate (50–150), the homepage upgrades automatically to display full citations and FX details.
+   - Publishing blocks invalid ranges (`low > high`), out-of-range FX rates when provided, future dates, missing verified dates on accreditation entries, and placeholder WhatsApp numbers.
    - Once accepted, Vercel triggers `VERCEL_DEPLOY_HOOK_URL`, runs `scripts/fetch-content.mjs`, and prerenders the updated static HTML in about a minute.
 5. **To revert:** In **Publish & history**, pick any of the last 10 published versions, enter a fresh 6-digit code, and confirm **Revert**. This restores that version as published and triggers a fresh rebuild.
+
+For a full tab-by-tab owner handbook, see `docs/ADMIN_OPERATIONS_GUIDE.md`.
 
 ---
 

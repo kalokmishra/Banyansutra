@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   computeCostPercentageRange,
   getCostWarnings,
+  hasDisplayableCostNumbers,
   isPlaceholderWhatsApp,
   isValidPublishedCost,
   siteContentSchema,
@@ -97,9 +98,15 @@ describe('Cost percentage range calculation', () => {
     expect(res?.highPercent).toBe(13);
   });
 
-  it('hides the line when sources, dates, or figures are missing or placeholders', () => {
+  it('displays ballpark ratio when numbers exist without citations, and returns null when numbers are missing', () => {
+    expect(hasDisplayableCostNumbers(DEFAULT_CONTENT.cost)).toBe(true);
     expect(isValidPublishedCost(DEFAULT_CONTENT.cost)).toBe(false);
-    expect(computeCostPercentageRange(DEFAULT_CONTENT.cost)).toBeNull();
+    expect(computeCostPercentageRange(DEFAULT_CONTENT.cost)?.lowPercent).toBe(6);
+    expect(computeCostPercentageRange(DEFAULT_CONTENT.cost)?.highPercent).toBe(18);
+
+    const missingNumbers = { ...DEFAULT_CONTENT.cost, usLow: null, usHigh: null };
+    expect(hasDisplayableCostNumbers(missingNumbers)).toBe(false);
+    expect(computeCostPercentageRange(missingNumbers)).toBeNull();
   });
 });
 
@@ -108,6 +115,10 @@ describe('Zod schemas and publish validation', () => {
     const doc = makeValidPublishableContent();
     expect(siteContentSchema.safeParse(doc).success).toBe(true);
     expect(validateForPublish(doc)).toEqual({ valid: true, errors: [] });
+  });
+
+  it('allows publishing ballpark estimates without confirmed sources or FX rate', () => {
+    expect(validateForPublish(DEFAULT_CONTENT)).toEqual({ valid: true, errors: [] });
   });
 
   it('rejects low > high, non-integer dollars, and future dates', () => {
@@ -181,14 +192,15 @@ describe('WhatsApp link builder & build-time fallback', () => {
     );
   });
 
-  it('falls back to safe defaults hiding unsourced figures when store is unreachable', async () => {
+  it('falls back to safe ballpark defaults when store is unreachable', async () => {
     const { content, source } = await fetchPublishedContent({
       reader: async () => {
         throw new Error('ECONNREFUSED');
       },
     });
     expect(source).toBe('defaults');
+    expect(hasDisplayableCostNumbers(content.cost as SiteContent['cost'])).toBe(true);
     expect(isValidPublishedCost(content.cost as SiteContent['cost'])).toBe(false);
-    expect(computeCostPercentageRange(content.cost as SiteContent['cost'])).toBeNull();
+    expect(computeCostPercentageRange(content.cost as SiteContent['cost'])?.lowPercent).toBe(6);
   });
 });

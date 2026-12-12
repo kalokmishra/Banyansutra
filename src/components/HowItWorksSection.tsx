@@ -1,4 +1,4 @@
-import { StepIcon } from './BanyanSutraIcons';
+import { JourneyAccentIcon, StepIcon } from './BanyanSutraIcons';
 import { siteConfig } from '../config/siteConfig';
 
 export function HowItWorksSection() {
@@ -23,8 +23,8 @@ export function HowItWorksSection() {
               className="rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 flex flex-col gap-4"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="w-12 h-12 rounded-full bg-[var(--sand)]/45 border border-[var(--sand)] inline-flex items-center justify-center shrink-0">
-                  <StepIcon icon={step.icon} className="w-7 h-7" />
+                <span className="w-16 h-16 rounded-2xl bg-[var(--bg)] border border-[var(--sand)] inline-flex items-center justify-center shrink-0 p-2">
+                  <StepIcon icon={step.icon} className="w-full h-full" />
                 </span>
                 <span className="font-mono text-[13px] font-medium text-[var(--green)]">
                   {step.number}
@@ -42,9 +42,22 @@ export function HowItWorksSection() {
           ))}
         </ol>
 
-        <p className="mt-7 text-[15px] md:text-[16px] text-[var(--muted)]">
-          {siteConfig.howItWorks.afterNote}
-        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="inline-flex items-center gap-2.5 shrink-0" aria-hidden="true">
+            <span className="w-10 h-10 rounded-xl bg-white border border-[var(--sand)] inline-flex items-center justify-center p-1.5">
+              <JourneyAccentIcon icon="visa" className="w-full h-full" />
+            </span>
+            <span className="w-10 h-10 rounded-xl bg-white border border-[var(--sand)] inline-flex items-center justify-center p-1.5">
+              <JourneyAccentIcon icon="arrival" className="w-full h-full" />
+            </span>
+            <span className="w-10 h-10 rounded-xl bg-white border border-[var(--sand)] inline-flex items-center justify-center p-1.5">
+              <JourneyAccentIcon icon="recovery" className="w-full h-full" />
+            </span>
+          </div>
+          <p className="text-[15px] md:text-[16px] text-[var(--muted)]">
+            {siteConfig.howItWorks.afterNote}
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -34,6 +34,10 @@ Write for two primary readers:
 | `packages`, `medical tourism agent`, `get a quote` | `written estimates`, `concierge desk`, `send my scans` | Calm, non-transactional phrasing with one clear first step. |
 | Label-style eyebrows with dots/slashes (`FOR NRIs · BENGALURU · INDIA`) | Plain sentence (`For families abroad, and NRIs caring for parents in India`) | Warmer and easier for non-native readers to scan. |
 
-## 4. Missing Data Rule
+## 4. Ballpark Estimates vs. Verified Sources
 
-Never invent dates, exchange rates, accreditation numbers, hospital names, testimonials, awards, or statistics. Use explicit placeholders (`[DATE]`, `[RATE]`, `[SOURCE TO CONFIRM]`, `[TO CONFIRM]`, `[OWNER TO WRITE]`) until confirmed in writing by the owner.
+- **Never invent citations, dates, or exchange rates:** Do not fabricate a source name, publication date, exchange rate, accreditation number, surgeon credential, or patient testimonial.
+- **Ballpark estimates must be labeled plainly:** When showing indicative US and Bengaluru cost ranges without formal citations yet, label them clearly as an **Indicative ballpark guide** and explain that exact written estimates come directly from Bengaluru hospital billing desks after scan review.
+- **Upgrade automatically when verified:** Once confirmed source names, non-future dates (`YYYY-MM-DD`), and an INR/USD exchange rate are entered and published in `/admin`, display the source attribution and update date directly beside each range.
+- **Never render raw placeholders publicly:** Internal placeholders (`[DATE]`, `[RATE]`, `[SOURCE TO CONFIRM]`) must never appear on the live homepage. Only show verified metadata fields, or fall back to plain-language ballpark guidance.
+

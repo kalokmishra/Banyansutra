@@ -68,7 +68,7 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
         bullets: [
           'No Fee to You: Partner hospitals pay BanyanSutra a facilitation fee from their international outreach budgets. You pay nothing to BanyanSutra, and your hospital bill is the same as walking in without help.',
           'Direct Payment to Hospital: BanyanSutra never collects, holds, or routes clinical funds. Every rupee or dollar of clinical billing settles directly at the hospital’s official International Billing Counter under the hospital’s registered tax ID.',
-          'Hospital-Issued Estimates: All clinical estimates forwarded by BanyanSutra are original documents issued directly by partner hospitals and are not altered by BanyanSutra.',
+          'Hospital-Issued Estimates: Any ballpark ranges shown on this website are indicative planning guides only. All formal written clinical estimates forwarded by BanyanSutra are original documents issued directly by partner hospitals after reviewing your scans and are not altered by BanyanSutra.',
         ],
       },
       {

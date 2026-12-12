@@ -247,9 +247,7 @@ export function parseNumericFxRate(fxRate: number | string): number | null {
   return null;
 }
 
-export function isValidPublishedCost(cost: CostContent): boolean {
-  const fx = parseNumericFxRate(cost.fxRate);
-  if (fx === null || fx < 50 || fx > 150) return false;
+export function hasDisplayableCostNumbers(cost: CostContent): boolean {
   if (cost.usLow === null || cost.usHigh === null || cost.usLow <= 0 || cost.usLow > cost.usHigh) {
     return false;
   }
@@ -261,31 +259,47 @@ export function isValidPublishedCost(cost: CostContent): boolean {
   ) {
     return false;
   }
-  if (isPlaceholderText(cost.usSourceName) || !isValidIsoDate(cost.usDate) || isFutureDate(cost.usDate)) {
-    return false;
-  }
-  if (
-    isPlaceholderText(cost.bengaluruSourceName) ||
-    !isValidIsoDate(cost.bengaluruDate) ||
-    isFutureDate(cost.bengaluruDate)
-  ) {
-    return false;
-  }
-  if (isPlaceholderText(cost.fxSource) || !isValidIsoDate(cost.fxDate) || isFutureDate(cost.fxDate)) {
-    return false;
-  }
   return true;
 }
 
+export function hasValidUsCitation(cost: CostContent): boolean {
+  return !isPlaceholderText(cost.usSourceName) && isValidIsoDate(cost.usDate) && !isFutureDate(cost.usDate);
+}
+
+export function hasValidBengaluruCitation(cost: CostContent): boolean {
+  return (
+    !isPlaceholderText(cost.bengaluruSourceName) &&
+    isValidIsoDate(cost.bengaluruDate) &&
+    !isFutureDate(cost.bengaluruDate)
+  );
+}
+
+export function hasValidFxInfo(cost: CostContent): boolean {
+  const fx = parseNumericFxRate(cost.fxRate);
+  if (fx === null || fx < 50 || fx > 150) return false;
+  return !isPlaceholderText(cost.fxSource) && isValidIsoDate(cost.fxDate) && !isFutureDate(cost.fxDate);
+}
+
+export function isValidPublishedCost(cost: CostContent): boolean {
+  return (
+    hasDisplayableCostNumbers(cost) &&
+    hasValidUsCitation(cost) &&
+    hasValidBengaluruCitation(cost) &&
+    hasValidFxInfo(cost)
+  );
+}
+
+export function hasDisplayableFlights(cost: CostContent): boolean {
+  return (
+    cost.flightsLow !== null &&
+    cost.flightsHigh !== null &&
+    cost.flightsLow > 0 &&
+    cost.flightsLow <= cost.flightsHigh
+  );
+}
+
 export function isValidPublishedFlights(cost: CostContent): boolean {
-  if (
-    cost.flightsLow === null ||
-    cost.flightsHigh === null ||
-    cost.flightsLow <= 0 ||
-    cost.flightsLow > cost.flightsHigh
-  ) {
-    return false;
-  }
+  if (!hasDisplayableFlights(cost)) return false;
   if (isPlaceholderText(cost.flightsOrigin)) return false;
   if (!isValidIsoDate(cost.flightsDate) || isFutureDate(cost.flightsDate)) return false;
   return true;
@@ -298,7 +312,7 @@ export interface CostPercentageRange {
 }
 
 export function computeCostPercentageRange(cost: CostContent): CostPercentageRange | null {
-  if (!isValidPublishedCost(cost)) return null;
+  if (!hasDisplayableCostNumbers(cost)) return null;
   if (
     cost.usLow === null ||
     cost.usHigh === null ||
@@ -345,34 +359,25 @@ export function validateForPublish(doc: SiteContent): { valid: boolean; errors: 
   const errors: string[] = [];
   const { cost, accreditation, contact } = parsed.data;
 
-  // Cost publish gates: every figure present must have a real source and non-future date
-  const fx = parseNumericFxRate(cost.fxRate);
-  if (fx === null || fx < 50 || fx > 150) {
-    errors.push('Exchange rate must be a number between 50 and 150 INR per USD.');
+  // Validate numeric exchange rate whenever one is entered
+  const fxIsProvided =
+    typeof cost.fxRate === 'number' || !isPlaceholderText(cost.fxRate);
+  if (fxIsProvided) {
+    const fx = parseNumericFxRate(cost.fxRate);
+    if (fx === null || fx < 50 || fx > 150) {
+      errors.push('Exchange rate must be a number between 50 and 150 INR per USD.');
+    }
   }
-  if (isPlaceholderText(cost.fxSource) || !isValidIsoDate(cost.fxDate)) {
-    errors.push('Exchange rate requires a confirmed FX source and YYYY-MM-DD date.');
+
+  // Validate partially entered cost ranges
+  if ((cost.usLow === null) !== (cost.usHigh === null)) {
+    errors.push('Enter both US low and high figures, or leave both blank.');
   }
-  if (cost.usLow === null || cost.usHigh === null) {
-    errors.push('US self-pay low and high figures are required before publishing.');
+  if ((cost.bengaluruLow === null) !== (cost.bengaluruHigh === null)) {
+    errors.push('Enter both Bengaluru low and high figures, or leave both blank.');
   }
-  if (isPlaceholderText(cost.usSourceName) || !isValidIsoDate(cost.usDate)) {
-    errors.push('US self-pay figures require a confirmed source name and YYYY-MM-DD date.');
-  }
-  if (cost.bengaluruLow === null || cost.bengaluruHigh === null) {
-    errors.push('Bengaluru low and high figures are required before publishing.');
-  }
-  if (isPlaceholderText(cost.bengaluruSourceName) || !isValidIsoDate(cost.bengaluruDate)) {
-    errors.push('Bengaluru figures require a confirmed source name and YYYY-MM-DD date.');
-  }
-  if (
-    (cost.flightsLow !== null || cost.flightsHigh !== null) &&
-    (cost.flightsLow === null ||
-      cost.flightsHigh === null ||
-      isPlaceholderText(cost.flightsOrigin) ||
-      !isValidIsoDate(cost.flightsDate))
-  ) {
-    errors.push('Flights and stay range requires low, high, origin assumption, and estimate date.');
+  if ((cost.flightsLow === null) !== (cost.flightsHigh === null)) {
+    errors.push('Enter both flights & stay low and high figures, or leave both blank.');
   }
 
   // Accreditation publish gate: every entry must have a verified date

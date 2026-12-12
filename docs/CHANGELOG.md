@@ -1,33 +1,33 @@
 # BanyanSutra — Changelog
 
-## Five-Screen Homepage Redesign & Hero Polish
+## Latest — Ballpark Cost Estimates, Brand Artwork & Two-Factor Admin CMS
 
-### Structure & Copy
-- Replaced the long 8-section homepage (~16,000 characters) with a focused five-screen experience (~2,900 characters) centered on one step: sending scans on WhatsApp.
-- Rebuilt the homepage into five sections (`#top`, `#how-it-works`, `#cost`, `#people`, `#start`):
-  - `HeroSection.tsx`: Warm natural-light Bengaluru photo, family-first heading, WhatsApp primary CTA (`Send my scans`), secondary link (`Ask a question on WhatsApp`), and subtle decorative banyan SVG motif.
-  - `HowItWorksSection.tsx`: Three one-sentence cards (`Send your scans`, `Receive three written estimates`, `Talk to the surgeon first`) plus one post-decision logistics line.
-  - `CostSection.tsx`: Single two-number comparison card (`$46,500` vs. `$5,400`), computed ratio (`about one-ninth`), plain-language funding disclosure, and keyboard-accessible `"See the details"` breakdown (`$7,350` all-in total).
-  - `PeopleSection.tsx`: Alok's portrait (`/images/alok.jpg`), `[OWNER TO WRITE]` personal note placeholder, `"Message Alok on WhatsApp"` button, and zero fabricated testimonials.
-  - `StartSection.tsx`: Simplified three-field intake form (`Procedure`, `Where you're writing from`, `WhatsApp number`) with digit/length phone validation, `BS-BLR-2026-XXX` reference generation, and WhatsApp handoff.
-- Moved anonymized three-hospital reference tables out of `siteConfig.ts` into `src/config/benchmarkOptions.ts` (off the homepage).
-- Standardized every WhatsApp CTA and form handoff through a single `buildWhatsAppLink(message)` helper in `src/config/siteConfig.ts`.
-- Replaced `"fit-to-fly"` wording across UI, legal modal, and documentation with `"surgeon-issued travel clearance coordinated by the hospital"`.
+### Ballpark Cost Estimates Mode
+- Updated `src/lib/contentSchema.ts`, `src/components/CostSection.tsx`, and `src/admin/AdminTabsPrimary.tsx` so `#cost` displays clearly labeled **indicative ballpark ranges** (`$30,000 to $50,000` US self-pay vs. `$3,000 to $5,500` Bengaluru hospital and surgeon fees, including implant — about `6% to 18%`) immediately without requiring source citations, dates, or an INR/USD exchange rate first.
+- Never prints raw placeholders (`[SOURCE TO CONFIRM]`, `[DATE]`, `[RATE]`) on the public page; automatically upgrades each block to full source citations, dates, and FX rate details as soon as they are published via `/admin`.
+- Updated `validateForPublish` so the owner can publish ballpark dollar ranges immediately while still blocking invalid ranges (`low > high`, non-integer dollars), FX rates outside `50–150` when provided, future dates, missing verified dates on accreditation entries, and placeholder WhatsApp numbers.
 
-### Visual Design, Motion & Accessibility
-- Updated design tokens in `src/index.css` (`--bg: #FAF9F6`, `--ink: #111827`, `--green: #14532D`, `--sand: #E9DCC4`, `--accent: #B5562F`, `--muted: #5B6B63`), `20px` card radius, `999px` pill buttons, `2px solid var(--green)` `:focus-visible` outlines, and WCAG AA contrast across all surfaces.
-- Added a smooth subtle fade-in transition (`heroFadeIn`, 800ms cubic-bezier with 6px upward settle) and a soft shadow hover elevation with gentle image scale (`1.015`) to the hero image in `HeroSection.tsx`, all disabled automatically under `prefers-reduced-motion: reduce`.
-- Updated the mobile sticky bottom bar in `src/App.tsx` to show a single 52px `"Send my scans"` pill button only after `#top` scrolls out of view.
-- Added warm Bengaluru editorial placeholder photos at `public/images/hero.jpg` and `public/images/alok.jpg`.
+### Brand Emblem & Fine-Line Journey Icons
+- Cropped and processed the custom BanyanSutra banyan-and-sutra emblem (`/public/images/brand/banyansutra-emblem.png`) and all six fine-line icons (`/public/images/icons/{support,estimates,surgeon,visa,arrival,recovery}.png`) with clean transparent backgrounds.
+- Wired `BanyanSutraLogoMark` to the new emblem across the header, footer, advisor fallback card, and `/admin` pages, and updated `index.html` favicon and `apple-touch-icon` to match.
+- Wired `StepIcon` and `JourneyAccentIcon` in `HowItWorksSection.tsx` so all three step cards and the post-decision travel note display the six matching line-art icons.
 
-### Documentation
-- Updated `README.md` and all `docs/` policies, checklists, style guide, and templates to match the five-screen homepage, three-field form, and non-clinical terminology.
+### Two-Factor Admin Dashboard (`/admin`) & Expanded Public Homepage
+- Added password + TOTP two-factor `/admin` dashboard (never linked from the public homepage, `noindex` headers) backed by Vercel Serverless Functions (`/api/admin/*`), Node built-in `crypto` (scrypt `N=2^17` + HMAC-SHA256 signed cookies), single-use recovery codes, rate limiting, and 90-day IP-retained security audit logs.
+- Added Vercel KV / Upstash Redis content storage with 10-version publish history & rollback, Vercel Blob photo uploads, and build-time `scripts/fetch-content.mjs` + SSR prerendering (`scripts/prerender.mjs`).
+- Added CLI setup and rotation scripts (`scripts/admin-setup.mjs`, `scripts/admin-rotate.mjs`) and a Vitest suite (`tests/auth.test.ts`, `tests/content.test.ts`).
+- Expanded the public homepage to seven focused sections (`#top`, `#how-it-works`, `#cost`, `#accreditation`, `#people`, `#faq`, `#start`):
+  - `AccreditationSection.tsx`: Links directly to official NABH and JCI public verification lists and renders verified partner entries published via `/admin`.
+  - `FaqSection.tsx`: Three expandable plain-language FAQs managed in `/admin`.
+  - `StartSection.tsx`: Five-field intake form (`Procedure`, `Where you're writing from`, `Family members travelling with the patient`, `Preferred timeline`, `WhatsApp number`) with phone validation, `BS-BLR-2026-XXX` reference generation, and local WhatsApp handoff.
 
 ---
 
-## Earlier Release — Production Readiness, Prerendering & Security
+## Earlier Release — Editorial Redesign & Hero Polish
 
-- Set WhatsApp number to `+91 78146 81855` (`917814681855`), removing placeholder numbers.
-- Added build-time React SSR prerendering (`src/entry-server.tsx`, `scripts/prerender.mjs`, `hydrateRoot` in `src/main.tsx`).
+- Replaced the original 8-section homepage (~16,000 characters) with a calm, companionable editorial design (`#FAF9F6` cream canvas, Deep Banyan Green `#14532D`, warm terracotta accent `#B5562F`, `Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`).
+- Standardized every WhatsApp CTA and intake handoff through `buildWhatsAppLink(message)` in `src/config/siteConfig.ts` targeting `+91 78146 81855` (`917814681855`).
+- Added subtle fade-in (`heroFadeIn`) and soft hover shadow elevation to the hero image in `HeroSection.tsx`, disabled automatically under `prefers-reduced-motion: reduce`.
+- Added mobile sticky `"Send my scans"` button that appears only after `#top` scrolls out of view.
 - Hardened `vercel.json` with strict CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy`.
-- Added `/public/favicon.svg`, `/public/og-image.png`, and `index.html` canonical/OG/Twitter metadata placeholders.
+- Standardized non-clinical terminology across UI, legal modal, and `docs/` (`surgeon-issued travel clearance coordinated by the hospital`, direct payment to hospital, no fee to patients).

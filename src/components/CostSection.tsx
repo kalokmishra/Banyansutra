@@ -2,9 +2,14 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import {
   computeCostPercentageRange,
+  hasDisplayableCostNumbers,
+  hasDisplayableFlights,
+  hasValidBengaluruCitation,
+  hasValidFxInfo,
+  hasValidUsCitation,
+  isPlaceholderText,
   isSafeHttpUrl,
   isValidPublishedCost,
-  isValidPublishedFlights,
 } from '../lib/contentSchema';
 import { buildWhatsAppLink, formatUsd, publishedContent, siteConfig } from '../config/siteConfig';
 
@@ -12,17 +17,22 @@ export function CostSection() {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { cost, benchmarkDetails } = publishedContent;
 
-  const hasValidCost = isValidPublishedCost(cost);
-  const hasValidFlights = isValidPublishedFlights(cost);
+  const hasNumbers = hasDisplayableCostNumbers(cost);
+  const isFullySourced = isValidPublishedCost(cost);
+  const hasUsCitation = hasValidUsCitation(cost);
+  const hasBengaluruCitation = hasValidBengaluruCitation(cost);
+  const hasFx = hasValidFxInfo(cost);
+  const hasFlights = hasDisplayableFlights(cost);
+  const flightsOriginLabel = !isPlaceholderText(cost.flightsOrigin) ? cost.flightsOrigin : null;
   const ratioRange = computeCostPercentageRange(cost);
   const whatsappUrl = buildWhatsAppLink(siteConfig.whatsappMessages.askQuestion);
 
   const totalLow =
-    hasValidCost && hasValidFlights && cost.bengaluruLow !== null && cost.flightsLow !== null
+    hasNumbers && hasFlights && cost.bengaluruLow !== null && cost.flightsLow !== null
       ? cost.bengaluruLow + cost.flightsLow
       : null;
   const totalHigh =
-    hasValidCost && hasValidFlights && cost.bengaluruHigh !== null && cost.flightsHigh !== null
+    hasNumbers && hasFlights && cost.bengaluruHigh !== null && cost.flightsHigh !== null
       ? cost.bengaluruHigh + cost.flightsHigh
       : null;
 
@@ -41,62 +51,88 @@ export function CostSection() {
             What it costs your family
           </h2>
 
-          {hasValidCost &&
+          {hasNumbers &&
           ratioRange &&
           cost.usLow !== null &&
           cost.usHigh !== null &&
           cost.bengaluruLow !== null &&
           cost.bengaluruHigh !== null ? (
             <div className="mt-7 rounded-[20px] border border-[var(--sand)] bg-[var(--sand)]/30 p-6 md:p-9 space-y-6">
+              {!isFullySourced && (
+                <div className="pb-4 border-b border-[var(--sand)] space-y-1">
+                  <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+                    Indicative ballpark guide · Primary total knee replacement
+                  </p>
+                  <p className="text-[14px] leading-[1.55] text-[#414F48]">
+                    Rough planning ranges only. Your exact written estimates come directly from
+                    Bengaluru hospital billing desks after they review your scans.
+                  </p>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                 <div>
                   <p className="text-[14px] font-medium text-[#414F48]">
-                    US self-pay, all-in
+                    {hasUsCitation ? 'US self-pay, all-in' : 'US self-pay, all-in (ballpark)'}
                   </p>
                   <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--ink)]">
                     {formatUsd(cost.usLow)} to {formatUsd(cost.usHigh)}
                   </p>
-                  <p className="mt-2 text-[13.5px] text-[#414F48]">
-                    Source:{' '}
-                    {isSafeHttpUrl(cost.usSourceUrl) ? (
-                      <a
-                        href={cost.usSourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--green)] underline underline-offset-2"
-                      >
-                        {cost.usSourceName}
-                      </a>
-                    ) : (
-                      <span>{cost.usSourceName}</span>
-                    )}
-                    . Figures last updated: {cost.usDate}.
-                  </p>
+                  {hasUsCitation ? (
+                    <p className="mt-2 text-[13.5px] text-[#414F48]">
+                      Source:{' '}
+                      {isSafeHttpUrl(cost.usSourceUrl) ? (
+                        <a
+                          href={cost.usSourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[var(--green)] underline underline-offset-2"
+                        >
+                          {cost.usSourceName}
+                        </a>
+                      ) : (
+                        <span>{cost.usSourceName}</span>
+                      )}
+                      . Figures last updated: {cost.usDate}.
+                    </p>
+                  ) : (
+                    <p className="mt-2 text-[13.5px] text-[#414F48]">
+                      Illustrative US self-pay ballpark; varies widely by hospital and state.
+                    </p>
+                  )}
                 </div>
 
                 <div className="sm:border-l sm:border-[var(--sand)] sm:pl-8">
                   <p className="text-[14px] font-medium text-[var(--green)]">
-                    Bengaluru hospital and surgeon fees, including implant
+                    {hasBengaluruCitation
+                      ? 'Bengaluru hospital and surgeon fees, including implant'
+                      : 'Bengaluru hospital and surgeon fees, incl. implant (ballpark)'}
                   </p>
                   <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--green)]">
                     {formatUsd(cost.bengaluruLow)} to {formatUsd(cost.bengaluruHigh)}
                   </p>
-                  <p className="mt-2 text-[13.5px] text-[#414F48]">
-                    Source:{' '}
-                    {isSafeHttpUrl(cost.bengaluruSourceUrl) ? (
-                      <a
-                        href={cost.bengaluruSourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[var(--green)] underline underline-offset-2"
-                      >
-                        {cost.bengaluruSourceName}
-                      </a>
-                    ) : (
-                      <span>{cost.bengaluruSourceName}</span>
-                    )}
-                    . Figures last updated: {cost.bengaluruDate}.
-                  </p>
+                  {hasBengaluruCitation ? (
+                    <p className="mt-2 text-[13.5px] text-[#414F48]">
+                      Source:{' '}
+                      {isSafeHttpUrl(cost.bengaluruSourceUrl) ? (
+                        <a
+                          href={cost.bengaluruSourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[var(--green)] underline underline-offset-2"
+                        >
+                          {cost.bengaluruSourceName}
+                        </a>
+                      ) : (
+                        <span>{cost.bengaluruSourceName}</span>
+                      )}
+                      . Figures last updated: {cost.bengaluruDate}.
+                    </p>
+                  ) : (
+                    <p className="mt-2 text-[13.5px] text-[#414F48]">
+                      Indicative ballpark range; varies by hospital, implant model, and room choice.
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -105,20 +141,28 @@ export function CostSection() {
               </p>
 
               <div className="space-y-2 text-[14.5px] text-[#414F48]">
-                <p>
-                  Exchange rate used:{' '}
-                  <span className="font-mono tabular-nums text-[var(--ink)]">
-                    {cost.fxRate} INR per USD
-                  </span>
-                  , source: {cost.fxSource}, date: {cost.fxDate}.
-                </p>
-                {hasValidFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
+                {hasFx ? (
+                  <p>
+                    Exchange rate used:{' '}
+                    <span className="font-mono tabular-nums text-[var(--ink)]">
+                      {cost.fxRate} INR per USD
+                    </span>
+                    , source: {cost.fxSource}, date: {cost.fxDate}.
+                  </p>
+                ) : (
+                  <p>
+                    Shown in USD as a rough guide. Hospital billing desks issue formal quotes based
+                    on your scans and the prevailing INR/USD exchange rate.
+                  </p>
+                )}
+                {hasFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
                   <p>
                     Flights and a 14-night recovery stay: estimated{' '}
                     <span className="font-mono tabular-nums text-[var(--ink)]">
                       {formatUsd(cost.flightsLow)} to {formatUsd(cost.flightsHigh)}
-                    </span>{' '}
-                    from {cost.flightsOrigin}. Varies by origin, season, and booking date.
+                    </span>
+                    {flightsOriginLabel ? ` from ${flightsOriginLabel}` : ''}. Varies by origin,
+                    season, and booking date.
                   </p>
                 )}
               </div>
@@ -169,20 +213,22 @@ export function CostSection() {
               hidden={!detailsOpen}
               className="mt-4 rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 space-y-5"
             >
-              {hasValidCost && cost.bengaluruLow !== null && cost.bengaluruHigh !== null ? (
+              {hasNumbers && cost.bengaluruLow !== null && cost.bengaluruHigh !== null ? (
                 <dl className="divide-y divide-[var(--sand)] text-[15.5px]">
                   <div className="pb-3 flex items-baseline justify-between gap-4">
                     <dt className="text-[var(--muted)]">
-                      Bengaluru hospital and surgeon fees (incl. implant)
+                      Bengaluru hospital and surgeon fees (incl. implant
+                      {isFullySourced ? '' : ', ballpark'})
                     </dt>
                     <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
                       {formatUsd(cost.bengaluruLow)} – {formatUsd(cost.bengaluruHigh)}
                     </dd>
                   </div>
-                  {hasValidFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
+                  {hasFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
                     <div className="py-3 flex items-baseline justify-between gap-4">
                       <dt className="text-[var(--muted)]">
-                        Flights and 14-night recovery stay (estimated from {cost.flightsOrigin})
+                        Flights and 14-night recovery stay
+                        {flightsOriginLabel ? ` (estimated from ${flightsOriginLabel})` : ' (ballpark)'}
                       </dt>
                       <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
                         {formatUsd(cost.flightsLow)} – {formatUsd(cost.flightsHigh)}
@@ -210,7 +256,7 @@ export function CostSection() {
                     <div key={item.id} className="space-y-1 text-[14.5px]">
                       <p className="font-medium text-[var(--ink)]">
                         {item.label}
-                        {hasValidCost && item.hospitalAndSurgeonFeeUsd !== null && (
+                        {hasNumbers && item.hospitalAndSurgeonFeeUsd !== null && (
                           <span className="ml-2 font-mono tabular-nums text-[var(--green)]">
                             {formatUsd(item.hospitalAndSurgeonFeeUsd)}
                           </span>

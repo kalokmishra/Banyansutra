@@ -12,7 +12,7 @@ export function TopUtilityAndHeader() {
           className="inline-flex items-center gap-2.5 min-h-[44px] group"
           aria-label={`${siteConfig.brand.name} — Home`}
         >
-          <BanyanSutraLogoMark className="w-9 h-9 shrink-0" />
+          <BanyanSutraLogoMark className="w-10 h-10 md:w-11 md:h-11 shrink-0" />
           <span className="font-serif text-[22px] md:text-[24px] font-medium tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--green)] transition-colors">
             {siteConfig.brand.name}
           </span>

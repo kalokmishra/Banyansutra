@@ -2,6 +2,7 @@ import { useState, type ChangeEvent } from 'react';
 import {
   computeCostPercentageRange,
   getCostWarnings,
+  hasDisplayableCostNumbers,
   isPlaceholderWhatsApp,
   isValidPublishedCost,
   validateForPublish,
@@ -38,13 +39,19 @@ export function CostTab({ draft, onChange }: TabProps) {
   const ratio = computeCostPercentageRange(cost);
   const warnings = getCostWarnings(cost);
   const publishCheck = validateForPublish(draft);
-  const shown = isValidPublishedCost(cost);
+  const fullySourced = isValidPublishedCost(cost);
+  const hasBallpark = hasDisplayableCostNumbers(cost);
 
   return (
     <div className="space-y-6">
       <div className="rounded-[16px] border border-[var(--sand)] bg-[var(--sand)]/25 p-5 space-y-2">
         <p className="text-[14px] font-medium text-[var(--green)]">
-          Live public status: {shown ? 'Shown on homepage' : 'Hidden until all sources & dates are confirmed'}
+          Live public status:{' '}
+          {fullySourced
+            ? 'Shown on homepage with verified sources & exchange rate'
+            : hasBallpark
+              ? 'Shown on homepage as clearly labeled ballpark estimates (add sources, dates & FX rate anytime)'
+              : 'Hidden until US and Bengaluru dollar ranges are entered'}
         </p>
         <p className="text-[15.5px] text-[var(--ink)]">
           {ratio
@@ -60,7 +67,7 @@ export function CostTab({ draft, onChange }: TabProps) {
         )}
         {!publishCheck.valid && (
           <p className="text-[13px] text-[var(--muted)]">
-            Publishing is blocked until every figure has a confirmed source, non-future date, and exchange rate between 50 and 150 INR per USD.
+            {publishCheck.errors[0]}
           </p>
         )}
       </div>

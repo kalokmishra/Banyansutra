@@ -25,7 +25,7 @@ You pay **nothing** to BanyanSutra for gathering written billing estimates from 
 BanyanSutra **never** collects, holds, or routes surgical deposits, hospital fees, or implant payments. Every rupee or dollar of clinical billing is paid directly by you or your family at the hospital's official International Billing Desk by wire transfer, Wise, or card, against official invoices under the hospital's registered tax ID.
 
 ### Rule 03: Hospital-Issued Billing Estimates
-All written clinical estimates forwarded by BanyanSutra are issued directly by each hospital's billing desk and are not written or altered by BanyanSutra.
+Any ballpark cost ranges shown on the BanyanSutra website are indicative planning guides only. All formal written clinical estimates forwarded by BanyanSutra are issued directly by each hospital's billing desk after reviewing your scans and are not written or altered by BanyanSutra.
 
 ## 3. Third-Party Non-Clinical Services
 
