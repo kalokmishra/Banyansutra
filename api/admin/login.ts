@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
+import { getKvStore, KvConfigError, type KeyValueStore } from '../_lib/kv.js';
 import { verifyPassphrase, verifyPlainPasscode } from '../_lib/crypto.js';
 import {
   appendAuditLog,
@@ -41,6 +41,16 @@ export async function handleLogin(
     return;
   }
 
+  const configuredPasscode = (deps.passcode ?? '').trim();
+  const configuredHash = (deps.passphraseHash ?? '').trim();
+
+  if (!configuredPasscode && !configuredHash) {
+    sendJson(res, 503, {
+      error: 'ADMIN_PASSCODE is not set in Vercel Environment Variables yet. Add it and redeploy.',
+    });
+    return;
+  }
+
   const now = deps.nowMs ? deps.nowMs() : Date.now();
   const ip = getClientIp(req);
 
@@ -54,11 +64,8 @@ export async function handleLogin(
   const rawBody = await readJsonBody(req);
   const parsed = loginBodySchema.safeParse(rawBody ?? {});
   const candidate = parsed.success
-    ? (parsed.data.passcode ?? parsed.data.passphrase ?? '')
+    ? (parsed.data.passcode ?? parsed.data.passphrase ?? '').trim()
     : '';
-
-  const configuredPasscode = deps.passcode ?? '';
-  const configuredHash = deps.passphraseHash ?? '';
 
   let passcodeOk = false;
   if (configuredPasscode) {
@@ -89,14 +96,31 @@ export async function handleLogin(
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   try {
+    const configuredPasscode = (process.env.ADMIN_PASSCODE || '').trim();
+    const configuredHash = (process.env.ADMIN_PASSPHRASE_HASH || '').trim();
+    if (!configuredPasscode && !configuredHash) {
+      sendJson(res, 503, {
+        error: 'ADMIN_PASSCODE is not set in Vercel Environment Variables yet. Add it and redeploy.',
+      });
+      return;
+    }
+
     const kv = getKvStore();
     await handleLogin(req, res, {
       kv,
-      passcode: process.env.ADMIN_PASSCODE || '',
-      passphraseHash: process.env.ADMIN_PASSPHRASE_HASH || '',
+      passcode: configuredPasscode,
+      passphraseHash: configuredHash,
       sessionSecret: resolveAdminSessionSecret(),
     });
-  } catch {
-    sendJson(res, 500, { error: 'Sign-in failed.' });
+  } catch (err) {
+    if (err instanceof KvConfigError) {
+      sendJson(res, 503, { error: err.message });
+      return;
+    }
+    console.error('[api/admin/login] Error:', err instanceof Error ? err.message : err);
+    sendJson(res, 500, {
+      error:
+        'Could not reach Redis/KV storage. Verify KV_REST_API_URL & KV_REST_API_TOKEN (or UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN) in Vercel and redeploy.',
+    });
   }
 }

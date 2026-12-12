@@ -166,16 +166,48 @@ export class MemoryKvStore implements KeyValueStore {
   }
 }
 
+export class KvConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'KvConfigError';
+  }
+}
+
+function cleanEnv(value: string | undefined): string {
+  if (!value) return '';
+  return value.trim().replace(/^["']|["']$/g, '').trim();
+}
+
+function resolveKvCredentials(): { url: string; token: string } {
+  const url = cleanEnv(
+    process.env.KV_REST_API_URL ||
+      process.env.UPSTASH_REDIS_REST_URL ||
+      process.env.STORAGE_REST_API_URL
+  );
+  const token = cleanEnv(
+    process.env.KV_REST_API_TOKEN ||
+      process.env.UPSTASH_REDIS_REST_TOKEN ||
+      process.env.STORAGE_REST_API_TOKEN
+  );
+  return { url, token };
+}
+
+export function isKvConfigured(): boolean {
+  const { url, token } = resolveKvCredentials();
+  return Boolean(url && token);
+}
+
 let cachedStore: KeyValueStore | null = null;
 
 export function getKvStore(): KeyValueStore {
   if (cachedStore) return cachedStore;
 
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { url, token } = resolveKvCredentials();
 
   if (!url || !token) {
-    throw new Error('KV store is not configured. Set KV_REST_API_URL/KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN.');
+    throw new KvConfigError(
+      'Database is not connected yet. Connect Upstash Redis / Vercel KV in Vercel Storage (KV_REST_API_URL & KV_REST_API_TOKEN or UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN) and redeploy.'
+    );
   }
 
   cachedStore = new UpstashKvStore(url, token);

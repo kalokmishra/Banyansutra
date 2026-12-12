@@ -1,4 +1,4 @@
-import { getKvStore, type KeyValueStore } from '../_lib/kv.js';
+import { getKvStore, isKvConfigured, type KeyValueStore } from '../_lib/kv.js';
 import { requireAdminSession } from '../_lib/auth.js';
 import { sendJson, type ApiRequest, type ApiResponse } from '../_lib/http.js';
 
@@ -20,8 +20,12 @@ export async function handleSession(
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   try {
+    if (!isKvConfigured()) {
+      sendJson(res, 401, { authenticated: false });
+      return;
+    }
     await handleSession(req, res, getKvStore());
   } catch {
-    sendJson(res, 500, { error: 'Unable to check session.' });
+    sendJson(res, 401, { authenticated: false });
   }
 }
