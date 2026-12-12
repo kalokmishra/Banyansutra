@@ -1,0 +1,390 @@
+import { z } from 'zod';
+
+export const ALLOWED_BENGALURU_AREAS = [
+  'South Bengaluru',
+  'North Bengaluru',
+  'East Bengaluru',
+  'West Bengaluru',
+] as const;
+
+export type BengaluruArea = (typeof ALLOWED_BENGALURU_AREAS)[number];
+
+export function isPlaceholderText(value: string | null | undefined): boolean {
+  if (!value) return true;
+  const trimmed = value.trim();
+  if (!trimmed) return true;
+  return /^\[.+\]$/.test(trimmed);
+}
+
+export function isValidIsoDate(value: string | null | undefined): boolean {
+  if (!value || isPlaceholderText(value)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value.trim())) return false;
+  const parsed = new Date(`${value.trim()}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return false;
+  return parsed.toISOString().slice(0, 10) === value.trim();
+}
+
+export function isFutureDate(value: string, now: Date = new Date()): boolean {
+  if (!isValidIsoDate(value)) return false;
+  const todayUtc = now.toISOString().slice(0, 10);
+  return value.trim() > todayUtc;
+}
+
+export function isSafeHttpUrl(value: string | null | undefined): boolean {
+  if (!value || isPlaceholderText(value)) return false;
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+export function isSafePhotoUrl(value: string | null | undefined): boolean {
+  if (!value) return true;
+  const trimmed = value.trim();
+  if (!trimmed) return true;
+  if (trimmed.startsWith('/images/')) return true;
+  return isSafeHttpUrl(trimmed);
+}
+
+export function isPlaceholderWhatsApp(digits: string): boolean {
+  const clean = digits.replace(/\D/g, '');
+  const placeholderNineTen = `91${'9'.repeat(10)}`;
+  return clean === placeholderNineTen || clean.startsWith('99999');
+}
+
+const optionalUrlSchema = z
+  .string()
+  .trim()
+  .refine((v) => v === '' || isPlaceholderText(v) || isSafeHttpUrl(v), {
+    message: 'Must be a valid http(s) URL',
+  });
+
+const dateOrPlaceholderSchema = z
+  .string()
+  .trim()
+  .refine((v) => v === '' || isPlaceholderText(v) || isValidIsoDate(v), {
+    message: 'Use YYYY-MM-DD date format',
+  });
+
+const nonFutureDateSchema = dateOrPlaceholderSchema.refine(
+  (v) => !isValidIsoDate(v) || !isFutureDate(v),
+  { message: 'Date cannot be in the future' }
+);
+
+export const costSchema = z
+  .object({
+    usLow: z.number().int().nonnegative().nullable(),
+    usHigh: z.number().int().nonnegative().nullable(),
+    usSourceName: z.string().trim().max(160),
+    usSourceUrl: optionalUrlSchema,
+    usDate: nonFutureDateSchema,
+
+    bengaluruLow: z.number().int().nonnegative().nullable(),
+    bengaluruHigh: z.number().int().nonnegative().nullable(),
+    bengaluruSourceName: z.string().trim().max(160),
+    bengaluruSourceUrl: optionalUrlSchema,
+    bengaluruDate: nonFutureDateSchema,
+
+    fxRate: z.union([z.number().positive(), z.string().trim()]),
+    fxSource: z.string().trim().max(160),
+    fxDate: nonFutureDateSchema,
+
+    flightsLow: z.number().int().nonnegative().nullable(),
+    flightsHigh: z.number().int().nonnegative().nullable(),
+    flightsOrigin: z.string().trim().max(120),
+    flightsDate: nonFutureDateSchema,
+
+    writtenPricingConfirmed: z.boolean(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.usLow !== null && data.usHigh !== null && data.usLow > data.usHigh) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['usLow'],
+        message: 'US low figure must be less than or equal to US high figure',
+      });
+    }
+    if (
+      data.bengaluruLow !== null &&
+      data.bengaluruHigh !== null &&
+      data.bengaluruLow > data.bengaluruHigh
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['bengaluruLow'],
+        message: 'Bengaluru low figure must be less than or equal to Bengaluru high figure',
+      });
+    }
+    if (
+      data.flightsLow !== null &&
+      data.flightsHigh !== null &&
+      data.flightsLow > data.flightsHigh
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['flightsLow'],
+        message: 'Flights low figure must be less than or equal to flights high figure',
+      });
+    }
+  });
+
+export const accreditationEntrySchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  displayName: z.string().trim().min(1).max(120),
+  accreditor: z.enum(['NABH', 'JCI']),
+  accreditationNumber: z.string().trim().max(80).optional().default(''),
+  area: z.enum(ALLOWED_BENGALURU_AREAS),
+  dateVerified: nonFutureDateSchema,
+  publicListUrl: optionalUrlSchema,
+});
+
+export const accreditationSchema = z.object({
+  entries: z.array(accreditationEntrySchema).max(12),
+});
+
+export const benchmarkCaseSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  label: z.string().trim().min(1).max(120),
+  hospitalAndSurgeonFeeUsd: z.number().int().nonnegative().nullable(),
+  implantAndProtocol: z.string().trim().max(400),
+  inpatientNights: z.string().trim().max(100),
+  exclusions: z.string().trim().max(500),
+});
+
+export const benchmarkDetailsSchema = z.object({
+  cases: z.array(benchmarkCaseSchema).max(3),
+});
+
+export const faqItemSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  question: z.string().trim().min(1).max(200),
+  answer: z.string().trim().min(1).max(600),
+  lastReviewed: nonFutureDateSchema,
+});
+
+export const faqSchema = z.object({
+  lastReviewed: nonFutureDateSchema,
+  items: z.array(faqItemSchema).length(3),
+});
+
+export const advisorSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  officeLocation: z.string().trim().max(120),
+  deskHoursNote: z.string().trim().max(200),
+});
+
+export const ownerNoteSchema = z.object({
+  show: z.boolean(),
+  text: z
+    .string()
+    .trim()
+    .max(400, 'Owner note must be 400 characters or fewer')
+    .refine((v) => !/<[^>]+>/.test(v), {
+      message: 'Owner note must be plain text without HTML tags',
+    }),
+});
+
+export const heroSchema = z.object({
+  eyebrow: z.string().trim().min(1).max(160),
+  heading: z.string().trim().min(1).max(200),
+  subline: z.string().trim().min(1).max(400),
+});
+
+export const contactSchema = z.object({
+  whatsappNumber: z
+    .string()
+    .trim()
+    .regex(/^[1-9]\d{7,14}$/, 'WhatsApp number must be 8 to 15 digits with country code and no "+"'),
+  whatsappDisplay: z.string().trim().min(8).max(30),
+});
+
+export const photoSlotSchema = z.object({
+  url: z
+    .string()
+    .trim()
+    .refine((v) => isSafePhotoUrl(v), { message: 'Photo URL must be a valid https URL or /images/ path' }),
+  alt: z.string().trim().max(240),
+});
+
+export const photosSchema = z.object({
+  hero: photoSlotSchema,
+  advisor: photoSlotSchema,
+});
+
+export const changeLogEntrySchema = z.object({
+  timestamp: z.string().trim(),
+  summary: z.string().trim().max(240),
+  changedKeys: z.array(z.string().trim()).max(20),
+});
+
+export const siteContentSchema = z.object({
+  cost: costSchema,
+  accreditation: accreditationSchema,
+  benchmarkDetails: benchmarkDetailsSchema,
+  faq: faqSchema,
+  advisor: advisorSchema,
+  ownerNote: ownerNoteSchema,
+  hero: heroSchema,
+  contact: contactSchema,
+  photos: photosSchema,
+  changeLog: z.array(changeLogEntrySchema).max(50),
+});
+
+export type SiteContent = z.infer<typeof siteContentSchema>;
+export type CostContent = z.infer<typeof costSchema>;
+export type AccreditationEntry = z.infer<typeof accreditationEntrySchema>;
+export type BenchmarkCase = z.infer<typeof benchmarkCaseSchema>;
+export type FaqItem = z.infer<typeof faqItemSchema>;
+
+export function parseNumericFxRate(fxRate: number | string): number | null {
+  if (typeof fxRate === 'number' && Number.isFinite(fxRate)) return fxRate;
+  if (typeof fxRate === 'string' && !isPlaceholderText(fxRate)) {
+    const parsed = Number(fxRate.trim());
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+  }
+  return null;
+}
+
+export function isValidPublishedCost(cost: CostContent): boolean {
+  const fx = parseNumericFxRate(cost.fxRate);
+  if (fx === null || fx < 50 || fx > 150) return false;
+  if (cost.usLow === null || cost.usHigh === null || cost.usLow <= 0 || cost.usLow > cost.usHigh) {
+    return false;
+  }
+  if (
+    cost.bengaluruLow === null ||
+    cost.bengaluruHigh === null ||
+    cost.bengaluruLow <= 0 ||
+    cost.bengaluruLow > cost.bengaluruHigh
+  ) {
+    return false;
+  }
+  if (isPlaceholderText(cost.usSourceName) || !isValidIsoDate(cost.usDate) || isFutureDate(cost.usDate)) {
+    return false;
+  }
+  if (
+    isPlaceholderText(cost.bengaluruSourceName) ||
+    !isValidIsoDate(cost.bengaluruDate) ||
+    isFutureDate(cost.bengaluruDate)
+  ) {
+    return false;
+  }
+  if (isPlaceholderText(cost.fxSource) || !isValidIsoDate(cost.fxDate) || isFutureDate(cost.fxDate)) {
+    return false;
+  }
+  return true;
+}
+
+export function isValidPublishedFlights(cost: CostContent): boolean {
+  if (
+    cost.flightsLow === null ||
+    cost.flightsHigh === null ||
+    cost.flightsLow <= 0 ||
+    cost.flightsLow > cost.flightsHigh
+  ) {
+    return false;
+  }
+  if (isPlaceholderText(cost.flightsOrigin)) return false;
+  if (!isValidIsoDate(cost.flightsDate) || isFutureDate(cost.flightsDate)) return false;
+  return true;
+}
+
+export interface CostPercentageRange {
+  lowPercent: number;
+  highPercent: number;
+  sentence: string;
+}
+
+export function computeCostPercentageRange(cost: CostContent): CostPercentageRange | null {
+  if (!isValidPublishedCost(cost)) return null;
+  if (
+    cost.usLow === null ||
+    cost.usHigh === null ||
+    cost.bengaluruLow === null ||
+    cost.bengaluruHigh === null
+  ) {
+    return null;
+  }
+  const lowPercent = Math.round((cost.bengaluruLow / cost.usHigh) * 100);
+  const highPercent = Math.round((cost.bengaluruHigh / cost.usLow) * 100);
+  return {
+    lowPercent,
+    highPercent,
+    sentence: `Bengaluru fees are about ${lowPercent}% to ${highPercent}% of typical US self-pay prices.`,
+  };
+}
+
+export function getCostWarnings(cost: CostContent): string[] {
+  const warnings: string[] = [];
+  if (cost.usLow !== null && (cost.usLow < 5000 || cost.usLow > 150000)) {
+    warnings.push('US low figure is outside the typical $5,000–$150,000 range.');
+  }
+  if (cost.usHigh !== null && (cost.usHigh < 5000 || cost.usHigh > 150000)) {
+    warnings.push('US high figure is outside the typical $5,000–$150,000 range.');
+  }
+  if (cost.bengaluruLow !== null && (cost.bengaluruLow < 500 || cost.bengaluruLow > 30000)) {
+    warnings.push('Bengaluru low figure is outside the typical $500–$30,000 range.');
+  }
+  if (cost.bengaluruHigh !== null && (cost.bengaluruHigh < 500 || cost.bengaluruHigh > 30000)) {
+    warnings.push('Bengaluru high figure is outside the typical $500–$30,000 range.');
+  }
+  return warnings;
+}
+
+export function validateForPublish(doc: SiteContent): { valid: boolean; errors: string[] } {
+  const parsed = siteContentSchema.safeParse(doc);
+  if (!parsed.success) {
+    return {
+      valid: false,
+      errors: parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`),
+    };
+  }
+
+  const errors: string[] = [];
+  const { cost, accreditation, contact } = parsed.data;
+
+  // Cost publish gates: every figure present must have a real source and non-future date
+  const fx = parseNumericFxRate(cost.fxRate);
+  if (fx === null || fx < 50 || fx > 150) {
+    errors.push('Exchange rate must be a number between 50 and 150 INR per USD.');
+  }
+  if (isPlaceholderText(cost.fxSource) || !isValidIsoDate(cost.fxDate)) {
+    errors.push('Exchange rate requires a confirmed FX source and YYYY-MM-DD date.');
+  }
+  if (cost.usLow === null || cost.usHigh === null) {
+    errors.push('US self-pay low and high figures are required before publishing.');
+  }
+  if (isPlaceholderText(cost.usSourceName) || !isValidIsoDate(cost.usDate)) {
+    errors.push('US self-pay figures require a confirmed source name and YYYY-MM-DD date.');
+  }
+  if (cost.bengaluruLow === null || cost.bengaluruHigh === null) {
+    errors.push('Bengaluru low and high figures are required before publishing.');
+  }
+  if (isPlaceholderText(cost.bengaluruSourceName) || !isValidIsoDate(cost.bengaluruDate)) {
+    errors.push('Bengaluru figures require a confirmed source name and YYYY-MM-DD date.');
+  }
+  if (
+    (cost.flightsLow !== null || cost.flightsHigh !== null) &&
+    (cost.flightsLow === null ||
+      cost.flightsHigh === null ||
+      isPlaceholderText(cost.flightsOrigin) ||
+      !isValidIsoDate(cost.flightsDate))
+  ) {
+    errors.push('Flights and stay range requires low, high, origin assumption, and estimate date.');
+  }
+
+  // Accreditation publish gate: every entry must have a verified date
+  for (const entry of accreditation.entries) {
+    if (!isValidIsoDate(entry.dateVerified) || isFutureDate(entry.dateVerified)) {
+      errors.push(`Accreditation entry "${entry.displayName}" requires a valid, non-future verified date.`);
+    }
+  }
+
+  if (isPlaceholderWhatsApp(contact.whatsappNumber)) {
+    errors.push('WhatsApp number matches a known placeholder and cannot be published.');
+  }
+
+  return { valid: errors.length === 0, errors };
+}

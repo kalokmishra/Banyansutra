@@ -11,7 +11,7 @@ export function HowItWorksSection() {
       <div className="max-w-[1120px] mx-auto px-5 md:px-8 py-14 md:py-[72px]">
         <h2
           id="how-it-works-heading"
-          className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--ink)] mb-8 md:mb-10"
+          className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--green)] mb-8 md:mb-10"
         >
           {siteConfig.howItWorks.heading}
         </h2>

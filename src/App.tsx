@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { TopUtilityAndHeader } from './components/TopUtilityAndHeader';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { CostSection } from './components/CostSection';
+import { FaqSection } from './components/FaqSection';
 import { PeopleSection } from './components/PeopleSection';
 import { StartSection } from './components/StartSection';
 import { EditorialFooter } from './components/EditorialFooter';
@@ -13,11 +14,17 @@ import {
 } from './components/LegalDocumentModal';
 import { buildWhatsAppLink, siteConfig } from './config/siteConfig';
 
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
 export default function App() {
   const [activeDoc, setActiveDoc] = useState<LegalDocumentKey | null>(null);
   const [showMobileBar, setShowMobileBar] = useState(false);
 
+  const isAdminRoute =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+
   useEffect(() => {
+    if (isAdminRoute) return;
     const heroEl = document.getElementById('top');
     if (!heroEl || typeof IntersectionObserver === 'undefined') return;
 
@@ -30,7 +37,21 @@ export default function App() {
 
     observer.observe(heroEl);
     return () => observer.disconnect();
-  }, []);
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex items-center justify-center p-6 text-[16px]">
+            Loading admin…
+          </div>
+        }
+      >
+        <AdminApp />
+      </Suspense>
+    );
+  }
 
   const sendScansUrl = buildWhatsAppLink(siteConfig.whatsappMessages.sendScans);
 
@@ -49,6 +70,7 @@ export default function App() {
         <HeroSection />
         <HowItWorksSection />
         <CostSection />
+        <FaqSection />
         <PeopleSection />
         <StartSection onOpenDocument={setActiveDoc} />
       </main>
@@ -64,7 +86,7 @@ export default function App() {
             className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-6 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[16px] font-medium transition-colors"
           >
             <MessageCircle size={18} strokeWidth={1.9} aria-hidden="true" />
-            <span>{siteConfig.hero.primaryCta}</span>
+            <span>Send my scans</span>
           </a>
         </div>
       )}

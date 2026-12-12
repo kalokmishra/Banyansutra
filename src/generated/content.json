@@ -1,0 +1,80 @@
+{
+  "cost": {
+    "usLow": 30000,
+    "usHigh": 50000,
+    "usSourceName": "[SOURCE TO CONFIRM]",
+    "usSourceUrl": "",
+    "usDate": "[DATE]",
+    "bengaluruLow": 3000,
+    "bengaluruHigh": 5500,
+    "bengaluruSourceName": "[SOURCE TO CONFIRM]",
+    "bengaluruSourceUrl": "",
+    "bengaluruDate": "[DATE]",
+    "fxRate": "[RATE]",
+    "fxSource": "[FX SOURCE TO CONFIRM]",
+    "fxDate": "[FX DATE]",
+    "flightsLow": null,
+    "flightsHigh": null,
+    "flightsOrigin": "[ORIGIN TO CONFIRM]",
+    "flightsDate": "[DATE]",
+    "writtenPricingConfirmed": false
+  },
+  "accreditation": {
+    "entries": []
+  },
+  "benchmarkDetails": {
+    "cases": []
+  },
+  "faq": {
+    "lastReviewed": "[DATE]",
+    "items": [
+      {
+        "id": "longer-stay",
+        "question": "What if I have to stay in Bengaluru longer than planned?",
+        "answer": "Before you book a flight, each hospital estimate lists daily ICU and extra ward rates in writing. If your surgeon advises a longer stay, we can help extend your recovery stay and help with flight changes. Visa extensions depend on current government rules.",
+        "lastReviewed": "[DATE]"
+      },
+      {
+        "id": "check-accreditation",
+        "question": "How do I check that a hospital is accredited?",
+        "answer": "Each partner hospital's accreditation can be checked on the NABH or JCI public list. We will show you the listing.",
+        "lastReviewed": "[DATE]"
+      },
+      {
+        "id": "pay-anything",
+        "question": "Do I pay anything to receive the estimates?",
+        "answer": "No. You pay nothing to BanyanSutra. You pay the hospital directly at its international billing desk.",
+        "lastReviewed": "[DATE]"
+      }
+    ]
+  },
+  "advisor": {
+    "name": "Alok",
+    "officeLocation": "Bengaluru, Karnataka, India",
+    "deskHoursNote": ""
+  },
+  "ownerNote": {
+    "show": false,
+    "text": ""
+  },
+  "hero": {
+    "eyebrow": "For families abroad, and NRIs caring for parents in India",
+    "heading": "Planning surgery far from home? You don't have to figure it out alone.",
+    "subline": "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight."
+  },
+  "contact": {
+    "whatsappNumber": "917814681855",
+    "whatsappDisplay": "+91 78146 81855"
+  },
+  "photos": {
+    "hero": {
+      "url": "/images/hero-placeholder.jpg",
+      "alt": "Sunlit Bengaluru veranda overlooking a banyan tree with a notebook and hospital folders on a warm wooden desk"
+    },
+    "advisor": {
+      "url": "",
+      "alt": ""
+    }
+  },
+  "changeLog": []
+}

@@ -1,10 +1,30 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { formatUsd, siteConfig } from '../config/siteConfig';
+import {
+  computeCostPercentageRange,
+  isSafeHttpUrl,
+  isValidPublishedCost,
+  isValidPublishedFlights,
+} from '../lib/contentSchema';
+import { buildWhatsAppLink, formatUsd, publishedContent, siteConfig } from '../config/siteConfig';
 
 export function CostSection() {
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const { cost } = siteConfig;
+  const { cost, benchmarkDetails } = publishedContent;
+
+  const hasValidCost = isValidPublishedCost(cost);
+  const hasValidFlights = isValidPublishedFlights(cost);
+  const ratioRange = computeCostPercentageRange(cost);
+  const whatsappUrl = buildWhatsAppLink(siteConfig.whatsappMessages.askQuestion);
+
+  const totalLow =
+    hasValidCost && hasValidFlights && cost.bengaluruLow !== null && cost.flightsLow !== null
+      ? cost.bengaluruLow + cost.flightsLow
+      : null;
+  const totalHigh =
+    hasValidCost && hasValidFlights && cost.bengaluruHigh !== null && cost.flightsHigh !== null
+      ? cost.bengaluruHigh + cost.flightsHigh
+      : null;
 
   return (
     <section
@@ -16,48 +36,115 @@ export function CostSection() {
         <div className="max-w-[820px]">
           <h2
             id="cost-heading"
-            className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--ink)]"
+            className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--green)]"
           >
-            {cost.heading}
+            What it costs your family
           </h2>
-          <p className="mt-2.5 text-[15px] md:text-[16px] text-[var(--muted)]">
-            {cost.procedureLabel}
-          </p>
 
-          <div className="mt-7 rounded-[20px] border border-[var(--sand)] bg-[var(--sand)]/30 p-6 md:p-9">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              <div>
-                <p className="text-[14px] font-medium text-[#414F48]">
-                  {cost.usLabel}
-                </p>
-                <p className="mt-2 font-mono tabular-nums text-[36px] md:text-[44px] font-medium leading-none text-[var(--ink)]">
-                  {formatUsd(cost.usBenchmark)}
-                </p>
-                <p className="mt-2 text-[13.5px] text-[#414F48]">
-                  {cost.usCaption}
-                </p>
+          {hasValidCost &&
+          ratioRange &&
+          cost.usLow !== null &&
+          cost.usHigh !== null &&
+          cost.bengaluruLow !== null &&
+          cost.bengaluruHigh !== null ? (
+            <div className="mt-7 rounded-[20px] border border-[var(--sand)] bg-[var(--sand)]/30 p-6 md:p-9 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                <div>
+                  <p className="text-[14px] font-medium text-[#414F48]">
+                    US self-pay, all-in
+                  </p>
+                  <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--ink)]">
+                    {formatUsd(cost.usLow)} to {formatUsd(cost.usHigh)}
+                  </p>
+                  <p className="mt-2 text-[13.5px] text-[#414F48]">
+                    Source:{' '}
+                    {isSafeHttpUrl(cost.usSourceUrl) ? (
+                      <a
+                        href={cost.usSourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--green)] underline underline-offset-2"
+                      >
+                        {cost.usSourceName}
+                      </a>
+                    ) : (
+                      <span>{cost.usSourceName}</span>
+                    )}
+                    . Figures last updated: {cost.usDate}.
+                  </p>
+                </div>
+
+                <div className="sm:border-l sm:border-[var(--sand)] sm:pl-8">
+                  <p className="text-[14px] font-medium text-[var(--green)]">
+                    Bengaluru hospital and surgeon fees, including implant
+                  </p>
+                  <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--green)]">
+                    {formatUsd(cost.bengaluruLow)} to {formatUsd(cost.bengaluruHigh)}
+                  </p>
+                  <p className="mt-2 text-[13.5px] text-[#414F48]">
+                    Source:{' '}
+                    {isSafeHttpUrl(cost.bengaluruSourceUrl) ? (
+                      <a
+                        href={cost.bengaluruSourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--green)] underline underline-offset-2"
+                      >
+                        {cost.bengaluruSourceName}
+                      </a>
+                    ) : (
+                      <span>{cost.bengaluruSourceName}</span>
+                    )}
+                    . Figures last updated: {cost.bengaluruDate}.
+                  </p>
+                </div>
               </div>
 
-              <div className="sm:border-l sm:border-[var(--sand)] sm:pl-8">
-                <p className="text-[14px] font-medium text-[var(--green)]">
-                  {cost.bengaluruLabel}
+              <p className="pt-5 border-t border-[var(--sand)] text-[17px] md:text-[18px] font-medium text-[var(--ink)]">
+                {ratioRange.sentence}
+              </p>
+
+              <div className="space-y-2 text-[14.5px] text-[#414F48]">
+                <p>
+                  Exchange rate used:{' '}
+                  <span className="font-mono tabular-nums text-[var(--ink)]">
+                    {cost.fxRate} INR per USD
+                  </span>
+                  , source: {cost.fxSource}, date: {cost.fxDate}.
                 </p>
-                <p className="mt-2 font-mono tabular-nums text-[36px] md:text-[44px] font-medium leading-none text-[var(--green)]">
-                  {formatUsd(cost.bengaluruSurgicalFee)}
-                </p>
-                <p className="mt-2 text-[13.5px] text-[#414F48]">
-                  {cost.bengaluruCaption}
-                </p>
+                {hasValidFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
+                  <p>
+                    Flights and a 14-night recovery stay: estimated{' '}
+                    <span className="font-mono tabular-nums text-[var(--ink)]">
+                      {formatUsd(cost.flightsLow)} to {formatUsd(cost.flightsHigh)}
+                    </span>{' '}
+                    from {cost.flightsOrigin}. Varies by origin, season, and booking date.
+                  </p>
+                )}
               </div>
             </div>
-
-            <p className="mt-6 pt-5 border-t border-[var(--sand)] text-[17px] md:text-[18px] font-medium text-[var(--ink)]">
-              {cost.ratioSentence}
-            </p>
-          </div>
+          ) : (
+            <div className="mt-7 rounded-[20px] border border-[var(--sand)] bg-[var(--sand)]/30 p-6 md:p-8 space-y-3">
+              <p className="text-[17px] font-medium text-[var(--ink)]">
+                Figures are being updated. Ask us on WhatsApp for current estimates.
+              </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-[15px] font-medium text-[var(--green)] underline underline-offset-4"
+              >
+                Ask a question on WhatsApp
+              </a>
+            </div>
+          )}
 
           <p className="mt-6 text-[16px] leading-[1.65] text-[var(--ink)]">
-            {cost.fundingDisclosure}
+            Partner hospitals pay BanyanSutra a facilitation fee from their international outreach
+            budgets. You pay nothing to BanyanSutra.{' '}
+            {cost.writtenPricingConfirmed
+              ? 'We ask each partner hospital to quote the same price you would pay walking in.'
+              : "Ask us to show you the hospital's written pricing policy."}
           </p>
 
           <div className="mt-5">
@@ -80,37 +167,73 @@ export function CostSection() {
             <div
               id="cost-details-panel"
               hidden={!detailsOpen}
-              className="mt-4 rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 space-y-4"
+              className="mt-4 rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 space-y-5"
             >
-              <dl className="divide-y divide-[var(--sand)] text-[15.5px]">
-                <div className="pb-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-[var(--muted)]">{cost.bengaluruLabel}</dt>
-                  <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
-                    {formatUsd(cost.bengaluruSurgicalFee)}
-                  </dd>
+              {hasValidCost && cost.bengaluruLow !== null && cost.bengaluruHigh !== null ? (
+                <dl className="divide-y divide-[var(--sand)] text-[15.5px]">
+                  <div className="pb-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[var(--muted)]">
+                      Bengaluru hospital and surgeon fees (incl. implant)
+                    </dt>
+                    <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
+                      {formatUsd(cost.bengaluruLow)} – {formatUsd(cost.bengaluruHigh)}
+                    </dd>
+                  </div>
+                  {hasValidFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
+                    <div className="py-3 flex items-baseline justify-between gap-4">
+                      <dt className="text-[var(--muted)]">
+                        Flights and 14-night recovery stay (estimated from {cost.flightsOrigin})
+                      </dt>
+                      <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
+                        {formatUsd(cost.flightsLow)} – {formatUsd(cost.flightsHigh)}
+                      </dd>
+                    </div>
+                  )}
+                  {totalLow !== null && totalHigh !== null && (
+                    <div className="pt-3 flex items-baseline justify-between gap-4">
+                      <dt className="font-medium text-[var(--ink)]">Estimated all-in total</dt>
+                      <dd className="font-mono tabular-nums text-[17px] font-semibold text-[var(--green)]">
+                        {formatUsd(totalLow)} – {formatUsd(totalHigh)}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              ) : (
+                <p className="text-[15px] text-[var(--muted)]">
+                  Figures are being updated. Ask us on WhatsApp for current estimates.
+                </p>
+              )}
+
+              {benchmarkDetails.cases.length > 0 && (
+                <div className="space-y-4 pt-2 border-t border-[var(--sand)]">
+                  {benchmarkDetails.cases.map((item) => (
+                    <div key={item.id} className="space-y-1 text-[14.5px]">
+                      <p className="font-medium text-[var(--ink)]">
+                        {item.label}
+                        {hasValidCost && item.hospitalAndSurgeonFeeUsd !== null && (
+                          <span className="ml-2 font-mono tabular-nums text-[var(--green)]">
+                            {formatUsd(item.hospitalAndSurgeonFeeUsd)}
+                          </span>
+                        )}
+                      </p>
+                      {item.implantAndProtocol && (
+                        <p className="text-[var(--muted)]">
+                          Implant &amp; protocol: {item.implantAndProtocol}
+                        </p>
+                      )}
+                      {item.inpatientNights && (
+                        <p className="text-[var(--muted)]">Stay: {item.inpatientNights}</p>
+                      )}
+                      {item.exclusions && (
+                        <p className="text-[var(--muted)]">Exclusions: {item.exclusions}</p>
+                      )}
+                    </div>
+                  ))}
                 </div>
-                <div className="py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-[var(--muted)]">{cost.flightsAndStayLabel}</dt>
-                  <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
-                    {formatUsd(cost.flightsAndStay)}
-                  </dd>
-                </div>
-                <div className="pt-3 flex items-baseline justify-between gap-4">
-                  <dt className="font-medium text-[var(--ink)]">
-                    Estimated all-in total in Bengaluru
-                  </dt>
-                  <dd className="font-mono tabular-nums text-[18px] font-semibold text-[var(--green)]">
-                    {formatUsd(cost.allInTotal)}
-                  </dd>
-                </div>
-              </dl>
+              )}
 
               <p className="text-[14.5px] leading-[1.6] text-[var(--ink)] pt-1">
-                {cost.likeForLikeNote}
-              </p>
-
-              <p className="text-[13.5px] leading-[1.6] text-[var(--muted)]">
-                {cost.detailsFootnote}
+                US figure excludes post-discharge care, travel, and rehab. Compare like with like.
               </p>
             </div>
           </div>

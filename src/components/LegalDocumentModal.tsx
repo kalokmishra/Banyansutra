@@ -41,11 +41,12 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
         ],
       },
       {
-        heading: '3. Website Form, Fonts & Deletion Rights (DPDP Act 2023 Aligned)',
+        heading: '3. Website Form, Fonts, Admin Security Logs & Deletion Rights (DPDP Act 2023 Aligned)',
         paragraphs: [
-          'Our website form collects only Procedure, Where you are writing from (city and country), and your WhatsApp number. Details are composed locally in your browser to pre-fill WhatsApp. Please do not send medical reports through this form; scans are shared once your WhatsApp thread opens.',
+          'Our website form collects only Procedure, Where you are writing from (city and country), Family members travelling with the patient (0, 1, or 2), Preferred timeline, and your WhatsApp number. Details are composed locally in your browser to pre-fill WhatsApp. Please do not send medical reports through this form; scans are shared directly on WhatsApp.',
           'Typography on this site is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Loading web fonts sends standard browser request data (such as IP address and user-agent) to Google.',
-          'Retention period: [TO CONFIRM]. You may message "Delete my records" with your Reference ID (BS-BLR-2026-XXX) on WhatsApp at any time, and BanyanSutra will remove your files from our working archive.',
+          'Admin security audit logs store IP addresses strictly for security logging and delete them after 90 days.',
+          'Retention period for inquiry records: [TO CONFIRM]. You may message "Delete my records" with your Reference ID (BS-BLR-2026-XXX) on WhatsApp at any time, and BanyanSutra will remove your files from our working archive.',
         ],
       },
     ],

@@ -1,3 +1,6 @@
+import { siteContentSchema, type SiteContent } from '../lib/contentSchema';
+import generatedContent from '../generated/content.json';
+
 export type StepIconKey = 'scans' | 'estimates' | 'surgeon';
 
 export interface HowItWorksStep {
@@ -7,66 +10,138 @@ export interface HowItWorksStep {
   sentence: string;
 }
 
-const ORDINAL_FRACTIONS: Record<number, string> = {
-  2: 'half',
-  3: 'one-third',
-  4: 'one-fourth',
-  5: 'one-fifth',
-  6: 'one-sixth',
-  7: 'one-seventh',
-  8: 'one-eighth',
-  9: 'one-ninth',
-  10: 'one-tenth',
-  11: 'one-eleventh',
-  12: 'one-twelfth',
-};
+export const NABH_PUBLIC_LIST_URL = 'https://www.nabh.co/frmViewAccreditedHosp.aspx';
+export const JCI_PUBLIC_LIST_URL =
+  'https://www.jointcommissioninternational.org/who-we-are/accredited-organizations/';
 
-export function computeRatioPhrase(
-  usBenchmark: number,
-  bengaluruSurgicalFee: number
-): string {
-  if (bengaluruSurgicalFee <= 0 || usBenchmark <= bengaluruSurgicalFee) {
-    return 'a fraction of';
-  }
-  const roundedRatio = Math.round(usBenchmark / bengaluruSurgicalFee);
-  const fraction = ORDINAL_FRACTIONS[roundedRatio] ?? `one-${roundedRatio}th`;
-  return `about ${fraction}`;
-}
+export const DEFAULT_CONTENT: SiteContent = {
+  cost: {
+    usLow: 30000,
+    usHigh: 50000,
+    usSourceName: '[SOURCE TO CONFIRM]',
+    usSourceUrl: '',
+    usDate: '[DATE]',
 
-const US_BENCHMARK = 46500;
-const BENGALURU_SURGICAL_FEE = 5400;
-const FLIGHTS_AND_STAY = 1950;
-const ALL_IN_TOTAL = BENGALURU_SURGICAL_FEE + FLIGHTS_AND_STAY;
-const RATIO_PHRASE = computeRatioPhrase(US_BENCHMARK, BENGALURU_SURGICAL_FEE);
+    bengaluruLow: 3000,
+    bengaluruHigh: 5500,
+    bengaluruSourceName: '[SOURCE TO CONFIRM]',
+    bengaluruSourceUrl: '',
+    bengaluruDate: '[DATE]',
 
-export const siteConfig = {
-  brand: {
-    name: 'BanyanSutra',
-    subLabel: 'Patient Concierge Desk, Bengaluru',
-    advisorName: 'Alok',
-    whatsappNumber: '917814681855',
-    whatsappDisplay: '+91 78146 81855',
-    casePrefix: 'BS-BLR-2026',
-    copyrightYear: 2026,
+    fxRate: '[RATE]',
+    fxSource: '[FX SOURCE TO CONFIRM]',
+    fxDate: '[FX DATE]',
+
+    flightsLow: null,
+    flightsHigh: null,
+    flightsOrigin: '[ORIGIN TO CONFIRM]',
+    flightsDate: '[DATE]',
+
+    writtenPricingConfirmed: false,
   },
 
-  whatsappMessages: {
-    sendScans: "Hello Alok, I'd like to send my scans for hospital estimates.",
-    askQuestion: 'Hello Alok, I have a question about BanyanSutra.',
-    messageAlok: "Hello Alok, I'd like to ask about arranging care in Bengaluru for my family.",
+  accreditation: {
+    entries: [],
+  },
+
+  benchmarkDetails: {
+    cases: [],
+  },
+
+  faq: {
+    lastReviewed: '[DATE]',
+    items: [
+      {
+        id: 'longer-stay',
+        question: 'What if I have to stay in Bengaluru longer than planned?',
+        answer:
+          'Before you book a flight, each hospital estimate lists daily ICU and extra ward rates in writing. If your surgeon advises a longer stay, we can help extend your recovery stay and help with flight changes. Visa extensions depend on current government rules.',
+        lastReviewed: '[DATE]',
+      },
+      {
+        id: 'check-accreditation',
+        question: 'How do I check that a hospital is accredited?',
+        answer:
+          "Each partner hospital's accreditation can be checked on the NABH or JCI public list. We will show you the listing.",
+        lastReviewed: '[DATE]',
+      },
+      {
+        id: 'pay-anything',
+        question: 'Do I pay anything to receive the estimates?',
+        answer:
+          'No. You pay nothing to BanyanSutra. You pay the hospital directly at its international billing desk.',
+        lastReviewed: '[DATE]',
+      },
+    ],
+  },
+
+  advisor: {
+    name: 'Alok',
+    officeLocation: 'Bengaluru, Karnataka, India',
+    deskHoursNote: '',
+  },
+
+  ownerNote: {
+    show: false,
+    text: '',
   },
 
   hero: {
     eyebrow: 'For families abroad, and NRIs caring for parents in India',
     heading: "Planning surgery far from home? You don't have to figure it out alone.",
     subline:
-      "Send your scans. Within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call, before you book a flight.",
-    primaryCta: 'Send my scans',
-    secondaryCta: 'Ask a question on WhatsApp',
-    microcopy: 'No fee to you. You pay the hospital directly.',
-    photoSrc: '/images/hero.jpg',
-    photoAlt:
-      'Sunlit Bengaluru veranda overlooking a banyan tree with a notebook and hospital folders on a warm wooden desk',
+      "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+  },
+
+  contact: {
+    whatsappNumber: '917814681855',
+    whatsappDisplay: '+91 78146 81855',
+  },
+
+  photos: {
+    hero: {
+      url: '/images/hero-placeholder.jpg',
+      alt: 'Sunlit Bengaluru veranda overlooking a banyan tree with a notebook and hospital folders on a warm wooden desk',
+    },
+    advisor: {
+      url: '',
+      alt: '',
+    },
+  },
+
+  changeLog: [],
+};
+
+export function resolvePublishedContent(raw: unknown): SiteContent {
+  const parsed = siteContentSchema.safeParse(raw);
+  if (parsed.success) {
+    return parsed.data;
+  }
+  return DEFAULT_CONTENT;
+}
+
+export const publishedContent: SiteContent = resolvePublishedContent(generatedContent);
+
+export const siteConfig = {
+  brand: {
+    name: 'BanyanSutra',
+    subLabel: 'Patient Concierge Desk, Bengaluru',
+    advisorName: publishedContent.advisor.name,
+    whatsappNumber: publishedContent.contact.whatsappNumber,
+    whatsappDisplay: publishedContent.contact.whatsappDisplay,
+    casePrefix: 'BS-BLR-2026',
+    copyrightYear: 2026,
+  },
+
+  accreditationLinks: {
+    nabhUrl: NABH_PUBLIC_LIST_URL,
+    jciUrl: JCI_PUBLIC_LIST_URL,
+  },
+
+  whatsappMessages: {
+    sendScans: "Hello Alok, I'd like to send my scans for hospital estimates.",
+    askQuestion: 'Hello Alok, I have a question about BanyanSutra.',
+    messageAdvisor: `Hello ${publishedContent.advisor.name}, I'd like to ask about arranging care in Bengaluru for my family.`,
   },
 
   howItWorks: {
@@ -82,59 +157,19 @@ export const siteConfig = {
       {
         number: '02',
         icon: 'estimates',
-        title: 'Receive three written estimates',
+        title: 'Receive written estimates',
         sentence:
-          "Within 24–48 hours, you get estimates from three Bengaluru hospitals, each issued by the hospital's billing desk.",
+          "Usually within 24–48 hours, you get estimates from three Bengaluru hospitals, each issued by the hospital's billing desk.",
       },
       {
         number: '03',
         icon: 'surgeon',
         title: 'Talk to the surgeon first',
         sentence:
-          'A 15-minute video call with the operating surgeon. Your family can join. You decide whether to travel.',
+          'A 15-minute video call with the operating surgeon, where the hospital allows it. Your family can join. You decide whether to travel.',
       },
     ] as HowItWorksStep[],
     afterNote: 'Visa invitation and airport help are arranged after you decide to go ahead.',
-  },
-
-  cost: {
-    heading: 'What it costs your family',
-    procedureLabel: 'Total Knee Replacement (unilateral, indicative benchmark)',
-    usBenchmark: US_BENCHMARK,
-    usLabel: 'US hospital and surgeon fees',
-    // TODO(owner): Replace [SOURCE TO CONFIRM] with verified self-pay US benchmark source.
-    usSource: '[SOURCE TO CONFIRM]',
-    usCaption: 'US out-of-pocket benchmark, source to confirm',
-    bengaluruSurgicalFee: BENGALURU_SURGICAL_FEE,
-    bengaluruLabel: 'Bengaluru hospital and surgeon fees',
-    bengaluruCaption: 'incl. FDA-approved implant',
-    flightsAndStay: FLIGHTS_AND_STAY,
-    flightsAndStayLabel: 'Flights and recovery stay (estimated)',
-    allInTotal: ALL_IN_TOTAL,
-    ratioPhrase: RATIO_PHRASE,
-    ratioSentence: `Hospital and surgeon fees in Bengaluru are ${RATIO_PHRASE} of the US figure.`,
-    fundingDisclosure:
-      'Partner hospitals pay BanyanSutra a facilitation fee from their international outreach budgets. You pay nothing to BanyanSutra. Your hospital bill is the same as walking in without help.',
-    likeForLikeNote:
-      'US figure excludes post-discharge care, travel, and rehab. Compare like with like.',
-    // TODO(owner): Replace [DATE] and [RATE] before going live.
-    dataAsOf: '[DATE]',
-    fxRate: '[RATE]',
-    detailsFootnote:
-      'Indicative figures. Last updated: [DATE]. Currency: [RATE]. Final estimates come from each hospital’s billing desk.',
-  },
-
-  people: {
-    heading: 'Someone who will reply',
-    photoSrc: '/images/alok.jpg',
-    photoAlt: 'Alok at his desk in Bengaluru in warm natural daylight',
-    /*
-     * TODO(owner): Replace `[OWNER TO WRITE]` below with Alok's own words before launch.
-     * Suggested draft for review:
-     * "I'm Alok. I reply to every message myself. Tell me where you're writing from and what the surgeon has recommended, and I'll explain the next step in plain language."
-     */
-    note: '[OWNER TO WRITE]',
-    ctaLabel: 'Message Alok on WhatsApp',
   },
 
   start: {
@@ -146,8 +181,10 @@ export const siteConfig = {
       'Off-Pump CABG',
       'Other specialty on request',
     ],
+    companionCounts: ['0', '1', '2'],
+    timelines: ['Within 30 days', '1 to 3 months', 'Exploring estimates'],
     reassurance:
-      "Only the details needed to prepare your estimate. Please don't send medical reports here.",
+      "Only the details needed to prepare your estimate. Please don't send medical reports here. We'll ask a few more questions on WhatsApp if needed.",
     submitLabel: 'Prepare my WhatsApp message',
     belowButtonPrefix: 'Your details are sent via WhatsApp. Read our',
     privacyLinkLabel: 'Privacy & Medical Data Policy',
@@ -169,6 +206,10 @@ export function formatUsd(amount: number): string {
   }).format(amount);
 }
 
-export function buildWhatsAppLink(message: string): string {
-  return `https://wa.me/${siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppLink(
+  message: string,
+  whatsappNumber: string = publishedContent.contact.whatsappNumber
+): string {
+  const digits = whatsappNumber.replace(/\D/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

@@ -41,7 +41,7 @@ export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
             onClick={() => onOpenDocument('checklist')}
             className="min-h-[44px] inline-flex items-center text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/45 hover:decoration-[var(--green)] cursor-pointer transition-colors"
           >
-            Pre-Travel Checklist
+            Patient Pre-Travel Checklist
           </button>
         </div>
 

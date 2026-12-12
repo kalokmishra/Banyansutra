@@ -1,0 +1,194 @@
+import { describe, expect, it } from 'vitest';
+import {
+  computeCostPercentageRange,
+  getCostWarnings,
+  isPlaceholderWhatsApp,
+  isValidPublishedCost,
+  siteContentSchema,
+  validateForPublish,
+  type SiteContent,
+} from '../src/lib/contentSchema';
+import { buildWhatsAppLink, DEFAULT_CONTENT } from '../src/config/siteConfig';
+import { fetchPublishedContent } from '../scripts/fetch-content.mjs';
+
+function makeValidPublishableContent(): SiteContent {
+  return {
+    ...DEFAULT_CONTENT,
+    cost: {
+      usLow: 30000,
+      usHigh: 50000,
+      usSourceName: 'Hospital Transparency Benchmark',
+      usSourceUrl: 'https://example.org/us-benchmark',
+      usDate: '2026-06-01',
+      bengaluruLow: 3000,
+      bengaluruHigh: 5500,
+      bengaluruSourceName: 'Bengaluru Billing Desk Survey',
+      bengaluruSourceUrl: 'https://example.org/blr-benchmark',
+      bengaluruDate: '2026-06-01',
+      fxRate: 84,
+      fxSource: 'Reserve Bank of India',
+      fxDate: '2026-06-01',
+      flightsLow: 1500,
+      flightsHigh: 2400,
+      flightsOrigin: 'Nairobi / London',
+      flightsDate: '2026-06-01',
+      writtenPricingConfirmed: true,
+    },
+    accreditation: {
+      entries: [
+        {
+          id: 'h1',
+          displayName: 'Hospital A',
+          accreditor: 'NABH',
+          accreditationNumber: 'H-2024-001',
+          area: 'South Bengaluru',
+          dateVerified: '2026-06-01',
+          publicListUrl: 'https://www.nabh.co/frmViewAccreditedHosp.aspx',
+        },
+      ],
+    },
+    benchmarkDetails: {
+      cases: [
+        {
+          id: 'c1',
+          label: 'Option A',
+          hospitalAndSurgeonFeeUsd: 4800,
+          implantAndProtocol: 'FDA-approved cruciate-retaining knee implant',
+          inpatientNights: '4 nights private single room',
+          exclusions: 'Extra ICU nights, pre-existing cardiac workups',
+        },
+      ],
+    },
+    faq: {
+      lastReviewed: '2026-06-01',
+      items: DEFAULT_CONTENT.faq.items.map((item) => ({
+        ...item,
+        lastReviewed: '2026-06-01',
+      })),
+    },
+    ownerNote: {
+      show: true,
+      text: 'Write from anywhere and I will explain the next step in plain language.',
+    },
+  };
+}
+
+describe('Cost percentage range calculation', () => {
+  it('computes rounded low and high ratios from ranges', () => {
+    const valid = makeValidPublishableContent();
+    const res = computeCostPercentageRange(valid.cost);
+    // low = 3000 / 50000 = 6%, high = 5500 / 30000 = 18.33% -> 18%
+    expect(res).not.toBeNull();
+    expect(res?.lowPercent).toBe(6);
+    expect(res?.highPercent).toBe(18);
+    expect(res?.sentence).toBe(
+      'Bengaluru fees are about 6% to 18% of typical US self-pay prices.'
+    );
+  });
+
+  it('handles equal low and high boundary values', () => {
+    const valid = makeValidPublishableContent();
+    valid.cost.usLow = 40000;
+    valid.cost.usHigh = 40000;
+    valid.cost.bengaluruLow = 5000;
+    valid.cost.bengaluruHigh = 5000;
+    const res = computeCostPercentageRange(valid.cost);
+    expect(res?.lowPercent).toBe(13);
+    expect(res?.highPercent).toBe(13);
+  });
+
+  it('hides the line when sources, dates, or figures are missing or placeholders', () => {
+    expect(isValidPublishedCost(DEFAULT_CONTENT.cost)).toBe(false);
+    expect(computeCostPercentageRange(DEFAULT_CONTENT.cost)).toBeNull();
+  });
+});
+
+describe('Zod schemas and publish validation', () => {
+  it('accepts valid complete publishable content', () => {
+    const doc = makeValidPublishableContent();
+    expect(siteContentSchema.safeParse(doc).success).toBe(true);
+    expect(validateForPublish(doc)).toEqual({ valid: true, errors: [] });
+  });
+
+  it('rejects low > high, non-integer dollars, and future dates', () => {
+    const doc = makeValidPublishableContent();
+    doc.cost.usLow = 60000;
+    doc.cost.usHigh = 40000;
+    expect(siteContentSchema.safeParse(doc).success).toBe(false);
+
+    const decDoc = makeValidPublishableContent();
+    decDoc.cost.bengaluruLow = 3500.5;
+    expect(siteContentSchema.safeParse(decDoc).success).toBe(false);
+
+    const futureDoc = makeValidPublishableContent();
+    futureDoc.cost.usDate = '2099-01-01';
+    expect(siteContentSchema.safeParse(futureDoc).success).toBe(false);
+  });
+
+  it('blocks publishing when exchange rate is outside 50-150 INR/USD', () => {
+    const lowFx = makeValidPublishableContent();
+    lowFx.cost.fxRate = 40;
+    expect(validateForPublish(lowFx).valid).toBe(false);
+
+    const highFx = makeValidPublishableContent();
+    highFx.cost.fxRate = 180;
+    expect(validateForPublish(highFx).valid).toBe(false);
+  });
+
+  it('emits warnings when US or Bengaluru figures fall outside typical bands', () => {
+    const doc = makeValidPublishableContent();
+    doc.cost.usLow = 2000;
+    doc.cost.bengaluruHigh = 45000;
+    const warnings = getCostWarnings(doc.cost);
+    expect(warnings.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('rejects HTML or >400 chars in ownerNote and invalid WhatsApp numbers', () => {
+    const htmlNote = makeValidPublishableContent();
+    htmlNote.ownerNote.text = 'Hello <script>alert(1)</script>';
+    expect(siteContentSchema.safeParse(htmlNote).success).toBe(false);
+
+    const longNote = makeValidPublishableContent();
+    longNote.ownerNote.text = 'a'.repeat(401);
+    expect(siteContentSchema.safeParse(longNote).success).toBe(false);
+
+    const badPhone = makeValidPublishableContent();
+    badPhone.contact.whatsappNumber = '+91 78146';
+    expect(siteContentSchema.safeParse(badPhone).success).toBe(false);
+
+    expect(isPlaceholderWhatsApp(`91${'9'.repeat(10)}`)).toBe(true);
+    expect(isPlaceholderWhatsApp('9999912345')).toBe(true);
+    expect(isPlaceholderWhatsApp('917814681855')).toBe(false);
+  });
+
+  it('enforces Bengaluru area allowlist and verified date on accreditation entries', () => {
+    const badArea = makeValidPublishableContent();
+    // @ts-expect-error testing invalid street locality
+    badArea.accreditation.entries[0].area = 'MG Road';
+    expect(siteContentSchema.safeParse(badArea).success).toBe(false);
+
+    const missingDate = makeValidPublishableContent();
+    missingDate.accreditation.entries[0].dateVerified = '';
+    expect(validateForPublish(missingDate).valid).toBe(false);
+  });
+});
+
+describe('WhatsApp link builder & build-time fallback', () => {
+  it('encodes WhatsApp messages cleanly', () => {
+    const url = buildWhatsAppLink("Hello Alok, I'd like to send my scans & reports.", '917814681855');
+    expect(url).toBe(
+      "https://wa.me/917814681855?text=Hello%20Alok%2C%20I'd%20like%20to%20send%20my%20scans%20%26%20reports."
+    );
+  });
+
+  it('falls back to safe defaults hiding unsourced figures when store is unreachable', async () => {
+    const { content, source } = await fetchPublishedContent({
+      reader: async () => {
+        throw new Error('ECONNREFUSED');
+      },
+    });
+    expect(source).toBe('defaults');
+    expect(isValidPublishedCost(content.cost as SiteContent['cost'])).toBe(false);
+    expect(computeCostPercentageRange(content.cost as SiteContent['cost'])).toBeNull();
+  });
+});
