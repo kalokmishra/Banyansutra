@@ -1,13 +1,13 @@
 # BanyanSutra — Standardized Hospital Estimate Request Brief
 
 **Document ID:** `BS-OPS-01`  
-**Use:** Internal & Partner Hospital International Billing Desk Template (Bengaluru)
+**Use:** Partner Hospital International Billing Desk Brief (Bengaluru)
 
 ---
 
 ## To: International Patient Services Desk — Partner Hospital (NABH / JCI)
 
-**From:** Alok — BanyanSutra Independent Patient Concierge, Bengaluru  
+**From:** Alok — BanyanSutra Patient Concierge Desk, Bengaluru (`+91 78146 81855`)  
 **Case Reference ID:** `BS-BLR-2026-___`  
 **Date:** `YYYY-MM-DD`
 
@@ -18,22 +18,22 @@
 - **Patient Age / Gender:** `[Age / Gender]`
 - **Current Location / Nationality:** `[City, Country]`
 - **Traveling Companions:** `[Solo / 1 Family Attendant / 2 Family Attendants]`
-- **Target Arrival Window:** `[Within 30 days / 1–3 months / Exploring]`
-- **Primary Clinical Concern:** `[Procedure Category]`
-- **Comorbidities / Medications:** `[Diabetes / Hypertension / Anticoagulants / None reported]`
-- **Attached Clinical Records:** `[MRI / X-Ray / CBCT / Echo / Lab Summary link]`
+- **Preferred Arrival Window:** `[Within 30 days / 1–3 months / Exploring]`
+- **Procedure Category:** `[Procedure Category]`
+- **Medical History / Medications:** `[Diabetes / Hypertension / Blood thinners / None reported]`
+- **Attached Clinical Records:** `[Secure link to MRI / X-Ray / CBCT / Echo / Lab Summary]`
 
-### 2. Required Items on Unedited Hospital Letterhead Estimate
+### 2. Required Items on Hospital-Issued Letterhead Estimate
 
-To enable an apples-to-apples comparison for the patient before they book flights, please issue an **unedited, stamped hospital letterhead estimate** within **24–48 hours** specifying:
+So the family can compare written estimates side by side before booking flights, please issue an **original, stamped hospital billing estimate** within **24–48 hours** listing:
 
-1. **Recommended Lead Surgeon:** Full name, qualifications/fellowships, and KMC/NMC registration number.
-2. **Proposed Clinical Protocol & Implant:** Exact surgical approach and FDA/CE-approved implant manufacturer & model (e.g., Stryker / DePuy / Zimmer / Nobel Biocare / Straumann).
-3. **Standard Stay Breakdown:** Inpatient nights (ward vs. ICU), room category (Private Single Room with companion bed), and estimated total days required in Bengaluru prior to Fit-to-Fly clearance.
-4. **All-Inclusive Estimate (USD & INR):** Clear total under the hospital's standard international billing schedule (1:1 walk-in rate parity).
-5. **Explicit Inclusions & Exclusions:** List what is covered vs. billed at actuals, including **per-day ICU contingency rate** and **extra ward night rate**.
-6. **15-Minute Video Consult Slots:** Provide 2 proposed time slots (IST) for a live Zoom/WhatsApp video review with the operating surgeon.
+1. **Proposed Lead Surgeon:** Full name, fellowship/training credentials, and KMC/NMC registration number.
+2. **Proposed Clinical Protocol & Implant:** Surgical approach and FDA/CE-approved implant manufacturer & model.
+3. **Expected Stay Breakdown:** Inpatient nights (ward vs. ICU), room category (Private Single Room with companion bed), and estimated total days in Bengaluru before surgeon-issued fit-to-fly review.
+4. **Written Estimate (USD & INR with FX basis):** Standard international walk-in billing rate (walk-in rate parity).
+5. **Explicit Inclusions & Exclusions:** What is covered vs. billed at actuals, including **per-day ICU contingency rate** and **extra ward night rate**.
+6. **15-Minute Surgeon Video Call Slots:** Two proposed time slots (IST) for a multi-party Zoom/WhatsApp call with the operating surgeon and family members abroad.
 
-### 3. Direct Settlement Confirmation
+### 3. Direct Payment Confirmation (No Patient Funds Handled)
 
-Please note: The patient will settle all surgical deposits and discharge balances **directly at your Hospital International Billing Counter** via wire transfer or card. BanyanSutra does not handle patient clinical funds.
+All surgical deposits and discharge balances will be settled **directly by the patient or family at your Hospital International Billing Desk** via wire transfer or card. BanyanSutra does not receive or hold patient funds.

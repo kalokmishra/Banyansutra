@@ -1,0 +1,16 @@
+# BanyanSutra — Pre-Launch Manual Verification Checklist
+
+Complete every item below before routing live patient inquiries to the production site.
+
+- [ ] **1. Real WhatsApp number tested (send and receive):** Confirm `+91 78146 81855` (`917814681855`) opens the correct BanyanSutra Bengaluru WhatsApp chat from desktop, iOS, and Android, and test both sending and receiving the pre-filled intake dossier message.
+- [ ] **2. Real domain set in `canonical` and `og:url`:** Replace every `https://[YOUR-DOMAIN]` placeholder in `index.html` (`<link rel="canonical">`, `og:url`, `og:image`, and `twitter:image`) with the live production domain.
+- [ ] **3. OG image created and previewed:** Replace the placeholder `/public/og-image.png` (1200×630) with the final branded social preview card and test the live URL in WhatsApp link preview and LinkedIn Post Inspector.
+- [ ] **4. Benchmark data date and exchange rate filled in:** Replace `dataAsOf: '[DATE]'`, `fxRate: '[RATE]'`, and `fxSource: '[FX SOURCE TO CONFIRM]'` in `src/config/siteConfig.ts` (and update `estimateInrApprox` values if INR equivalents are displayed).
+- [ ] **5. US benchmark source confirmed:** Replace `usBenchmarkSource: '[SOURCE TO CONFIRM]'` in `src/config/siteConfig.ts` with a verified self-pay pricing source (do not cite CMS as a self-pay source).
+- [ ] **6. Visa and FRRO rules checked on official Indian government sites:** Verify current e-Medical Visa, Medical Attendant Visa, Yellow Fever, and FRRO registration rules on `indianvisaonline.gov.in` and `indianfrro.gov.in`, and fill in `visaRulesLastReviewed: '[DATE]'` in `src/config/siteConfig.ts` and `docs/PATIENT_PRE_TRAVEL_CHECKLIST.md`.
+- [ ] **7. Hospital and surgeon consent to publish benchmark details:** Confirm written permission from partner hospitals/surgeons for any published fellowship/benchmark details, or confirm that the current regional anonymization (`South / North / East Bengaluru`, no years of experience) is sufficient.
+- [ ] **8. Funding disclosure reviewed by a lawyer:** Have Indian healthcare/corporate legal counsel review the hero funding disclosure, `docs/NON_CLINICAL_TERMS_AND_FIDUCIARY_CHARTER.md`, and the footer/intake non-clinical disclaimers.
+- [ ] **9. Privacy policy linked from the intake form and matches collected fields:** Confirm `docs/PRIVACY_AND_MEDICAL_DATA_POLICY.md` and the in-app Privacy Policy modal match the exact fields collected in `IntakeDossierSection.tsx`, fill in the data retention period (`[TO CONFIRM]`), and verify DPDP Act 2023 compliance.
+- [ ] **10. Opening hours and time zones confirmed:** Confirm staffed days (`Mon–Sat [CONFIRM]`) and IST window (`08:00–21:00 IST`) in `src/config/siteConfig.ts`, and verify the computed Nairobi, Muscat, London, US Eastern, and US Pacific hours.
+- [ ] **11. Accessibility check (keyboard, screen reader, 375px width):** Test full keyboard tabbing (header, procedure tabs, expandable benchmark table, FAQ accordions, intake form, legal modal Escape key), check WCAG AA contrast, verify `prefers-reduced-motion`, and inspect the hero + sticky mobile bar on a 375px-wide screen.
+- [ ] **12. Lighthouse run on mobile:** Run Google Lighthouse (Mobile) against the deployed Vercel URL and confirm Performance, Accessibility, Best Practices, and SEO scores meet production targets with zero console or CSP errors.

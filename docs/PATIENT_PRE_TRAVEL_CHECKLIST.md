@@ -1,33 +1,34 @@
 # BanyanSutra — Patient & Companion Pre-Travel Checklist (Bengaluru)
 
 **Document ID:** `BS-DOC-03`  
-**Audience:** International Patients (East Africa, GCC, UK, North America) & Global NRIs
+**Last Reviewed:** `[DATE]`  
+**Audience:** Families traveling from East Africa, the GCC, UK, and North America, and NRIs caring for parents in India
 
 ---
 
-## Phase 1: Before Requesting Unedited Hospital Estimates (Hours 0–48)
+## Step 1: Preparing for Written Hospital Estimates (Within 24–48 Hours)
 
-- [ ] **Latest Clinical Scans:** Gather your recent MRI, X-ray, dental OPG/CBCT, echocardiogram, or coronary angiogram (clear phone photos of reports or a Google Drive / DICOM link are sufficient for initial surgeon review).
-- [ ] **Medication & History List:** Write down all daily prescriptions (especially blood thinners like aspirin/clopidogrel/apixaban, diabetes meds, and blood pressure medications) plus any drug allergies.
-- [ ] **Questions for the 15-Minute Surgeon Video Consult:** Prepare 3–5 questions regarding implant manufacturer/model, expected inpatient nights, physiotherapy schedule, and safe Fit-to-Fly timing.
+- [ ] **Recent Clinical Scans:** Gather your latest MRI, X-ray, dental OPG/CBCT, echocardiogram, or angiogram. Do not upload medical reports into our web form—share them securely once your WhatsApp thread opens.
+- [ ] **Daily Medication & History List:** Write down all daily prescriptions (especially blood thinners, diabetes meds, and blood pressure meds) plus drug allergies.
+- [ ] **Questions for Your 15-Minute Surgeon Video Call:** Prepare 3–5 questions about surgical approach, FDA/CE implant brand, expected inpatient stay, rehab plan, and typical recovery timing. Invite family members abroad to join the same call.
 
-## Phase 2: Visa & Travel Preparation (Days 3–7)
+## Step 2: Medical Visa & Banking Preparation (Before Travel)
 
-- [ ] **Valid Passports:** Ensure passports for the patient and 1–2 traveling family companions have at least **6 months validity** and 2 blank pages.
-- [ ] **Hospital Visa Invitation Letter (VIL):** Once you choose your Bengaluru hospital, receive the stamped VIL naming both the patient and accompanying medical attendants.
-- [ ] **Indian e-Medical Visa & e-Medical Attendant Visa:** Apply exclusively on the official Government of India portal (`indianvisaonline.gov.in`). Standard processing is 48–72 hours. *(OCI cardholders do not require a medical visa.)*
-- [ ] **Yellow Fever Vaccination Certificate:** Required for travelers arriving from Yellow Fever endemic countries (including Kenya, Uganda, Tanzania, Ethiopia, Nigeria, and others). Carry the original physical yellow card.
-- [ ] **Notify Your Bank for Direct Hospital Payment:** Alert your home bank or Wise account before departure so international card swipes or wire transfers to the hospital's official counter clear without fraud blocks.
+- [ ] **Valid Passports:** Check that passports for you and 1–2 traveling family attendants have at least **6 months validity** and 2 blank pages.
+- [ ] **Hospital Visa Invitation Letter (VIL):** Once you choose a hospital, the hospital issues a stamped VIL covering the patient and 1–2 accompanying attendants.
+- [ ] **Indian e-Medical & Medical Attendant Visa:** Apply exclusively through the official Government of India portal (`indianvisaonline.gov.in`). *(OCI cardholders follow OCI travel rules.)* **Check current government requirements; processing times and registration rules change. Last reviewed: `[DATE]`.**
+- [ ] **Yellow Fever Vaccination Certificate:** Check current Indian entry health rules and carry the original physical yellow card if arriving from an endemic country.
+- [ ] **Notify Your Bank for Direct Hospital Payment:** Alert your bank or Wise account before flying so direct card or wire payments at the hospital's official international billing desk clear without fraud holds.
 
-## Phase 3: Packing for a Bengaluru Recovery Stay
+## Step 3: Packing for Your Bengaluru Recovery Stay
 
-- [ ] Loose, front-button clothing or wide-leg trousers (essential after knee replacement or cardiac procedures).
-- [ ] Printed copies of your e-Medical Visa approval, Hospital VIL, and passport bio pages (2 sets).
-- [ ] Current prescriptions in original pharmacy bottles (7–10 days supply for transit).
-- [ ] Unlocked smartphone (eSIM-capable or physical SIM slot for a local Indian Airtel/Jio SIM upon arrival at BLR).
+- [ ] Loose, front-button clothing or wide-leg trousers for comfortable post-op movement.
+- [ ] Two printed sets of your e-Medical Visa approval, Hospital VIL, and passport bio pages.
+- [ ] Current prescriptions in original pharmacy containers for transit.
+- [ ] Unlocked phone (eSIM or physical SIM slot) for a local Indian SIM card on arrival.
 
-## Phase 4: Arrival at BLR & Mandatory Compliance
+## Step 4: Arrival at BLR & Discharge Records
 
-- [ ] **Wheelchair Assistance:** Request airline wheelchair assistance at booking if mobility is limited; our Bengaluru coordinator meets you outside arrivals at Kempegowda International Airport (BLR).
-- [ ] **FRRO Registration:** Foreign nationals arriving on a Medical Visa must complete online FRRO registration within 14 days of arrival (or per visa stamp instructions). BanyanSutra handles this filing alongside the hospital's international desk.
-- [ ] **Implant Barcode & Discharge Dossier:** Before discharge, verify you receive the physical manufacturer implant warranty/barcode card, full itemized hospital tax receipt, and signed **Fit-to-Fly clearance letter**.
+- [ ] **Airport Pickup & Wheelchair Help:** Request airline wheelchair assistance when booking your flight if mobility is limited; share your flight number with BanyanSutra (`+91 78146 81855`) for BLR pickup.
+- [ ] **FRRO Registration:** Check current FRRO rules at `indianfrro.gov.in` (rules and deadlines change; last reviewed `[DATE]`). BanyanSutra assists with the paperwork alongside the hospital's international desk.
+- [ ] **Before Flying Home:** Confirm you have collected your physical implant barcode/warranty card, itemized hospital tax receipts, discharge summary, and **surgeon-issued fit-to-fly clearance coordinated by the hospital**.

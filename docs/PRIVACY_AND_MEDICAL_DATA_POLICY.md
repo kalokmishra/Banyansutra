@@ -1,37 +1,45 @@
 # BanyanSutra — Privacy & Medical Data Handling Policy
 
 **Document ID:** `BS-DOC-01`  
-**Effective Date:** December 2026  
-**Entity:** BanyanSutra — Independent Patient Concierge • Bengaluru, Karnataka, India
+**Last Reviewed:** `[DATE]`  
+**Entity:** BanyanSutra — Patient Concierge Desk • Bengaluru, Karnataka, India  
+**Contact:** Alok at BanyanSutra Bengaluru (`+91 78146 81855`)
 
 ---
 
 ## 1. Plain-Spoken Commitment
 
-BanyanSutra handles sensitive health records (MRIs, X-rays, CBCT dental scans, lab summaries, medication lists) and travel identity documents (passport bio pages) solely to coordinate hospital estimates, surgeon video consults, and medical visa invitation letters at the explicit request of the patient or their authorized family representative.
+BanyanSutra handles family contact details, clinical scans (MRIs, X-rays, CBCT dental imaging, lab summaries), and travel identity documents solely to coordinate hospital-issued billing estimates, 15-minute surgeon video consults, and hospital Visa Invitation Letters at your explicit request.
 
-We do **not** sell, rent, advertise against, or broker patient contact details or clinical scans to third-party marketing lists.
+We do **not** sell, rent, advertise against, or broker your contact details or medical records to third-party marketing lists.
 
-## 2. Information We Collect
+## 2. What the Website Intake Form Collects
 
-When you prepare a Case Dossier or message our Bengaluru desk on WhatsApp, we may receive:
+The web intake form on our site collects only these non-clinical details:
 
-- **Contact & Logistics Details:** Patient or family contact name, WhatsApp number, current city/country, companion count, and preferred travel timeline.
-- **Clinical Records (Shared Voluntarily via WhatsApp/Email):** Imaging links (DICOM/Google Drive), radiology reports, dental OPG/CBCT scans, discharge summaries, and current medication lists.
-- **Travel Documents (Only When Requesting a Visa Invitation Letter):** Passport bio page scans for the patient and up to 2 traveling medical attendants.
+- Procedure Category
+- Patient Location (City & Country)
+- Who is the patient (Myself, My Parent(s), Spouse / Family Member)
+- Companion Count (Traveling Solo, 1 Family Attendant, 2 Family Attendants)
+- Preferred Timeline
+- Patient / Family Contact Name
+- WhatsApp Number (with country code)
 
-## 3. How Your Medical & Identity Files Are Used
+**How form details are sent:** Form fields are composed locally in your browser to pre-fill a direct WhatsApp message to BanyanSutra Bengaluru (`+91 78146 81855`). Your details are sent via WhatsApp only when you choose to send that message.
 
-1. **Hospital Estimate Review:** Your scans and medical summary are shared exclusively with the International Patient Desk and designated specialist surgeons at the 3 accredited Bengaluru hospitals shortlisted for your case.
-2. **Visa Invitation Letters (VIL):** Passport bio pages are forwarded solely to your chosen hospital's international desk to issue official Visa Invitation Letters for Indian e-Medical / Medical Attendant Visas, and (if requested) for mandatory FRRO compliance after arrival.
-3. **Recovery Logistics:** Only non-clinical logistical details (check-in dates, wheelchair requirements, number of companions) are shared with vetted airport transfer drivers or serviced recovery apartments.
+**Do not send medical reports through the web form:** Please do not paste or attach medical scans or reports in the website form. Once your WhatsApp thread opens, our coordinator will guide you on sharing scans securely.
 
-## 4. Data Minimization & Deletion Rights (India DPDP Act 2023 Aligned)
+## 3. How Medical Scans & Travel Documents Are Used
 
-- **Retention:** Active case files are retained only for the duration of your pre-travel coordination, Bengaluru stay, and post-operative follow-up window (up to 6 months post-discharge unless you request earlier deletion).
-- **Immediate Erasure:** You may message `Delete my records` along with your Case Reference ID (`BS-BLR-2026-XXX`) on WhatsApp at any time. BanyanSutra will permanently delete your scans, passport copies, and contact record from our working archive within 72 hours and confirm completion.
-- **Website Analytics & Tracking:** The BanyanSutra web application does not transmit your intake form fields to external ad networks or store medical records in browser databases; form data is composed locally in your browser solely to pre-fill your direct WhatsApp message.
+1. **Hospital Estimate Review:** Clinical scans and medication lists shared by you are forwarded exclusively to the International Patient Desk and designated specialist surgeons at the three shortlisted NABH/JCI hospitals in Bengaluru.
+2. **Visa Invitation Letters (VIL):** Passport bio pages are forwarded solely to your chosen hospital's international desk to issue official Visa Invitation Letters for the patient and 1–2 family attendants, and (if requested) to assist with current FRRO paperwork after arrival.
+3. **Recovery Logistics:** Only non-clinical logistical details (arrival dates, wheelchair needs, companion count) are shared with airport pickup drivers or recovery stay providers.
 
-## 5. Contact for Privacy Requests
+## 4. Third-Party Web Font Loading (Google Fonts)
 
-Direct all privacy, access, or deletion requests to **Alok at BanyanSutra Bengaluru** via our official Bengaluru Desk WhatsApp channel.
+Typography on the BanyanSutra website (`Newsreader`, `Plus Jakarta Sans`, and `JetBrains Mono`) is loaded from **Google Fonts** (`fonts.googleapis.com` and `fonts.gstatic.com`). When your browser loads these font files, Google receives standard HTTP request data such as your IP address and browser user-agent.
+
+## 5. Retention Period & Deletion Rights (India DPDP Act 2023 Aligned)
+
+- **Retention Period:** `[TO CONFIRM]` — Active case files are kept only as long as needed for pre-travel coordination, your Bengaluru stay, and post-return follow-up, subject to the confirmed retention schedule.
+- **Deletion Requests:** You may message `Delete my records` along with your Case Reference ID (`BS-BLR-2026-XXX`) to `+91 78146 81855` on WhatsApp at any time. BanyanSutra will delete your scans, passport copies, and contact details from our working archive and confirm completion.

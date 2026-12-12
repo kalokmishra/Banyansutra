@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X, Copy, Check } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
 
 export type LegalDocumentKey = 'privacy' | 'fiduciary' | 'checklist';
 
@@ -20,14 +21,14 @@ interface DocumentDefinition {
 const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
   privacy: {
     code: 'BS-DOC-01',
-    updated: 'DECEMBER 2026',
+    updated: siteConfig.benchmarkDisclosure.visaRulesLastReviewed,
     title: 'Privacy & Medical Data Handling Policy',
     subtitle: 'How BanyanSutra protects your clinical scans, lab summaries, and passport copies.',
     sections: [
       {
         heading: '1. Plain-Spoken Commitment',
         paragraphs: [
-          'BanyanSutra handles clinical scans (MRIs, X-rays, CBCT dental imaging, lab summaries) and travel identity pages solely to coordinate unedited hospital estimates, 15-minute surgeon video consults, and Visa Invitation Letters at your explicit request.',
+          'BanyanSutra handles clinical scans (MRIs, X-rays, CBCT dental imaging, lab summaries) and travel identity pages solely to coordinate hospital-issued estimates, surgeon video consults, and Visa Invitation Letters at your explicit request.',
           'We never sell, rent, advertise against, or broker patient contact details or medical records to third-party marketing lists.',
         ],
       },
@@ -36,75 +37,76 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
         bullets: [
           'Hospital Estimate Review: Shared exclusively with the International Patient Desk and designated specialist surgeons at the 3 shortlisted NABH/JCI Bengaluru hospitals.',
           'Visa Invitation Letters (VIL): Passport bio pages are forwarded solely to your chosen hospital to issue official VILs for the patient and up to 2 family attendants.',
-          'Recovery Logistics: Only non-clinical logistics (arrival dates, wheelchair assistance, companion count) are shared with airport transfers or vetted recovery apartments.',
+          'Recovery Logistics: Only non-clinical logistics (arrival dates, wheelchair assistance, companion count) are shared with airport transfers or recovery apartments.',
         ],
       },
       {
-        heading: '3. Browser Privacy & Immediate Deletion Rights (DPDP Act 2023 Aligned)',
+        heading: '3. Website Form, Fonts & Deletion Rights (DPDP Act 2023 Aligned)',
         paragraphs: [
-          'Our website intake form composes your Case Dossier locally in your browser to pre-fill your WhatsApp message—it does not transmit health information to ad networks.',
-          'You may message "Delete my records" with your Case Reference ID (BS-BLR-2026-XXX) on WhatsApp at any time. BanyanSutra permanently erases your scans, passport copies, and contact details from our working archive within 72 hours.',
+          'Our website intake form collects only Procedure Category, Patient Location, Patient Relationship, Companion Count, Preferred Timeline, Contact Name, and WhatsApp Number. Details are composed locally in your browser to pre-fill WhatsApp. Please do not send medical reports through this form; scans are shared securely once your WhatsApp thread opens.',
+          'Typography on this site is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Loading web fonts sends standard browser request data (such as IP address and user-agent) to Google.',
+          'Retention period: [TO CONFIRM]. You may message "Delete my records" with your Case Reference ID (BS-BLR-2026-XXX) on WhatsApp at any time, and BanyanSutra will remove your files from our working archive.',
         ],
       },
     ],
   },
   fiduciary: {
     code: 'BS-DOC-02',
-    updated: 'DECEMBER 2026',
-    title: 'Non-Clinical Terms & Fiduciary Charter',
-    subtitle: 'Our binding rules on ₹0 patient fees, direct hospital payment, and non-clinical scope.',
+    updated: siteConfig.benchmarkDisclosure.visaRulesLastReviewed,
+    title: 'Non-Clinical Terms & Fee Charter',
+    subtitle: 'Our rules on ₹0 patient fees, hospital funding disclosure, direct payment, and non-clinical scope.',
     sections: [
       {
-        heading: '1. Independent Non-Clinical Scope',
+        heading: '1. Non-Clinical Scope',
         paragraphs: [
-          'BanyanSutra is an independent, non-clinical patient concierge and advocacy desk in Bengaluru. We do not provide medical advice, diagnosis, or treatment. All clinical care and surgical decisions are delivered exclusively by licensed physicians registered with the NMC/KMC at accredited partner hospitals.',
+          'BanyanSutra is a non-clinical patient concierge desk in Bengaluru. We do not provide medical advice, diagnosis, clinical clearance, or treatment. All clinical care and surgical decisions are delivered exclusively by licensed physicians registered with the NMC/KMC at accredited partner hospitals.',
         ],
       },
       {
-        heading: '2. The Three Fiduciary Rules',
+        heading: '2. Fee Structure & No Patient Funds Handled',
         bullets: [
-          '₹0 Patient Coordination Fee: Families owe BanyanSutra nothing for gathering 3 unedited hospital estimates, setting up the 15-minute surgeon video consult, or beside-you ground companionship in Bengaluru.',
-          'Direct Payment to Hospital (Zero Escrow): BanyanSutra never holds or routes surgical funds. Every rupee or dollar of clinical billing settles directly at the hospital’s official International Billing Counter under the hospital’s registered tax ID.',
-          'Unedited Estimates & 1:1 Rate Parity: Partner hospitals fund our facilitation from dedicated international outreach budgets. Your hospital invoice matches walking in unassisted.',
+          '₹0 Patient Fee & Funding Disclosure: Partner hospitals pay BanyanSutra a facilitation fee from their international outreach budgets. BanyanSutra does not receive a fee from the patient, and this fee does not change the hospital’s bill, which matches the walk-in international rate.',
+          'Direct Payment to Hospital (No Patient Funds Handled): BanyanSutra never collects, holds, or routes clinical funds. Every rupee or dollar of clinical billing settles directly at the hospital’s official International Billing Counter under the hospital’s registered tax ID.',
+          'Hospital-Issued Estimates: All clinical estimates forwarded by BanyanSutra are original documents issued directly by partner hospitals and are not altered by BanyanSutra.',
         ],
       },
       {
         heading: '3. Contingencies & Third-Party Actuals',
         paragraphs: [
-          'Airfare, Indian e-Medical Visa fees, serviced recovery stays, and outpatient physiotherapy are billed at actuals by their respective providers. Initial hospital estimates disclose per-day ICU and extra-ward contingency rates in writing before you book any flight.',
+          'Airfare, Indian e-Medical Visa government fees, serviced recovery stays, and outpatient physiotherapy are billed at actuals by their respective providers. Initial hospital estimates disclose per-day ICU and extra-ward contingency rates in writing before you book any flight.',
         ],
       },
     ],
   },
   checklist: {
     code: 'BS-DOC-03',
-    updated: 'DECEMBER 2026',
+    updated: siteConfig.benchmarkDisclosure.visaRulesLastReviewed,
     title: 'Patient & Companion Pre-Travel Checklist',
     subtitle: 'Practical readiness steps for traveling from East Africa, the GCC, UK, US, or across India.',
     sections: [
       {
-        heading: '1. For Your 24–48 Hour Unedited Estimates',
+        heading: '1. For Your 24–48 Hour Hospital Estimates',
         bullets: [
-          'Latest MRI, X-ray, dental OPG/CBCT, echocardiogram, or angiogram (report photos or Google Drive / DICOM link).',
+          'Latest MRI, X-ray, dental OPG/CBCT, echocardiogram, or angiogram (report photos or Google Drive / DICOM link, shared securely after initial WhatsApp contact).',
           'Full daily medication list (especially blood thinners, diabetes, and blood pressure prescriptions) plus allergies.',
-          '3–5 clinical questions ready for your 15-minute surgeon video consult before booking airfare.',
+          '3–5 clinical questions ready for your surgeon video consult before booking airfare.',
         ],
       },
       {
-        heading: '2. Visa, Banking & Vaccinations (Days 3–7)',
+        heading: '2. Visa, Banking & Vaccinations',
         bullets: [
           'Passports for the patient and 1–2 family companions with at least 6 months validity and 2 blank pages.',
-          'Apply for Indian e-Medical & e-Medical Attendant Visas solely on indianvisaonline.gov.in using your hospital VIL (OCI holders are exempt).',
-          'Yellow Fever Certificate: Carry the original physical yellow card if traveling from endemic countries (e.g., Kenya, Uganda, Tanzania, Ethiopia, Nigeria).',
+          `Apply for Indian e-Medical & e-Medical Attendant Visas solely on indianvisaonline.gov.in using your hospital VIL (OCI holders follow OCI rules). Check current government requirements; processing times and registration rules change. Last reviewed: ${siteConfig.benchmarkDisclosure.visaRulesLastReviewed}.`,
+          'Yellow Fever Certificate: Check current Indian entry health rules and carry the original physical card if arriving from an endemic country.',
           'Notify your bank or Wise account before flying so direct payments at the hospital international counter clear smoothly.',
         ],
       },
       {
-        heading: '3. Bengaluru Arrival & Discharge Verification',
+        heading: '3. Bengaluru Arrival & Discharge Records',
         bullets: [
           'Request airline wheelchair assistance at booking if needed; our Bengaluru coordinator meets you outside BLR arrivals.',
-          'Mandatory FRRO medical visa registration is handled by our desk alongside your hospital international counter.',
-          'Before leaving Bengaluru, collect your physical FDA/CE implant barcode warranty card, itemized hospital tax receipt, and signed Fit-to-Fly letter.',
+          'Check current FRRO registration requirements on indianfrro.gov.in; our desk assists with filing alongside the hospital international counter.',
+          'Before leaving Bengaluru, collect your physical FDA/CE implant barcode warranty card, itemized hospital tax receipt, and surgeon-issued fit-to-fly clearance coordinated by the hospital.',
         ],
       },
     ],
@@ -170,7 +172,7 @@ export function LegalDocumentModal({ documentKey, onClose }: LegalDocumentModalP
         <div className="bg-[#FAF9F6] border-b border-[#E5E2DC] px-5 sm:px-6 py-4 flex items-start justify-between gap-4 shrink-0">
           <div>
             <p className="font-mono text-[10.5px] tracking-[0.07em] text-[#9A3412] font-semibold">
-              {doc.code} · EFFECTIVE {doc.updated}
+              {doc.code} · LAST REVIEWED {doc.updated}
             </p>
             <h2
               id="banyansutra-doc-title"

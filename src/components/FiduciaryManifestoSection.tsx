@@ -3,10 +3,13 @@ import { BanyanSutraLogoMark } from './BanyanSutraIcons';
 
 export function FiduciaryManifestoSection() {
   return (
-    <section id="how-we-get-paid" className="border-b border-[#E5E2DC] bg-[#FFFFFF]">
+    <section className="border-b border-[#E5E2DC] bg-[#FFFFFF]">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
         {/* Concise, Warm "Why BanyanSutra" Editorial Micro-Story Band */}
-        <div className="mb-14 bg-[#ECFDF5] border border-[#14532D]/20 rounded-[6px] p-6 sm:p-8 lg:p-10">
+        <div
+          id="why-banyansutra"
+          className="scroll-mt-24 mb-14 bg-[#ECFDF5] border border-[#14532D]/20 rounded-[6px] p-6 sm:p-8 lg:p-10"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
@@ -33,9 +36,12 @@ export function FiduciaryManifestoSection() {
           </div>
         </div>
 
-        {/* Two-Column Fiduciary Manifesto */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Fiduciary Thesis + Payment Flow Ledger */}
+        {/* Two-Column Fee & Direct Settlement Manifesto */}
+        <div
+          id="how-we-get-paid"
+          className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+        >
+          {/* Left Column: Fee Thesis + Payment Flow Ledger */}
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#9A3412] font-medium">
               {siteConfig.fiduciaryManifesto.kicker}
@@ -52,8 +58,8 @@ export function FiduciaryManifestoSection() {
             {/* Tactile Settlement Verification Box */}
             <div className="mt-8 bg-[#FAF9F6] border border-[#E5E2DC] rounded-[6px] p-5">
               <div className="font-mono text-[10.5px] tracking-[0.07em] text-[#4B5563] pb-2.5 border-b border-[#E5E2DC] flex items-center justify-between">
-                <span>SETTLEMENT AUDIT RULE</span>
-                <span className="text-[#14532D] font-medium">VERIFIABLE</span>
+                <span>SETTLEMENT RULE</span>
+                <span className="text-[#14532D] font-medium">NO PATIENT FUNDS HANDLED</span>
               </div>
 
               <dl className="mt-3.5 space-y-3 text-[13px]">

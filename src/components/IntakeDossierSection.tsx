@@ -5,11 +5,14 @@ import {
   ProcedureId,
   formatUsd,
   buildWhatsAppUrl,
+  computeProcedureMetrics,
 } from '../config/siteConfig';
+import type { LegalDocumentKey } from './LegalDocumentModal';
 
 interface IntakeDossierSectionProps {
   selectedProcedure: ProcedureId;
   onSelectProcedure: (procedure: ProcedureId) => void;
+  onOpenDocument: (key: LegalDocumentKey) => void;
 }
 
 type ProcedureSelectionValue = ProcedureId | 'other';
@@ -40,6 +43,7 @@ function generateReferenceId(name: string, city: string): string {
 export function IntakeDossierSection({
   selectedProcedure,
   onSelectProcedure,
+  onOpenDocument,
 }: IntakeDossierSectionProps) {
   const [procedureValue, setProcedureValue] = useState<ProcedureSelectionValue>(selectedProcedure);
   const [patientLocation, setPatientLocation] = useState('');
@@ -64,7 +68,7 @@ export function IntakeDossierSection({
   });
   const [copied, setCopied] = useState(false);
 
-  // Sync procedure dropdown when user clicks from the Cost Ledger or Hospital Estimates table
+  // Sync procedure dropdown when user clicks from the Cost Comparison or Hospital Estimates table
   useEffect(() => {
     setProcedureValue(selectedProcedure);
   }, [selectedProcedure]);
@@ -108,10 +112,7 @@ export function IntakeDossierSection({
       ? matchedProfile.fullName
       : 'Other Surgical / Medical Specialty';
     const estimatedSavingsText = matchedProfile
-      ? `${formatUsd(
-          matchedProfile.usCost -
-            (matchedProfile.bengaluruHospitalCost + matchedProfile.travelStayCost)
-        )} est. net savings vs. US out-of-pocket`
+      ? `${formatUsd(computeProcedureMetrics(matchedProfile).netCashSaved)} indicative net difference vs. US hospital benchmark`
       : null;
 
     const today = new Date().toLocaleDateString('en-US', {
@@ -143,7 +144,7 @@ export function IntakeDossierSection({
     return [
       `Hello ${siteConfig.brand.advisorName} at ${siteConfig.brand.name} Bengaluru,`,
       ``,
-      `I am sharing my intake dossier to request unedited hospital billing desk estimates (within 24–48 hours) and a 15-minute surgeon video consult before booking any flight.`,
+      `I am sharing my intake details to request hospital-issued billing desk estimates (within 24–48 hours) and a surgeon video consult before booking any flight.`,
       ``,
       `Case Reference: ${dossier.referenceId}`,
       `Procedure Category: ${dossier.procedureLabel}`,
@@ -154,7 +155,7 @@ export function IntakeDossierSection({
       `Contact Name: ${dossier.contactName}`,
       `WhatsApp Number: ${dossier.whatsappNumber}`,
       `Documents Ready: ${
-        docsReadyList.length > 0 ? docsReadyList.join('; ') : 'Will share scans shortly'
+        docsReadyList.length > 0 ? docsReadyList.join('; ') : 'Will share scans securely shortly'
       }`,
     ].join('\n');
   };
@@ -171,10 +172,10 @@ export function IntakeDossierSection({
   };
 
   return (
-    <section id="request-estimate" className="border-b border-[#E5E2DC] bg-[#FFFFFF]">
+    <section id="request-estimate" className="scroll-mt-20 border-b border-[#E5E2DC] bg-[#FFFFFF]">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Intake Context + 24–48 Hour Commitment + 3-Document Checklist */}
+          {/* Left Column: Intake Context + 24–48 Hour Summary + Desk Hours by Time Zone + 3-Document Checklist */}
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.08em] text-[#9A3412] font-medium">
               24–48 HOUR ESTIMATE DESK · ₹0 PATIENT FEE
@@ -185,21 +186,41 @@ export function IntakeDossierSection({
             </h2>
 
             <p className="text-[15px] leading-[1.68] text-[#4B5563] mt-4">
-              Share your procedure category, location, companion count, and preferred timeline. We generate a reference ID and open a pre-filled WhatsApp message directly to Alok at BanyanSutra Bengaluru—so unedited hospital estimates can be shared within 24–48 hours.
+              Share your procedure category, location, companion count, and preferred timeline. We generate a reference ID and prepare a pre-filled WhatsApp message directly to Alok at BanyanSutra Bengaluru ({siteConfig.brand.whatsappDisplay}).
             </p>
 
-            {/* Soft Moss Tint Turnaround Guarantee */}
+            {/* Soft Moss Tint Turnaround Summary */}
             <div className="mt-6 bg-[#ECFDF5] border border-[#14532D]/20 rounded-[6px] p-4">
               <p className="font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#14532D]">
                 WHAT HAPPENS NEXT (24–48 HOURS)
               </p>
               <p className="text-[13px] leading-relaxed text-[#111827] mt-1.5">
-                Unedited hospital billing desk estimates from 3 NABH/JCI Bengaluru hospitals are shared within 24–48 hours of receiving your scans, followed by a 15-minute surgeon video consult before you book a flight.
+                Hospital-issued billing desk estimates from 3 NABH/JCI Bengaluru hospitals are typically shared within 24–48 hours after scans are received, followed by a surgeon video consult before you book a flight.
               </p>
             </div>
 
+            {/* Computed Regional Desk Hours */}
+            <div className="mt-6 bg-[#FAF9F6] border border-[#E5E2DC] rounded-[6px] p-4">
+              <p className="font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#111827]">
+                DESK HOURS ({siteConfig.brand.deskDays.toUpperCase()}) BY REGION
+              </p>
+              <dl className="mt-2.5 space-y-1.5 text-[12px]">
+                {siteConfig.brand.regionalDeskHours.map((entry) => (
+                  <div
+                    key={entry.region}
+                    className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E2DC]/60 last:border-b-0 pb-1 last:pb-0"
+                  >
+                    <dt className="text-[#4B5563]">{entry.region}</dt>
+                    <dd className="font-mono text-[11px] text-[#111827] tabular-nums">
+                      {entry.hours}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
             {/* 3 Documents Needed Next */}
-            <div className="mt-8 pt-6 border-t border-[#E5E2DC]">
+            <div className="mt-7 pt-6 border-t border-[#E5E2DC]">
               <h3 className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#111827]">
                 3 DOCUMENTS HELPFUL AFTER HANDOFF
               </h3>
@@ -234,6 +255,12 @@ export function IntakeDossierSection({
                   <span className="font-mono text-[10.5px] text-[#14532D] tracking-[0.05em]">
                     24–48 HR ESTIMATES
                   </span>
+                </div>
+
+                <div className="bg-[#ECFDF5]/60 border-b border-[#E5E2DC] px-6 py-3">
+                  <p className="text-[13px] font-medium text-[#14532D] leading-snug">
+                    {siteConfig.intakeForm.reassuranceAboveForm}
+                  </p>
                 </div>
 
                 <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-8 space-y-6">
@@ -416,17 +443,39 @@ export function IntakeDossierSection({
                   )}
 
                   {/* Submit Button */}
-                  <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E5E2DC]">
-                    <p className="text-[12px] text-[#4B5563]">
-                      Unedited hospital estimates shared within 24–48 hours. ₹0 patient fee.
-                    </p>
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 bg-[#14532D] hover:bg-[#0F3F22] text-white text-[14px] font-medium px-6 py-3 rounded-[6px] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#14532D]"
-                    >
-                      <span>Prepare WhatsApp Dossier</span>
-                      <ArrowRight size={16} strokeWidth={1.75} />
-                    </button>
+                  <div className="pt-3 space-y-3 border-t border-[#E5E2DC]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <p className="text-[12px] text-[#4B5563]">
+                        Hospital-issued estimates typically shared within 24–48 hours. ₹0 patient fee.
+                      </p>
+                      <button
+                        type="submit"
+                        className="inline-flex items-center justify-center gap-2 bg-[#14532D] hover:bg-[#0F3F22] text-white text-[14px] font-medium px-6 py-3 rounded-[6px] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#14532D]"
+                      >
+                        <span>Prepare WhatsApp Dossier</span>
+                        <ArrowRight size={16} strokeWidth={1.75} />
+                      </button>
+                    </div>
+
+                    {/* Privacy Notice & Policy Link directly beneath Prepare WhatsApp Dossier button */}
+                    <div className="pt-2 space-y-2 text-[12px] leading-relaxed text-[#4B5563]">
+                      <p>
+                        {siteConfig.intakeForm.privacyNotice}{' '}
+                        <button
+                          type="button"
+                          onClick={() => onOpenDocument('privacy')}
+                          className="font-medium text-[#14532D] hover:text-[#9A3412] underline underline-offset-4 cursor-pointer"
+                        >
+                          Privacy &amp; Medical Data Policy
+                        </button>
+                      </p>
+                      <p className="text-[11.5px] text-[#4B5563] border-t border-[#E5E2DC] pt-2">
+                        <span className="font-mono text-[10.5px] font-semibold text-[#9A3412]">
+                          NON-CLINICAL DISCLOSURE:{' '}
+                        </span>
+                        {siteConfig.footer.legalDisclaimer}
+                      </p>
+                    </div>
                   </div>
                 </form>
               </div>
@@ -444,7 +493,7 @@ export function IntakeDossierSection({
                     </div>
                   </div>
                   <span className="font-mono text-[10.5px] font-semibold tracking-[0.08em] text-[#9A3412] border border-[#9A3412]/45 bg-[#FFFFFF] px-2.5 py-1 rounded-[2px]">
-                    24–48 HR ESTIMATES CONFIRMED
+                    READY FOR WHATSAPP HANDOFF
                   </span>
                 </div>
 
@@ -453,9 +502,9 @@ export function IntakeDossierSection({
                   <p className="text-[13.5px] leading-relaxed text-[#4B5563] pb-5 border-b border-[#E5E2DC]">
                     Tap below to send this pre-filled dossier to{' '}
                     <span className="font-semibold text-[#111827]">
-                      Alok at BanyanSutra Bengaluru
+                      Alok at BanyanSutra Bengaluru ({siteConfig.brand.whatsappDisplay})
                     </span>
-                    . Once you share your scans on WhatsApp, unedited hospital billing desk estimates will be shared within{' '}
+                    . Once you share your scans securely on WhatsApp, hospital-issued billing desk estimates are typically shared within{' '}
                     <span className="font-semibold text-[#14532D]">24–48 hours</span>.
                   </p>
 
@@ -572,6 +621,17 @@ export function IntakeDossierSection({
                       <span>Message Alok at BanyanSutra Bengaluru on WhatsApp</span>
                       <ArrowRight size={16} strokeWidth={1.75} className="shrink-0" />
                     </a>
+
+                    <p className="text-[12px] text-[#4B5563]">
+                      {siteConfig.intakeForm.privacyNotice}{' '}
+                      <button
+                        type="button"
+                        onClick={() => onOpenDocument('privacy')}
+                        className="font-medium text-[#14532D] hover:text-[#9A3412] underline underline-offset-4 cursor-pointer"
+                      >
+                        Privacy &amp; Medical Data Policy
+                      </button>
+                    </p>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                       <button
