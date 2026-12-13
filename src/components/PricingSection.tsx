@@ -13,6 +13,7 @@ export function PricingSection({
 }: PricingSectionProps) {
   const pricing = publishedContent.pricing;
   const [expandedCard, setExpandedCard] = useState<'card1' | 'card2' | null>(null);
+  const [expandedFeeInfo, setExpandedFeeInfo] = useState<'earn' | 'pay' | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTooltip, setActiveTooltip] = useState<'card1' | 'card2' | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -61,8 +62,14 @@ export function PricingSection({
     onAddPresence();
   };
 
+  const toggleFeeInfo = (item: 'earn' | 'pay') => {
+    setExpandedFeeInfo((prev) => (prev === item ? null : item));
+  };
+
   const card1Open = expandedCard === 'card1';
   const card2Open = expandedCard === 'card2';
+  const earnOpen = expandedFeeInfo === 'earn';
+  const payOpen = expandedFeeInfo === 'pay';
 
   return (
     <section
@@ -348,27 +355,96 @@ export function PricingSection({
               </div>
             </div>
           </div>
-          {/* How we earn (Option A) */}
-          <div className="rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-7 space-y-2">
-            <h3 className="font-serif font-medium text-[21px] sm:text-[23px] leading-[1.25] text-[var(--green)]">
-              How we earn
-            </h3>
-            <p className="text-[15.5px] leading-[1.6] text-[var(--ink)]">
-              Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000. You pay
-              hospital directly. We do not take commission from hospitals.
-            </p>
-          </div>
+          {/* Grouped fine-sized collapsible fee & payment notes */}
+          <div className="pt-2">
+            <div className="rounded-[14px] border border-[var(--sand)]/85 bg-[var(--bg)]/60 divide-y divide-[var(--sand)]/70 overflow-hidden print:overflow-visible">
+              {/* How we earn (Option A) */}
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={earnOpen}
+                  aria-controls="pricing-how-we-earn-panel"
+                  onClick={() => toggleFeeInfo('earn')}
+                  className="w-full min-h-[46px] px-4 sm:px-5 py-3 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-white/60 transition-colors"
+                >
+                  <span
+                    className={`text-[14px] sm:text-[14.5px] font-medium transition-colors ${
+                      earnOpen ? 'text-[var(--green)]' : 'text-[var(--muted)]'
+                    }`}
+                  >
+                    How we earn
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className={`text-[var(--muted)] shrink-0 transition-transform duration-300 ease-out ${
+                      earnOpen ? 'rotate-180 text-[var(--green)]' : ''
+                    }`}
+                  />
+                </button>
+                <div
+                  id="pricing-how-we-earn-panel"
+                  aria-hidden={!earnOpen}
+                  className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out print:grid-rows-[1fr] print:opacity-100 print:visible ${
+                    earnOpen
+                      ? 'grid-rows-[1fr] opacity-100 visible'
+                      : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
+                  }`}
+                >
+                  <div className="overflow-hidden min-h-0">
+                    <p className="px-4 sm:px-5 pb-3.5 text-[13.5px] sm:text-[14px] leading-[1.55] text-[var(--muted)]">
+                      Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000.
+                      You pay hospital directly. We do not take commission from hospitals.
+                    </p>
+                  </div>
+                </div>
+              </div>
 
-          {/* How you pay hospital (directly under How we earn) */}
-          <div className="rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-7 space-y-2">
-            <h3 className="font-serif font-medium text-[21px] sm:text-[23px] leading-[1.25] text-[var(--green)]">
-              How you pay hospital
-            </h3>
-            <p className="text-[15.5px] leading-[1.6] text-[var(--ink)]">
-              You pay hospital directly by card / bank transfer. Hospital gives you receipt + bill.
-              We never touch your money. Ask hospital for their bank details in your written
-              estimate.
-            </p>
+              {/* How you pay hospital (directly under How we earn) */}
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={payOpen}
+                  aria-controls="pricing-how-you-pay-panel"
+                  onClick={() => toggleFeeInfo('pay')}
+                  className="w-full min-h-[46px] px-4 sm:px-5 py-3 text-left flex items-center justify-between gap-3 cursor-pointer hover:bg-white/60 transition-colors"
+                >
+                  <span
+                    className={`text-[14px] sm:text-[14.5px] font-medium transition-colors ${
+                      payOpen ? 'text-[var(--green)]' : 'text-[var(--muted)]'
+                    }`}
+                  >
+                    How you pay hospital
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className={`text-[var(--muted)] shrink-0 transition-transform duration-300 ease-out ${
+                      payOpen ? 'rotate-180 text-[var(--green)]' : ''
+                    }`}
+                  />
+                </button>
+                <div
+                  id="pricing-how-you-pay-panel"
+                  aria-hidden={!payOpen}
+                  className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out print:grid-rows-[1fr] print:opacity-100 print:visible ${
+                    payOpen
+                      ? 'grid-rows-[1fr] opacity-100 visible'
+                      : 'grid-rows-[0fr] opacity-0 invisible pointer-events-none'
+                  }`}
+                >
+                  <div className="overflow-hidden min-h-0">
+                    <p className="px-4 sm:px-5 pb-3.5 text-[13.5px] sm:text-[14px] leading-[1.55] text-[var(--muted)]">
+                      You pay hospital directly by card / bank transfer. Hospital gives you receipt
+                      + bill. We never touch your money. Ask hospital for their bank details in your
+                      written estimate.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
