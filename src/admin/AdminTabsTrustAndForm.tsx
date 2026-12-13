@@ -277,6 +277,22 @@ export function StartFormTab({ draft, onChange }: TabProps) {
           {sampleMessage}
         </p>
       </div>
+
+      <div className="pt-3 border-t border-[var(--sand)]">
+        <label htmlFor="wa-prefill-presence" className={labelCls}>
+          WhatsApp prefill when user clicks &quot;Add Banyan Presence&quot; (whatsapp_prefill_presence)
+        </label>
+        <textarea
+          id="wa-prefill-presence"
+          rows={3}
+          maxLength={800}
+          value={startForm.whatsapp_prefill_presence}
+          onChange={(e) =>
+            updateStartForm({ whatsapp_prefill_presence: e.target.value })
+          }
+          className={inputCls}
+        />
+      </div>
     </div>
   );
 }

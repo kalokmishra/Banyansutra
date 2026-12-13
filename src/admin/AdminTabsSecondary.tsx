@@ -398,6 +398,7 @@ const DIFF_SECTIONS: Array<keyof SiteContent> = [
   'step4',
   'hospitalTrust',
   'healingSection',
+  'pricing',
 ];
 
 export function PublishTab({

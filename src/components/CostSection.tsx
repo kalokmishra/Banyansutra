@@ -183,15 +183,7 @@ export function CostSection() {
             </div>
           )}
 
-          <p className="mt-6 text-[16px] leading-[1.65] text-[var(--ink)]">
-            Partner hospitals pay BanyanSutra a facilitation fee from their international outreach
-            budgets. You pay nothing to BanyanSutra.{' '}
-            {cost.writtenPricingConfirmed
-              ? 'We ask each partner hospital to quote the same price you would pay walking in.'
-              : "Ask us to show you the hospital's written pricing policy."}
-          </p>
-
-          <div className="mt-5">
+          <div className="mt-6">
             <button
               type="button"
               aria-expanded={detailsOpen}

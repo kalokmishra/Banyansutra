@@ -35,6 +35,7 @@ const SECTION_KEYS: Array<keyof SiteContent> = [
   'step4',
   'hospitalTrust',
   'healingSection',
+  'pricing',
 ];
 
 export function computeChangedSections(

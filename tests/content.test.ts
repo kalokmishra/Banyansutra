@@ -5,6 +5,7 @@ import {
   DEFAULT_HERO,
   DEFAULT_HOSPITAL_TRUST,
   DEFAULT_MEET_ALOK,
+  DEFAULT_PRICING,
   DEFAULT_START_FORM,
   DEFAULT_STEP_4,
   getCostWarnings,
@@ -142,6 +143,7 @@ describe('Zod schemas and publish validation', () => {
     delete legacyRecord.step4;
     delete legacyRecord.hospitalTrust;
     delete legacyRecord.healingSection;
+    delete legacyRecord.pricing;
 
     const parsed = siteContentSchema.safeParse(legacyRecord);
     expect(parsed.success).toBe(true);
@@ -153,6 +155,9 @@ describe('Zod schemas and publish validation', () => {
       expect(parsed.data.hero.hero_subtext).toBe(DEFAULT_HERO.hero_subtext);
       expect(parsed.data.meetAlok.alok_headline).toBe(DEFAULT_MEET_ALOK.alok_headline);
       expect(parsed.data.startForm.form_title).toBe(DEFAULT_START_FORM.form_title);
+      expect(parsed.data.startForm.whatsapp_prefill_presence).toBe(
+        DEFAULT_START_FORM.whatsapp_prefill_presence
+      );
       expect(parsed.data.step4.step4_title).toBe('Arrive, heal, and fly home with support');
       expect(parsed.data.step4.step4_items).toEqual(DEFAULT_STEP_4.step4_items);
       expect(parsed.data.hospitalTrust.hospital_section_title).toBe(
@@ -163,6 +168,9 @@ describe('Zod schemas and publish validation', () => {
         DEFAULT_HEALING_SECTION.healing_section_title
       );
       expect(parsed.data.healingSection.healing_section_image.url).toBe('');
+      expect(parsed.data.pricing.pricing_card1_title).toBe(DEFAULT_PRICING.pricing_card1_title);
+      expect(parsed.data.pricing.pricing_card2_title).toBe(DEFAULT_PRICING.pricing_card2_title);
+      expect(parsed.data.pricing.presence_modal_title).toBe(DEFAULT_PRICING.presence_modal_title);
     }
 
     const fetched = await fetchPublishedContent({
@@ -175,6 +183,10 @@ describe('Zod schemas and publish validation', () => {
     expect((fetched.content as SiteContent).step4.step4_items).toHaveLength(5);
     expect((fetched.content as SiteContent).hospitalTrust.hospital_logos).toEqual([]);
     expect((fetched.content as SiteContent).healingSection.healing_card_1_icon).toBe('🌿');
+    expect((fetched.content as SiteContent).pricing.pricing_card2_items).toHaveLength(5);
+    expect((fetched.content as SiteContent).startForm.whatsapp_prefill_presence).toContain(
+      'Banyan Presence'
+    );
   });
 
   it('rejects invalid step4 bullet count or unsafe hospital logo URLs', () => {

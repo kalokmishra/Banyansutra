@@ -1,16 +1,26 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, MessageCircle } from 'lucide-react';
+import { Check, Copy, MessageCircle, X } from 'lucide-react';
 import { buildWhatsAppLink, publishedContent, siteConfig } from '../config/siteConfig';
 import { renderWhatsAppPrefillMessage } from '../lib/contentSchema';
 import type { LegalDocumentKey } from './LegalDocumentModal';
 
 interface StartSectionProps {
   onOpenDocument: (key: LegalDocumentKey) => void;
+  includePresence?: boolean;
+  onChangeIncludePresence?: (next: boolean) => void;
 }
 
-export function StartSection({ onOpenDocument }: StartSectionProps) {
-  const { form_title, form_subtitle, whatsapp_prefill_template } =
-    publishedContent.startForm;
+export function StartSection({
+  onOpenDocument,
+  includePresence = false,
+  onChangeIncludePresence,
+}: StartSectionProps) {
+  const {
+    form_title,
+    form_subtitle,
+    whatsapp_prefill_template,
+    whatsapp_prefill_presence,
+  } = publishedContent.startForm;
 
   const [procedure, setProcedure] = useState(siteConfig.start.procedures[0]);
   const [phone, setPhone] = useState('');
@@ -20,6 +30,8 @@ export function StartSection({ onOpenDocument }: StartSectionProps) {
     url: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const directPresenceUrl = buildWhatsAppLink(whatsapp_prefill_presence);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,11 +53,15 @@ export function StartSection({ onOpenDocument }: StartSectionProps) {
       return;
     }
 
-    const message = renderWhatsAppPrefillMessage(
+    const baseMessage = renderWhatsAppPrefillMessage(
       whatsapp_prefill_template,
       cleanedProcedure,
       cleanedPhone
     );
+
+    const message = includePresence
+      ? `${whatsapp_prefill_presence.trim()}\n\n${baseMessage}`
+      : baseMessage;
 
     setError('');
     setPrepared({ message, url: buildWhatsAppLink(message) });
@@ -77,6 +93,42 @@ export function StartSection({ onOpenDocument }: StartSectionProps) {
             <p className="mt-3 text-[16px] leading-[1.6] text-[var(--muted)]">
               {form_subtitle}
             </p>
+          )}
+
+          {includePresence && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-5 rounded-[14px] border border-[var(--green)]/30 bg-[#EEF5F0] p-4 space-y-2.5"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-[14.5px] font-medium text-[var(--green)]">
+                  Banyan Presence added — your WhatsApp message will include this request
+                </p>
+                {onChangeIncludePresence && (
+                  <button
+                    type="button"
+                    aria-label="Remove Banyan Presence from message"
+                    onClick={() => onChangeIncludePresence(false)}
+                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--green)] hover:bg-white/70 cursor-pointer shrink-0"
+                  >
+                    <X size={16} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+              <p className="text-[13.5px] leading-[1.5] text-[#37463F]">
+                &ldquo;{whatsapp_prefill_presence}&rdquo;
+              </p>
+              <a
+                href={directPresenceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--green)] underline underline-offset-4 hover:text-[var(--green-hover)]"
+              >
+                <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
+                <span>Or open WhatsApp now about Banyan Presence</span>
+              </a>
+            </div>
           )}
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">

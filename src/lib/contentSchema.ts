@@ -244,6 +244,8 @@ export const DEFAULT_START_FORM = {
   form_subtitle: 'Nothing is uploaded to this website. We will ask for scans on WhatsApp.',
   whatsapp_prefill_template:
     'Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?',
+  whatsapp_prefill_presence:
+    'Hi, I want to add Banyan Presence for my treatment in Bengaluru. Please share full details.',
 };
 
 export const DEFAULT_STEP_4 = {
@@ -286,6 +288,60 @@ export const DEFAULT_HEALING_SECTION = {
   healing_card_3_icon: '💪',
 };
 
+export const DEFAULT_PRICING = {
+  pricing_section_title: 'How BanyanSutra supports your family',
+  pricing_card1_title: 'Banyan Planning',
+  pricing_card1_price_label: 'Free To You',
+  pricing_card1_desc: 'A clear plan before you travel. No commitment.',
+  pricing_card1_items: [
+    'Collect your scans on WhatsApp',
+    'Get 2-3 written estimates from Bengaluru hospitals',
+    'Video consult with doctor',
+    'Help with medical visa letter',
+  ],
+  pricing_card1_footer:
+    'You pay ₹0 to BanyanSutra. You pay hospital directly. Hospital pays us a facilitation fee.',
+  pricing_card1_note: 'Best for families who have someone in Bengaluru.',
+  pricing_card1_tooltip:
+    'Planning is free. Hospital pays us a facilitation fee from their outreach budget. You never pay us for planning.',
+
+  pricing_card2_badge: 'Most Families Choose This',
+  pricing_card2_title: 'Banyan Presence',
+  pricing_card2_price_label: 'Optional • From ₹35,000',
+  pricing_card2_desc: 'A familiar face with you in Bengaluru — from airport to discharge.',
+  pricing_card2_items: [
+    "I'll be there with you at the airport when you land",
+    "I'll be there with you at hospital admission & billing desk",
+    "I'll be there with you at discharge & pharmacy",
+    "I'll drop you at the airport for your flight home",
+    '30 days WhatsApp follow-up after you reach home',
+  ],
+  pricing_card2_footer: 'Optional add-on. Most NRI families choose it for peace of mind.',
+  pricing_card2_note: 'Best for families coming from abroad with no one in Bengaluru.',
+  pricing_card2_tooltip:
+    'Includes in-person support. Cabs & stay at actual cost. Click for full details.',
+
+  presence_modal_title: 'Banyan Presence — Full Details',
+  presence_small_title: 'Small Family — Patient + 1 Attendant',
+  presence_small_price: '₹35,000 for up to 7 days',
+  presence_large_title: 'Large Family — Patient + 2 to 4 Attendants',
+  presence_large_price: '₹50,000 for up to 7 days',
+  presence_extra_day:
+    'Extra days beyond 7 days: ₹5,000 / day (Small Family) / ₹7,000 / day (Large Family)',
+  presence_payment_note:
+    'Presence fee is paid in advance, 7 days before travel, via bank transfer / UPI / Wise.',
+  presence_not_included: [
+    'Cabs, hotel, food & hospital bill are NOT included in Presence fee.',
+    'They are at actual cost. Example: Sedan Airport → City approx ₹2,000 one way, Innova approx ₹4,000 one way. Receipts shared on WhatsApp. No markup from us.',
+    'Hospital bill is always paid by you directly to the hospital.',
+  ],
+  presence_ending: [
+    'Banyan Presence (in-person) ends when we drop you at the airport for your flight home.',
+    'Banyan Planning (remote) ends 30 days after you reach home. Includes help with report review and one follow-up call with your doctor.',
+    'After 30 days, your Banyan journey is complete. You can always message us for your next visit.',
+  ],
+};
+
 export const meetAlokSchema = z.object({
   alok_photo: photoSlotSchema.default(DEFAULT_MEET_ALOK.alok_photo),
   alok_name: z.string().trim().min(1).max(80).default(DEFAULT_MEET_ALOK.alok_name),
@@ -303,6 +359,12 @@ export const startFormSchema = z.object({
     .min(1)
     .max(800)
     .default(DEFAULT_START_FORM.whatsapp_prefill_template),
+  whatsapp_prefill_presence: z
+    .string()
+    .trim()
+    .min(1)
+    .max(800)
+    .default(DEFAULT_START_FORM.whatsapp_prefill_presence),
 });
 
 export const step4Schema = z.object({
@@ -408,6 +470,154 @@ export const healingSectionSchema = z.object({
     .default(DEFAULT_HEALING_SECTION.healing_card_3_icon),
 });
 
+export const pricingSchema = z.object({
+  pricing_section_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(160)
+    .default(DEFAULT_PRICING.pricing_section_title),
+  pricing_card1_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .default(DEFAULT_PRICING.pricing_card1_title),
+  pricing_card1_price_label: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .default(DEFAULT_PRICING.pricing_card1_price_label),
+  pricing_card1_desc: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .default(DEFAULT_PRICING.pricing_card1_desc),
+  pricing_card1_items: z
+    .array(z.string().trim().min(1).max(160))
+    .min(1)
+    .max(8)
+    .default(DEFAULT_PRICING.pricing_card1_items),
+  pricing_card1_footer: z
+    .string()
+    .trim()
+    .min(1)
+    .max(260)
+    .default(DEFAULT_PRICING.pricing_card1_footer),
+  pricing_card1_note: z
+    .string()
+    .trim()
+    .max(180)
+    .default(DEFAULT_PRICING.pricing_card1_note),
+  pricing_card1_tooltip: z
+    .string()
+    .trim()
+    .min(1)
+    .max(300)
+    .default(DEFAULT_PRICING.pricing_card1_tooltip),
+
+  pricing_card2_badge: z
+    .string()
+    .trim()
+    .max(80)
+    .default(DEFAULT_PRICING.pricing_card2_badge),
+  pricing_card2_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .default(DEFAULT_PRICING.pricing_card2_title),
+  pricing_card2_price_label: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .default(DEFAULT_PRICING.pricing_card2_price_label),
+  pricing_card2_desc: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .default(DEFAULT_PRICING.pricing_card2_desc),
+  pricing_card2_items: z
+    .array(z.string().trim().min(1).max(160))
+    .min(1)
+    .max(8)
+    .default(DEFAULT_PRICING.pricing_card2_items),
+  pricing_card2_footer: z
+    .string()
+    .trim()
+    .min(1)
+    .max(260)
+    .default(DEFAULT_PRICING.pricing_card2_footer),
+  pricing_card2_note: z
+    .string()
+    .trim()
+    .max(180)
+    .default(DEFAULT_PRICING.pricing_card2_note),
+  pricing_card2_tooltip: z
+    .string()
+    .trim()
+    .min(1)
+    .max(300)
+    .default(DEFAULT_PRICING.pricing_card2_tooltip),
+
+  presence_modal_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(140)
+    .default(DEFAULT_PRICING.presence_modal_title),
+  presence_small_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(140)
+    .default(DEFAULT_PRICING.presence_small_title),
+  presence_small_price: z
+    .string()
+    .trim()
+    .min(1)
+    .max(140)
+    .default(DEFAULT_PRICING.presence_small_price),
+  presence_large_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(140)
+    .default(DEFAULT_PRICING.presence_large_title),
+  presence_large_price: z
+    .string()
+    .trim()
+    .min(1)
+    .max(140)
+    .default(DEFAULT_PRICING.presence_large_price),
+  presence_extra_day: z
+    .string()
+    .trim()
+    .min(1)
+    .max(240)
+    .default(DEFAULT_PRICING.presence_extra_day),
+  presence_payment_note: z
+    .string()
+    .trim()
+    .min(1)
+    .max(240)
+    .default(DEFAULT_PRICING.presence_payment_note),
+  presence_not_included: z
+    .array(z.string().trim().min(1).max(320))
+    .min(1)
+    .max(6)
+    .default(DEFAULT_PRICING.presence_not_included),
+  presence_ending: z
+    .array(z.string().trim().min(1).max(320))
+    .min(1)
+    .max(6)
+    .default(DEFAULT_PRICING.presence_ending),
+});
+
 export const changeLogEntrySchema = z.object({
   timestamp: z.string().trim(),
   summary: z.string().trim().max(240),
@@ -429,6 +639,7 @@ export const siteContentSchema = z.object({
   step4: step4Schema.default(DEFAULT_STEP_4),
   hospitalTrust: hospitalTrustSchema.default(DEFAULT_HOSPITAL_TRUST),
   healingSection: healingSectionSchema.default(DEFAULT_HEALING_SECTION),
+  pricing: pricingSchema.default(DEFAULT_PRICING),
   changeLog: z.array(changeLogEntrySchema).max(50),
 });
 
@@ -443,6 +654,7 @@ export type Step4Content = z.infer<typeof step4Schema>;
 export type HospitalLogoItem = z.infer<typeof hospitalLogoSchema>;
 export type HospitalTrustContent = z.infer<typeof hospitalTrustSchema>;
 export type HealingSectionContent = z.infer<typeof healingSectionSchema>;
+export type PricingContent = z.infer<typeof pricingSchema>;
 
 export function renderWhatsAppPrefillMessage(
   template: string,

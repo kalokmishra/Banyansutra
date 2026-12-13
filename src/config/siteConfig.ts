@@ -3,6 +3,7 @@ import {
   DEFAULT_HERO,
   DEFAULT_HOSPITAL_TRUST,
   DEFAULT_MEET_ALOK,
+  DEFAULT_PRICING,
   DEFAULT_START_FORM,
   DEFAULT_STEP_4,
   siteContentSchema,
@@ -137,6 +138,14 @@ export const DEFAULT_CONTENT: SiteContent = {
   healingSection: {
     ...DEFAULT_HEALING_SECTION,
     healing_section_image: { ...DEFAULT_HEALING_SECTION.healing_section_image },
+  },
+
+  pricing: {
+    ...DEFAULT_PRICING,
+    pricing_card1_items: [...DEFAULT_PRICING.pricing_card1_items],
+    pricing_card2_items: [...DEFAULT_PRICING.pricing_card2_items],
+    presence_not_included: [...DEFAULT_PRICING.presence_not_included],
+    presence_ending: [...DEFAULT_PRICING.presence_ending],
   },
 
   changeLog: [],

@@ -9,6 +9,7 @@ import { HealingSection } from './components/HealingSection';
 import { FaqSection } from './components/FaqSection';
 import { MeetAlokSection } from './components/MeetAlokSection';
 import { PeopleSection } from './components/PeopleSection';
+import { PricingSection } from './components/PricingSection';
 import { StartSection } from './components/StartSection';
 import { EditorialFooter } from './components/EditorialFooter';
 import {
@@ -21,6 +22,7 @@ const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 export default function App() {
   const [activeDoc, setActiveDoc] = useState<LegalDocumentKey | null>(null);
+  const [includePresence, setIncludePresence] = useState(false);
   const [heroOutOfView, setHeroOutOfView] = useState(false);
   const [startInView, setStartInView] = useState(false);
 
@@ -78,6 +80,21 @@ export default function App() {
   const sendScansUrl = buildWhatsAppLink(siteConfig.whatsappMessages.sendScans);
   const showMobileBar = heroOutOfView && !startInView;
 
+  const scrollToStart = () => {
+    const startEl = document.getElementById('start');
+    startEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleSelectPlanning = () => {
+    setIncludePresence(false);
+    scrollToStart();
+  };
+
+  const handleAddPresence = () => {
+    setIncludePresence(true);
+    scrollToStart();
+  };
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
       <a
@@ -98,7 +115,15 @@ export default function App() {
         <FaqSection />
         <MeetAlokSection />
         <PeopleSection />
-        <StartSection onOpenDocument={setActiveDoc} />
+        <PricingSection
+          onSelectPlanning={handleSelectPlanning}
+          onAddPresence={handleAddPresence}
+        />
+        <StartSection
+          onOpenDocument={setActiveDoc}
+          includePresence={includePresence}
+          onChangeIncludePresence={setIncludePresence}
+        />
       </main>
 
       <EditorialFooter onOpenDocument={setActiveDoc} />
