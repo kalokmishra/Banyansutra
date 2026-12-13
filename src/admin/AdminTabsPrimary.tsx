@@ -356,9 +356,6 @@ export function ContactTab({ draft, onChange }: TabProps) {
         >
           {previewLink}
         </a>
-        <p className="mt-1 text-[var(--muted)]">
-          Changing the WhatsApp number requires a fresh 6-digit authenticator code when saving.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[var(--sand)]">

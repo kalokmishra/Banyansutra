@@ -213,6 +213,98 @@ export const photosSchema = z.object({
   advisor: photoSlotSchema,
 });
 
+export const DEFAULT_MEET_ALOK = {
+  alok_photo: {
+    url: '',
+    alt: 'Alok, patient concierge in Bengaluru',
+  },
+  alok_name: 'Alok',
+  alok_headline: "Hi, I'm Alok, based in Bengaluru.",
+  alok_bio:
+    'I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you fly back home. You will talk to me, not a call centre.',
+  alok_subtext: 'Based in Bengaluru • Replies on WhatsApp in English',
+};
+
+export const DEFAULT_START_FORM = {
+  form_title: 'Send my scans',
+  form_subtitle: 'Nothing is uploaded to this website. We will ask for scans on WhatsApp.',
+  whatsapp_prefill_template:
+    'Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?',
+};
+
+export const DEFAULT_STEP_4 = {
+  step4_title: 'Arrive, get treated, fly home — with support',
+  step4_items: [
+    'Airport pickup arranged',
+    'Help with hospital admission',
+    'Stay coordination near hospital for family',
+    'Help collecting discharge summary & medicines',
+    'Follow-up call after you return home',
+  ],
+};
+
+export const DEFAULT_HOSPITAL_TRUST = {
+  hospital_section_title: 'Where estimates come from',
+  hospital_section_text:
+    'We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
+  hospital_logos: [] as Array<{ id: string; url: string; alt: string }>,
+};
+
+export const meetAlokSchema = z.object({
+  alok_photo: photoSlotSchema.default(DEFAULT_MEET_ALOK.alok_photo),
+  alok_name: z.string().trim().min(1).max(80).default(DEFAULT_MEET_ALOK.alok_name),
+  alok_headline: z.string().trim().min(1).max(160).default(DEFAULT_MEET_ALOK.alok_headline),
+  alok_bio: z.string().trim().min(1).max(600).default(DEFAULT_MEET_ALOK.alok_bio),
+  alok_subtext: z.string().trim().max(160).default(DEFAULT_MEET_ALOK.alok_subtext),
+});
+
+export const startFormSchema = z.object({
+  form_title: z.string().trim().min(1).max(120).default(DEFAULT_START_FORM.form_title),
+  form_subtitle: z.string().trim().min(1).max(260).default(DEFAULT_START_FORM.form_subtitle),
+  whatsapp_prefill_template: z
+    .string()
+    .trim()
+    .min(1)
+    .max(800)
+    .default(DEFAULT_START_FORM.whatsapp_prefill_template),
+});
+
+export const step4Schema = z.object({
+  step4_title: z.string().trim().min(1).max(160).default(DEFAULT_STEP_4.step4_title),
+  step4_items: z
+    .array(z.string().trim().min(1).max(140))
+    .length(5)
+    .default(DEFAULT_STEP_4.step4_items),
+});
+
+export const hospitalLogoSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  url: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((v) => isSafePhotoUrl(v), {
+      message: 'Logo URL must be a valid https URL or /images/ path',
+    }),
+  alt: z.string().trim().max(160),
+});
+
+export const hospitalTrustSchema = z.object({
+  hospital_section_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(160)
+    .default(DEFAULT_HOSPITAL_TRUST.hospital_section_title),
+  hospital_section_text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(600)
+    .default(DEFAULT_HOSPITAL_TRUST.hospital_section_text),
+  hospital_logos: z.array(hospitalLogoSchema).max(12).default([]),
+});
+
 export const changeLogEntrySchema = z.object({
   timestamp: z.string().trim(),
   summary: z.string().trim().max(240),
@@ -229,6 +321,10 @@ export const siteContentSchema = z.object({
   hero: heroSchema,
   contact: contactSchema,
   photos: photosSchema,
+  meetAlok: meetAlokSchema.default(DEFAULT_MEET_ALOK),
+  startForm: startFormSchema.default(DEFAULT_START_FORM),
+  step4: step4Schema.default(DEFAULT_STEP_4),
+  hospitalTrust: hospitalTrustSchema.default(DEFAULT_HOSPITAL_TRUST),
   changeLog: z.array(changeLogEntrySchema).max(50),
 });
 
@@ -237,6 +333,22 @@ export type CostContent = z.infer<typeof costSchema>;
 export type AccreditationEntry = z.infer<typeof accreditationEntrySchema>;
 export type BenchmarkCase = z.infer<typeof benchmarkCaseSchema>;
 export type FaqItem = z.infer<typeof faqItemSchema>;
+export type MeetAlokContent = z.infer<typeof meetAlokSchema>;
+export type StartFormContent = z.infer<typeof startFormSchema>;
+export type Step4Content = z.infer<typeof step4Schema>;
+export type HospitalLogoItem = z.infer<typeof hospitalLogoSchema>;
+export type HospitalTrustContent = z.infer<typeof hospitalTrustSchema>;
+
+export function renderWhatsAppPrefillMessage(
+  template: string,
+  procedure: string,
+  phone: string
+): string {
+  const safeTemplate = template.trim() || DEFAULT_START_FORM.whatsapp_prefill_template;
+  return safeTemplate
+    .replace(/\[Procedure\]/gi, procedure.trim())
+    .replace(/\[number\]/gi, phone.trim());
+}
 
 export function parseNumericFxRate(fxRate: number | string): number | null {
   if (typeof fxRate === 'number' && Number.isFinite(fxRate)) return fxRate;

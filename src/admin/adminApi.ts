@@ -121,8 +121,10 @@ export function revertAdminVersion(versionId: string) {
   });
 }
 
+export type AdminPhotoSlot = 'hero' | 'advisor' | 'alok' | 'hospitalLogo';
+
 export function uploadAdminPhoto(payload: {
-  slot: 'hero' | 'advisor';
+  slot: AdminPhotoSlot;
   dataBase64: string;
   alt: string;
 }) {
@@ -130,6 +132,8 @@ export function uploadAdminPhoto(payload: {
     ok?: boolean;
     url?: string;
     photos?: SiteContent['photos'];
+    meetAlok?: SiteContent['meetAlok'];
+    hospitalTrust?: SiteContent['hospitalTrust'];
     error?: string;
   }>('/api/admin/photo', {
     method: 'POST',
@@ -138,15 +142,17 @@ export function uploadAdminPhoto(payload: {
   });
 }
 
-export function removeAdminPhoto(slot: 'hero' | 'advisor') {
+export function removeAdminPhoto(slot: AdminPhotoSlot, logoId?: string) {
   return apiRequest<{
     ok?: boolean;
     photos?: SiteContent['photos'];
+    meetAlok?: SiteContent['meetAlok'];
+    hospitalTrust?: SiteContent['hospitalTrust'];
     error?: string;
   }>('/api/admin/photo', {
     method: 'DELETE',
     isWrite: true,
-    body: JSON.stringify({ slot }),
+    body: JSON.stringify(logoId ? { slot, logoId } : { slot }),
   });
 }
 

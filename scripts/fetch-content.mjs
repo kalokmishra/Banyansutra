@@ -86,6 +86,39 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       alt: '',
     },
   },
+  meetAlok: {
+    alok_photo: {
+      url: '',
+      alt: 'Alok, patient concierge in Bengaluru',
+    },
+    alok_name: 'Alok',
+    alok_headline: "Hi, I'm Alok, based in Bengaluru.",
+    alok_bio:
+      'I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you fly back home. You will talk to me, not a call centre.',
+    alok_subtext: 'Based in Bengaluru • Replies on WhatsApp in English',
+  },
+  startForm: {
+    form_title: 'Send my scans',
+    form_subtitle: 'Nothing is uploaded to this website. We will ask for scans on WhatsApp.',
+    whatsapp_prefill_template:
+      'Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?',
+  },
+  step4: {
+    step4_title: 'Arrive, get treated, fly home — with support',
+    step4_items: [
+      'Airport pickup arranged',
+      'Help with hospital admission',
+      'Stay coordination near hospital for family',
+      'Help collecting discharge summary & medicines',
+      'Follow-up call after you return home',
+    ],
+  },
+  hospitalTrust: {
+    hospital_section_title: 'Where estimates come from',
+    hospital_section_text:
+      'We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
+    hospital_logos: [],
+  },
   changeLog: [],
 };
 
@@ -170,6 +203,48 @@ const publishedReadSchema = z.object({
     hero: z.object({ url: z.string(), alt: z.string() }),
     advisor: z.object({ url: z.string(), alt: z.string() }),
   }),
+  meetAlok: z
+    .object({
+      alok_photo: z
+        .object({ url: z.string(), alt: z.string() })
+        .default(DEFAULT_PUBLISHED_CONTENT.meetAlok.alok_photo),
+      alok_name: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.meetAlok.alok_name),
+      alok_headline: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.meetAlok.alok_headline),
+      alok_bio: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.meetAlok.alok_bio),
+      alok_subtext: z.string().default(DEFAULT_PUBLISHED_CONTENT.meetAlok.alok_subtext),
+    })
+    .default(DEFAULT_PUBLISHED_CONTENT.meetAlok),
+  startForm: z
+    .object({
+      form_title: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.startForm.form_title),
+      form_subtitle: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.startForm.form_subtitle),
+      whatsapp_prefill_template: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.startForm.whatsapp_prefill_template),
+    })
+    .default(DEFAULT_PUBLISHED_CONTENT.startForm),
+  step4: z
+    .object({
+      step4_title: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.step4.step4_title),
+      step4_items: z.array(z.string().min(1)).length(5).default(DEFAULT_PUBLISHED_CONTENT.step4.step4_items),
+    })
+    .default(DEFAULT_PUBLISHED_CONTENT.step4),
+  hospitalTrust: z
+    .object({
+      hospital_section_title: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.hospitalTrust.hospital_section_title),
+      hospital_section_text: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.hospitalTrust.hospital_section_text),
+      hospital_logos: z
+        .array(z.object({ id: z.string(), url: z.string(), alt: z.string() }))
+        .default([]),
+    })
+    .default(DEFAULT_PUBLISHED_CONTENT.hospitalTrust),
   changeLog: z.array(
     z.object({
       timestamp: z.string(),

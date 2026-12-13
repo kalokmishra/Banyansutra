@@ -1,4 +1,11 @@
-import { siteContentSchema, type SiteContent } from '../lib/contentSchema';
+import {
+  DEFAULT_HOSPITAL_TRUST,
+  DEFAULT_MEET_ALOK,
+  DEFAULT_START_FORM,
+  DEFAULT_STEP_4,
+  siteContentSchema,
+  type SiteContent,
+} from '../lib/contentSchema';
 import generatedContent from '../generated/content.json';
 
 export type StepIconKey = 'scans' | 'estimates' | 'surgeon';
@@ -109,6 +116,25 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
   },
 
+  meetAlok: {
+    ...DEFAULT_MEET_ALOK,
+    alok_photo: { ...DEFAULT_MEET_ALOK.alok_photo },
+  },
+
+  startForm: {
+    ...DEFAULT_START_FORM,
+  },
+
+  step4: {
+    step4_title: DEFAULT_STEP_4.step4_title,
+    step4_items: [...DEFAULT_STEP_4.step4_items],
+  },
+
+  hospitalTrust: {
+    ...DEFAULT_HOSPITAL_TRUST,
+    hospital_logos: [],
+  },
+
   changeLog: [],
 };
 
@@ -145,7 +171,7 @@ export const siteConfig = {
   },
 
   howItWorks: {
-    heading: 'Three steps, one at a time',
+    heading: 'Four steps, one at a time',
     steps: [
       {
         number: '01',
@@ -173,18 +199,17 @@ export const siteConfig = {
   },
 
   start: {
-    heading: 'Start with your scans',
+    heading: 'Send my scans',
     procedures: [
-      'Total Knee Replacement',
-      'Full-Mouth Dental Implants',
-      'IVF / ICSI with PGT-A',
-      'Off-Pump CABG',
-      'Other specialty on request',
+      'Total knee replacement',
+      'Partial knee replacement',
+      'Hip replacement',
+      'Spine',
+      'Other (I will explain)',
     ],
     companionCounts: ['0', '1', '2'],
     timelines: ['Within 30 days', '1 to 3 months', 'Exploring estimates'],
-    reassurance:
-      "Only the details needed to prepare your estimate. Please don't send medical reports here. We'll ask a few more questions on WhatsApp if needed.",
+    reassurance: "Please don't send medical reports here. We'll ask for scans on WhatsApp.",
     submitLabel: 'Prepare my WhatsApp message',
     belowButtonPrefix: 'Your details are sent via WhatsApp. Read our',
     privacyLinkLabel: 'Privacy & Medical Data Policy',

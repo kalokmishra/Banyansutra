@@ -20,9 +20,19 @@ import {
   FaqTab,
   PublishTab,
 } from './AdminTabsSecondary';
+import {
+  HospitalTrustTab,
+  MeetAlokTab,
+  StartFormTab,
+  Step4Tab,
+} from './AdminTabsTrustAndForm';
 
 type TabKey =
   | 'cost'
+  | 'meetAlok'
+  | 'startForm'
+  | 'step4'
+  | 'hospitalTrust'
   | 'contact'
   | 'photos'
   | 'ownerNote'
@@ -33,6 +43,10 @@ type TabKey =
 
 const TABS: Array<{ key: TabKey; label: string }> = [
   { key: 'cost', label: 'Cost figures' },
+  { key: 'meetAlok', label: 'Meet Alok' },
+  { key: 'startForm', label: 'Send scans form' },
+  { key: 'step4', label: 'Step 4' },
+  { key: 'hospitalTrust', label: 'Where estimates come from' },
   { key: 'contact', label: 'Contact & brand' },
   { key: 'photos', label: 'Photos' },
   { key: 'ownerNote', label: 'Owner note' },
@@ -280,6 +294,12 @@ export default function AdminApp() {
         {draft && published && (
           <div className="rounded-[20px] border border-[var(--sand)] bg-white p-5 sm:p-7 space-y-6">
             {activeTab === 'cost' && <CostTab draft={draft} onChange={setDraft} />}
+            {activeTab === 'meetAlok' && <MeetAlokTab draft={draft} onChange={setDraft} />}
+            {activeTab === 'startForm' && <StartFormTab draft={draft} onChange={setDraft} />}
+            {activeTab === 'step4' && <Step4Tab draft={draft} onChange={setDraft} />}
+            {activeTab === 'hospitalTrust' && (
+              <HospitalTrustTab draft={draft} onChange={setDraft} />
+            )}
             {activeTab === 'contact' && <ContactTab draft={draft} onChange={setDraft} />}
             {activeTab === 'photos' && <PhotosTab draft={draft} onChange={setDraft} />}
             {activeTab === 'ownerNote' && <OwnerNoteTab draft={draft} onChange={setDraft} />}

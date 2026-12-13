@@ -15,13 +15,14 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_DIMENSION = 1600;
 
 const uploadPhotoSchema = z.object({
-  slot: z.enum(['hero', 'advisor']),
+  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo']),
   dataBase64: z.string().min(16),
   alt: z.string().trim().max(240),
 });
 
 const removePhotoSchema = z.object({
-  slot: z.enum(['hero', 'advisor']),
+  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo']),
+  logoId: z.string().trim().min(1).max(60).optional(),
 });
 
 export async function handlePhoto(
@@ -43,16 +44,43 @@ export async function handlePhoto(
     }
 
     const draft = await getDraftContent(kv);
-    const nextDraft = {
-      ...draft,
-      photos: {
-        ...draft.photos,
-        [parsed.data.slot]:
-          parsed.data.slot === 'hero'
-            ? { url: '/images/hero-placeholder.jpg', alt: draft.photos.hero.alt }
-            : { url: '', alt: '' },
-      },
-    };
+    let nextDraft = draft;
+
+    if (parsed.data.slot === 'alok') {
+      nextDraft = {
+        ...draft,
+        meetAlok: {
+          ...draft.meetAlok,
+          alok_photo: { url: '', alt: draft.meetAlok.alok_photo.alt },
+        },
+      };
+    } else if (parsed.data.slot === 'hospitalLogo') {
+      if (!parsed.data.logoId) {
+        sendJson(res, 400, { error: 'Missing logoId.' });
+        return;
+      }
+      nextDraft = {
+        ...draft,
+        hospitalTrust: {
+          ...draft.hospitalTrust,
+          hospital_logos: draft.hospitalTrust.hospital_logos.filter(
+            (logo) => logo.id !== parsed.data.logoId
+          ),
+        },
+      };
+    } else {
+      nextDraft = {
+        ...draft,
+        photos: {
+          ...draft.photos,
+          [parsed.data.slot]:
+            parsed.data.slot === 'hero'
+              ? { url: '/images/hero-placeholder.jpg', alt: draft.photos.hero.alt }
+              : { url: '', alt: '' },
+        },
+      };
+    }
+
     await saveDraftContent(kv, nextDraft);
     await appendAuditLog(kv, {
       action: `photo_remove_${parsed.data.slot}`,
@@ -60,7 +88,12 @@ export async function handlePhoto(
       ip: auth.ip,
     });
 
-    sendJson(res, 200, { ok: true, photos: nextDraft.photos });
+    sendJson(res, 200, {
+      ok: true,
+      photos: nextDraft.photos,
+      meetAlok: nextDraft.meetAlok,
+      hospitalTrust: nextDraft.hospitalTrust,
+    });
     return;
   }
 
@@ -97,6 +130,15 @@ export async function handlePhoto(
     return;
   }
 
+  const draft = await getDraftContent(kv);
+  if (
+    parsed.data.slot === 'hospitalLogo' &&
+    draft.hospitalTrust.hospital_logos.length >= 12
+  ) {
+    sendJson(res, 400, { error: 'You can upload up to 12 hospital logos.' });
+    return;
+  }
+
   const filename = `banyansutra/${parsed.data.slot}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${inspected.ext}`;
   const blob = await put(filename, buffer, {
     access: 'public',
@@ -104,17 +146,47 @@ export async function handlePhoto(
     addRandomSuffix: false,
   });
 
-  const draft = await getDraftContent(kv);
-  const nextDraft = {
-    ...draft,
-    photos: {
-      ...draft.photos,
-      [parsed.data.slot]: {
-        url: blob.url,
-        alt: parsed.data.alt,
+  let nextDraft = draft;
+  if (parsed.data.slot === 'alok') {
+    nextDraft = {
+      ...draft,
+      meetAlok: {
+        ...draft.meetAlok,
+        alok_photo: {
+          url: blob.url,
+          alt: parsed.data.alt || `${draft.meetAlok.alok_name}, patient concierge in Bengaluru`,
+        },
       },
-    },
-  };
+    };
+  } else if (parsed.data.slot === 'hospitalLogo') {
+    const logoId = `logo-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+    nextDraft = {
+      ...draft,
+      hospitalTrust: {
+        ...draft.hospitalTrust,
+        hospital_logos: [
+          ...draft.hospitalTrust.hospital_logos,
+          {
+            id: logoId,
+            url: blob.url,
+            alt: parsed.data.alt || 'Partner hospital logo',
+          },
+        ],
+      },
+    };
+  } else {
+    nextDraft = {
+      ...draft,
+      photos: {
+        ...draft.photos,
+        [parsed.data.slot]: {
+          url: blob.url,
+          alt: parsed.data.alt,
+        },
+      },
+    };
+  }
+
   await saveDraftContent(kv, nextDraft);
   await appendAuditLog(kv, {
     action: `photo_upload_${parsed.data.slot}`,
@@ -122,7 +194,13 @@ export async function handlePhoto(
     ip: auth.ip,
   });
 
-  sendJson(res, 200, { ok: true, url: blob.url, photos: nextDraft.photos });
+  sendJson(res, 200, {
+    ok: true,
+    url: blob.url,
+    photos: nextDraft.photos,
+    meetAlok: nextDraft.meetAlok,
+    hospitalTrust: nextDraft.hospitalTrust,
+  });
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {

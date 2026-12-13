@@ -4,7 +4,9 @@ import { TopUtilityAndHeader } from './components/TopUtilityAndHeader';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { CostSection } from './components/CostSection';
+import { HospitalTrustSection } from './components/HospitalTrustSection';
 import { FaqSection } from './components/FaqSection';
+import { MeetAlokSection } from './components/MeetAlokSection';
 import { PeopleSection } from './components/PeopleSection';
 import { StartSection } from './components/StartSection';
 import { EditorialFooter } from './components/EditorialFooter';
@@ -18,25 +20,44 @@ const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 export default function App() {
   const [activeDoc, setActiveDoc] = useState<LegalDocumentKey | null>(null);
-  const [showMobileBar, setShowMobileBar] = useState(false);
+  const [heroOutOfView, setHeroOutOfView] = useState(false);
+  const [startInView, setStartInView] = useState(false);
 
   const isAdminRoute =
     typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
 
   useEffect(() => {
     if (isAdminRoute) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
     const heroEl = document.getElementById('top');
-    if (!heroEl || typeof IntersectionObserver === 'undefined') return;
+    const startEl = document.getElementById('start');
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowMobileBar(!entry.isIntersecting);
-      },
-      { threshold: 0.05 }
-    );
+    const heroObserver = heroEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            setHeroOutOfView(!entry.isIntersecting);
+          },
+          { threshold: 0.05 }
+        )
+      : null;
 
-    observer.observe(heroEl);
-    return () => observer.disconnect();
+    const startObserver = startEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            setStartInView(entry.isIntersecting);
+          },
+          { threshold: 0.15 }
+        )
+      : null;
+
+    if (heroEl && heroObserver) heroObserver.observe(heroEl);
+    if (startEl && startObserver) startObserver.observe(startEl);
+
+    return () => {
+      heroObserver?.disconnect();
+      startObserver?.disconnect();
+    };
   }, [isAdminRoute]);
 
   if (isAdminRoute) {
@@ -54,6 +75,7 @@ export default function App() {
   }
 
   const sendScansUrl = buildWhatsAppLink(siteConfig.whatsappMessages.sendScans);
+  const showMobileBar = heroOutOfView && !startInView;
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col">
@@ -70,7 +92,9 @@ export default function App() {
         <HeroSection />
         <HowItWorksSection />
         <CostSection />
+        <HospitalTrustSection />
         <FaqSection />
+        <MeetAlokSection />
         <PeopleSection />
         <StartSection onOpenDocument={setActiveDoc} />
       </main>

@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeCostPercentageRange,
+  DEFAULT_HOSPITAL_TRUST,
+  DEFAULT_MEET_ALOK,
+  DEFAULT_START_FORM,
+  DEFAULT_STEP_4,
   getCostWarnings,
   hasDisplayableCostNumbers,
   isPlaceholderWhatsApp,
   isValidPublishedCost,
+  renderWhatsAppPrefillMessage,
   siteContentSchema,
   validateForPublish,
   type SiteContent,
@@ -121,6 +126,49 @@ describe('Zod schemas and publish validation', () => {
     expect(validateForPublish(DEFAULT_CONTENT)).toEqual({ valid: true, errors: [] });
   });
 
+  it('backfills defaults when parsing legacy KV records without meetAlok, startForm, step4, or hospitalTrust', async () => {
+    const legacyRecord = { ...DEFAULT_CONTENT } as Record<string, unknown>;
+    delete legacyRecord.meetAlok;
+    delete legacyRecord.startForm;
+    delete legacyRecord.step4;
+    delete legacyRecord.hospitalTrust;
+
+    const parsed = siteContentSchema.safeParse(legacyRecord);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.meetAlok.alok_headline).toBe(DEFAULT_MEET_ALOK.alok_headline);
+      expect(parsed.data.startForm.form_title).toBe(DEFAULT_START_FORM.form_title);
+      expect(parsed.data.step4.step4_items).toEqual(DEFAULT_STEP_4.step4_items);
+      expect(parsed.data.hospitalTrust.hospital_section_title).toBe(
+        DEFAULT_HOSPITAL_TRUST.hospital_section_title
+      );
+      expect(parsed.data.hospitalTrust.hospital_logos).toEqual([]);
+    }
+
+    const fetched = await fetchPublishedContent({
+      reader: async () => legacyRecord,
+    });
+    expect(fetched.source).toBe('store');
+    expect((fetched.content as SiteContent).step4.step4_items).toHaveLength(5);
+    expect((fetched.content as SiteContent).hospitalTrust.hospital_logos).toEqual([]);
+  });
+
+  it('rejects invalid step4 bullet count or unsafe hospital logo URLs', () => {
+    const badStep4 = makeValidPublishableContent();
+    badStep4.step4 = {
+      ...badStep4.step4,
+      step4_items: ['Only one item'],
+    };
+    expect(siteContentSchema.safeParse(badStep4).success).toBe(false);
+
+    const badLogo = makeValidPublishableContent();
+    badLogo.hospitalTrust = {
+      ...badLogo.hospitalTrust,
+      hospital_logos: [{ id: 'l1', url: 'javascript:alert(1)', alt: 'Bad' }],
+    };
+    expect(siteContentSchema.safeParse(badLogo).success).toBe(false);
+  });
+
   it('rejects low > high, non-integer dollars, and future dates', () => {
     const doc = makeValidPublishableContent();
     doc.cost.usLow = 60000;
@@ -185,6 +233,17 @@ describe('Zod schemas and publish validation', () => {
 });
 
 describe('WhatsApp link builder & build-time fallback', () => {
+  it('interpolates [Procedure] and [number] into the pre-filled WhatsApp template', () => {
+    const msg = renderWhatsAppPrefillMessage(
+      DEFAULT_START_FORM.whatsapp_prefill_template,
+      'Total knee replacement',
+      '+44 7700 900123'
+    );
+    expect(msg).toBe(
+      'Hi Alok, I want estimates for Total knee replacement. My WhatsApp is +44 7700 900123. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?'
+    );
+  });
+
   it('encodes WhatsApp messages cleanly', () => {
     const url = buildWhatsAppLink("Hello Alok, I'd like to send my scans & reports.", '917814681855');
     expect(url).toBe(

@@ -302,7 +302,7 @@ export function FaqTab({ draft, onChange }: TabProps) {
   return (
     <div className="space-y-5">
       <p className="text-[14.5px] text-[var(--muted)]">
-        Saving FAQ changes requires a fresh 6-digit authenticator code. Answers are capped at 600 characters.
+        Answers are capped at 600 characters.
       </p>
 
       <div className="max-w-[260px]">
@@ -393,6 +393,10 @@ const DIFF_SECTIONS: Array<keyof SiteContent> = [
   'hero',
   'contact',
   'photos',
+  'meetAlok',
+  'startForm',
+  'step4',
+  'hospitalTrust',
 ];
 
 export function PublishTab({

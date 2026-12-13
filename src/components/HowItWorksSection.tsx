@@ -1,7 +1,9 @@
 import { JourneyAccentIcon, StepIcon } from './BanyanSutraIcons';
-import { siteConfig } from '../config/siteConfig';
+import { publishedContent, siteConfig } from '../config/siteConfig';
 
 export function HowItWorksSection() {
+  const { step4_title, step4_items } = publishedContent.step4;
+
   return (
     <section
       id="how-it-works"
@@ -16,7 +18,7 @@ export function HowItWorksSection() {
           {siteConfig.howItWorks.heading}
         </h2>
 
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
           {siteConfig.howItWorks.steps.map((step) => (
             <li
               key={step.number}
@@ -40,6 +42,33 @@ export function HowItWorksSection() {
               </p>
             </li>
           ))}
+
+          <li className="rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="w-16 h-16 rounded-2xl bg-[var(--bg)] border border-[var(--sand)] inline-flex items-center justify-center shrink-0 p-2">
+                <JourneyAccentIcon icon="recovery" className="w-full h-full" />
+              </span>
+              <span className="font-mono text-[13px] font-medium text-[var(--green)]">
+                04
+              </span>
+            </div>
+
+            <h3 className="font-serif font-medium text-[22px] leading-[1.25] text-[var(--ink)]">
+              {step4_title}
+            </h3>
+
+            <ul className="space-y-2 text-[15px] leading-[1.45] text-[var(--muted)]">
+              {step4_items.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--green)] shrink-0"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
         </ol>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
