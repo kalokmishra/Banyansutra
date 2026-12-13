@@ -194,7 +194,7 @@ describe('Zod schemas and publish validation', () => {
     expect((fetched.content as SiteContent).step4.step4_items).toHaveLength(5);
     expect((fetched.content as SiteContent).hospitalTrust.hospital_logos).toEqual([]);
     expect((fetched.content as SiteContent).healingSection.healing_card_1_icon).toBe('🌿');
-    expect((fetched.content as SiteContent).pricing.pricing_card2_items).toHaveLength(5);
+    expect((fetched.content as SiteContent).pricing.pricing_card2_items).toHaveLength(7);
     expect((fetched.content as SiteContent).startForm.whatsapp_prefill_presence).toContain(
       'Banyan Presence'
     );

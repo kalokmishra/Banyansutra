@@ -348,6 +348,28 @@ export function PricingSection({
               </div>
             </div>
           </div>
+          {/* How we earn (Option A) */}
+          <div className="rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-7 space-y-2">
+            <h3 className="font-serif font-medium text-[21px] sm:text-[23px] leading-[1.25] text-[var(--green)]">
+              How we earn
+            </h3>
+            <p className="text-[15.5px] leading-[1.6] text-[var(--ink)]">
+              Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000. You pay
+              hospital directly. We do not take commission from hospitals.
+            </p>
+          </div>
+
+          {/* How you pay hospital (directly under How we earn) */}
+          <div className="rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-7 space-y-2">
+            <h3 className="font-serif font-medium text-[21px] sm:text-[23px] leading-[1.25] text-[var(--green)]">
+              How you pay hospital
+            </h3>
+            <p className="text-[15.5px] leading-[1.6] text-[var(--ink)]">
+              You pay hospital directly by card / bank transfer. Hospital gives you receipt + bill.
+              We never touch your money. Ask hospital for their bank details in your written
+              estimate.
+            </p>
+          </div>
         </div>
       </div>
 

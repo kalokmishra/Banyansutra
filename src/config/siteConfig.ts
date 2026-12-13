@@ -194,7 +194,7 @@ export const siteConfig = {
         icon: 'scans',
         title: 'Send your scans',
         sentence:
-          'Share your MRI, X-ray, or reports on WhatsApp. Nothing is uploaded to this website.',
+          "Share your parent's MRI, X-ray, or reports on WhatsApp. Nothing is uploaded to this website.",
       },
       {
         number: '02',
@@ -225,7 +225,8 @@ export const siteConfig = {
     ],
     companionCounts: ['0', '1', '2'],
     timelines: ['Within 30 days', '1 to 3 months', 'Exploring estimates'],
-    reassurance: "Please don't send medical reports here. We'll ask for scans on WhatsApp.",
+    reassurance:
+      'Please send scans only on WhatsApp to this number. I will delete them after your estimates are done, unless you ask me to keep them. I do not share your name with hospitals until you say yes.',
     submitLabel: 'Prepare my WhatsApp message',
     belowButtonPrefix: 'Your details are sent via WhatsApp. Read our',
     privacyLinkLabel: 'Privacy & Medical Data Policy',

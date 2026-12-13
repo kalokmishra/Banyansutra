@@ -32,3 +32,21 @@
 - [ ] **Airport Pickup & Wheelchair Help:** Request airline wheelchair assistance when booking your flight if mobility is limited; share your flight number with BanyanSutra (`+91 78146 81855`) if you have arranged airport pickup with Banyan Presence.
 - [ ] **FRRO Registration:** Check current FRRO rules at `indianfrro.gov.in` (rules and deadlines change; last reviewed `[DATE]`). BanyanSutra helps with the paperwork alongside the hospital's international desk.
 - [ ] **Before Flying Home:** Confirm you have collected your physical implant barcode/warranty card, itemized hospital tax receipts, **hospital papers after treatment**, and **travel approval from your doctor**.
+
+---
+
+## If something goes wrong after treatment
+
+We help you go back to hospital. We help you contact your travel insurance. We send your family a WhatsApp update every day until you are stable. We are not doctors. Treatment is by the hospital.
+
+Please take travel + medical insurance that covers treatment in India. Without insurance, extra hospital days are paid by you to the hospital directly.
+
+Visa depends on current government rules. Flight and insurance are booked by you. We help with papers.
+
+## What if hospital says I cannot have surgery?
+
+We will share the hospital's reason in writing. We do not push you to travel. If you want, we can ask a second hospital for an opinion.
+
+## After you go home
+
+After you go home, we help you share your hospital papers with your physio at home. Hospital gives hospital papers after treatment + physio plan + X-ray after surgery in English, for your physio at home.

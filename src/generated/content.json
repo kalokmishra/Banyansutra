@@ -62,7 +62,7 @@
   "hero": {
     "eyebrow": "For families abroad, and NRIs caring for parents in India",
     "heading": "Planning surgery far from home? You don't have to figure it out alone.",
-    "subline": "Send your scans. Usually within 24–48 hours, you'll have written estimates from Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+    "subline": "Send your parent's scans. Usually within 24–48 hours, you'll have written estimates from Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
     "hero_brand_line": "BanyanSutra — Treatment in India, Planned For You",
     "hero_healing_line": "We don't just plan treatment. We plan your healing so you return home stronger than you left.",
     "hero_subtext": "For families abroad, and NRIs caring for parents in India",
@@ -90,7 +90,7 @@
     },
     "alok_name": "Alok",
     "alok_headline": "Hi, I'm Alok, based in Bengaluru.",
-    "alok_bio": "I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you are home and recovering. You will talk to me, not a call centre.",
+    "alok_bio": "I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you are home and recovering. I will update you every day while your parent is in hospital. You will talk to me, not a call centre.",
     "alok_subtext": "Based in Bengaluru • Replies on WhatsApp in English"
   },
   "startForm": {
@@ -144,19 +144,21 @@
       "Video consult with doctor",
       "Help with medical visa letter"
     ],
-    "pricing_card1_footer": "You pay ₹0 to BanyanSutra. You pay hospital directly. The hospital pays us.",
+    "pricing_card1_footer": "Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000. You pay hospital directly. We do not take commission from hospitals.",
     "pricing_card1_note": "Best for families who already have someone in Bengaluru.",
-    "pricing_card1_tooltip": "Planning is free to you. The hospital pays us from their outreach budget. You never pay us for planning.",
+    "pricing_card1_tooltip": "Planning is free to you. You pay hospital directly. We do not take commission from hospitals.",
     "pricing_card2_badge": "Most Families Choose This",
     "pricing_card2_title": "Banyan Presence",
     "pricing_card2_price_label": "Optional • From ₹35,000",
-    "pricing_card2_desc": "A familiar face with you in Bengaluru — from airport to discharge.",
+    "pricing_card2_desc": "A familiar face with you in Bengaluru — from airport to leaving hospital.",
     "pricing_card2_items": [
       "I'll be there with you at the airport when you land",
       "I'll be there with you at hospital admission & billing desk",
-      "I'll be there with you at discharge & pharmacy",
+      "I'll be there for your family too — stay near hospital, familiar food, SIM card",
+      "I will send your family a WhatsApp update every day while you are in hospital",
+      "I'll be there with you at leaving hospital & pharmacy",
       "I'll drop you at the airport for your flight home",
-      "30 days WhatsApp check-in after you go home"
+      "30 days WhatsApp check-in after you reach home"
     ],
     "pricing_card2_footer": "Optional add-on. Most NRI families choose it for peace of mind.",
     "pricing_card2_note": "Recommended for families coming from abroad with no one in Bengaluru.",

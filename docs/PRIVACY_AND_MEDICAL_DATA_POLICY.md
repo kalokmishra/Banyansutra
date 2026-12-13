@@ -9,6 +9,8 @@
 
 ## 1. Plain-Spoken Commitment
 
+Please send scans only on WhatsApp to this number. I will delete them after your estimates are done, unless you ask me to keep them. I do not share your name with hospitals until you say yes.
+
 BanyanSutra handles family contact details, medical scans (MRIs, X-rays, or reports), and travel identity documents solely to coordinate written hospital estimates, surgeon video calls, and hospital Visa Invitation Letters at your explicit request.
 
 We do **not** sell, rent, advertise against, or broker your contact details or medical records to third-party marketing lists.

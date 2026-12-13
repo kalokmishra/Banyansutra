@@ -174,6 +174,49 @@ export function CostSection() {
             </div>
           )}
 
+          <div className="mt-6 rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-8 space-y-4">
+            <h3 className="font-serif font-medium text-[21px] md:text-[24px] leading-[1.25] text-[var(--green)]">
+              What it really costs — all-in example: Total Knee Replacement
+            </h3>
+
+            <dl className="divide-y divide-[var(--sand)] text-[15.5px]">
+              <div className="py-2.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[var(--muted)]">Bengaluru hospital + surgeon</dt>
+                <dd className="font-mono tabular-nums font-medium text-[var(--ink)] shrink-0">
+                  ~$3,000 - $5,500
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[var(--muted)]">Flight (e.g. Nairobi / London return)</dt>
+                <dd className="font-mono tabular-nums font-medium text-[var(--ink)] shrink-0">
+                  ~$800
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[var(--muted)]">Stay for family (3 weeks, near hospital)</dt>
+                <dd className="font-mono tabular-nums font-medium text-[var(--ink)] shrink-0">
+                  ~$900
+                </dd>
+              </div>
+              <div className="py-2.5 flex items-baseline justify-between gap-4">
+                <dt className="text-[var(--muted)]">Visa + local travel</dt>
+                <dd className="font-mono tabular-nums font-medium text-[var(--ink)] shrink-0">
+                  ~$300
+                </dd>
+              </div>
+              <div className="pt-3 flex items-baseline justify-between gap-4">
+                <dt className="font-semibold text-[var(--ink)]">All-in example</dt>
+                <dd className="font-mono tabular-nums text-[18px] font-semibold text-[var(--green)] shrink-0">
+                  ~$5,000 - $7,500
+                </dd>
+              </div>
+            </dl>
+
+            <p className="text-[14px] leading-[1.55] text-[var(--muted)] pt-1">
+              Example only. Your hospital gives your exact surgery price in writing after your scans.
+            </p>
+          </div>
+
           <div className="mt-6">
             <button
               type="button"

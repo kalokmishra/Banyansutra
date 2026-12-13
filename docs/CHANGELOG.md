@@ -1,6 +1,17 @@
 # BanyanSutra — Changelog
 
-## Latest — PDF Print Typography Fixes, Step 01 Scan Icon, Intake Presence Checkbox & Hero Verification Links
+## Latest — Trust Box, All-In Knee Example, Option A Fee Transparency, Companion Care & Travel Safety Blocks
+
+- **Hero (`HeroSection.tsx`, `contentSchema.ts`, `siteConfig.ts`):** Added `"No waiting list. Send scans. In 24-48 hours, written estimates."` directly under `"Planning is free to you. You pay the hospital directly."`, and updated scan sub-text in Hero and Step 01 to address families (`"Send your parent's scans"`).
+- **Why families trust us (`WhyFamiliesTrustUsSection.tsx`, `App.tsx`):** Added the 4-point trust box directly under Hero, before Journey (`Approved hospitals only`, `Talk to surgeon first`, `Written estimate from hospital`, `One person with you`).
+- **Price Estimates (`CostSection.tsx`):** Added the `"What it really costs — all-in example: Total Knee Replacement"` breakdown box (`~$5,000 - $7,500`) directly below the existing Price Estimates card.
+- **Fee & Payment Transparency (`PricingSection.tsx`, `LegalDocumentModal.tsx`, `contentSchema.ts`):** Added the **"How we earn"** (Option A — `"We do not take commission from hospitals"`) and **"How you pay hospital"** boxes directly below the pricing cards, aligned Card 1 copy & Terms modal with Option A, and expanded **Banyan Presence** to 7 companion-care & daily family-update bullets (keeping price ₹35,000).
+- **Before You Travel Checklist (`BeforeYouTravelSection.tsx`, `LegalDocumentModal.tsx`, `docs/PATIENT_PRE_TRAVEL_CHECKLIST.md`):** Added Blocks A (**If something goes wrong after treatment**), B (**What if hospital says I cannot have surgery?**), and C (**After you go home**) directly on the homepage and inside the Checklist modal.
+- **Privacy & Meet Alok (`StartSection.tsx`, `LegalDocumentModal.tsx`, `contentSchema.ts`):** Added the explicit WhatsApp scan privacy & deletion promise to the Privacy policy and intake form, and updated Alok's bio to speak directly to sons/daughters (`"I will update you every day while your parent is in hospital."`).
+
+---
+
+## Previous — PDF Print Typography Fixes, Step 01 Scan Icon, Intake Presence Checkbox & Hero Verification Links
 
 - **PDF Export Typography & Spacing Fixes (`src/index.css`, `src/components/HeroSection.tsx`, `src/components/EditorialFooter.tsx`):**
   - Disabled OpenType ligatures (`font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0;`) globally and in `@media print` so `ffi` ligatures in `Plus Jakarta Sans` never render as `"o!cial"` instead of `"official"` in PDF exports.

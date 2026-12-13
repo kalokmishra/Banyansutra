@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { TopUtilityAndHeader } from './components/TopUtilityAndHeader';
 import { HeroSection } from './components/HeroSection';
+import { WhyFamiliesTrustUsSection } from './components/WhyFamiliesTrustUsSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { CostSection } from './components/CostSection';
 import { HospitalTrustSection } from './components/HospitalTrustSection';
@@ -10,6 +11,7 @@ import { FaqSection } from './components/FaqSection';
 import { MeetAlokSection } from './components/MeetAlokSection';
 import { PeopleSection } from './components/PeopleSection';
 import { PricingSection } from './components/PricingSection';
+import { BeforeYouTravelSection } from './components/BeforeYouTravelSection';
 import { StartSection } from './components/StartSection';
 import { EditorialFooter } from './components/EditorialFooter';
 import {
@@ -121,6 +123,7 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         <HeroSection />
+        <WhyFamiliesTrustUsSection />
         <HowItWorksSection />
         <HospitalTrustSection />
         <HealingSection />
@@ -132,6 +135,7 @@ export default function App() {
           onSelectPlanning={handleSelectPlanning}
           onAddPresence={handleAddPresence}
         />
+        <BeforeYouTravelSection />
         <StartSection
           onOpenDocument={setActiveDoc}
           includePresence={includePresence}

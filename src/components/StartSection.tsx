@@ -201,7 +201,9 @@ export function StartSection({
           </form>
 
           <p className="mt-4 text-[14.5px] leading-[1.6] text-[var(--muted)]">
-            Please don&apos;t send medical reports here. We&apos;ll ask for scans on WhatsApp.
+            Please don&apos;t send medical reports here. Please send scans only on WhatsApp to this
+            number. I will delete them after your estimates are done, unless you ask me to keep
+            them. I do not share your name with hospitals until you say yes.
           </p>
 
           {prepared && (

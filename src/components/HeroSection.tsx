@@ -79,9 +79,12 @@ export function HeroSection() {
               </a>
             </div>
 
-            <p className="text-[14px] text-[var(--muted)]">
-              {publishedContent.hero.hero_no_fee_line}
-            </p>
+            <div className="space-y-1 text-[14px] text-[var(--muted)]">
+              <p>{publishedContent.hero.hero_no_fee_line}</p>
+              <p className="font-medium text-[var(--ink)]">
+                No waiting list. Send scans. In 24-48 hours, written estimates.
+              </p>
+            </div>
 
             <div className="pt-3 border-t border-[var(--sand)] space-y-2 text-[14px] leading-[1.6] text-[var(--muted)]">
               <p>{publishedContent.hero.hero_hospital_line}</p>

@@ -28,6 +28,7 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
       {
         heading: '1. Plain-Spoken Commitment',
         paragraphs: [
+          'Please send scans only on WhatsApp to this number. I will delete them after your estimates are done, unless you ask me to keep them. I do not share your name with hospitals until you say yes.',
           'BanyanSutra handles medical scans (MRIs, X-rays, reports, and lab summaries) and passport pages solely to get written hospital estimates, arrange doctor video calls, and help with Visa Invitation Letters when you ask us to.',
           'We never sell, rent, advertise against, or share family contact details or medical records with marketing lists.',
         ],
@@ -64,11 +65,11 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
         ],
       },
       {
-        heading: '2. Fees & Direct Hospital Payment',
+        heading: '2. How we earn & How you pay hospital',
         bullets: [
-          'Banyan Planning (Free to You): Planning is free to you. The hospital pays us from its international outreach budget. You pay nothing to BanyanSutra for planning.',
+          'How we earn: Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000. You pay hospital directly. We do not take commission from hospitals.',
+          'How you pay hospital: You pay hospital directly by card / bank transfer. Hospital gives you receipt + bill. We never touch your money. Ask hospital for their bank details in your written estimate.',
           'Banyan Presence (Optional In-Person Help): Families coming from abroad with no one in Bengaluru can optionally add Banyan Presence (from ₹35,000 for up to 7 days, paid 7 days before travel). Cabs, hotel, food, and hospital bills are not included and are paid at actual cost with receipts shared on WhatsApp.',
-          'Direct Payment to Hospital: BanyanSutra never collects, holds, or routes hospital payments. Every rupee or dollar of your hospital bill is paid directly at the hospital’s official International Billing Counter under the hospital’s registered tax ID.',
           'Hospital-Issued Estimates: Any Price Estimates shown on this website are simple examples only. All formal written estimates shared by BanyanSutra are written by the hospital itself after reviewing your scans.',
         ],
       },
@@ -109,6 +110,26 @@ const DOCUMENTS: Record<LegalDocumentKey, DocumentDefinition> = {
           'Ask your airline for wheelchair help when booking if needed. Airport pickup can be arranged with Banyan Presence.',
           'Check current FRRO registration rules on indianfrro.gov.in; our desk helps with the paperwork alongside the hospital international counter.',
           "Before flying home, collect your physical implant warranty card, itemized hospital receipt, hospital papers after treatment, and the doctor's approval to travel.",
+        ],
+      },
+      {
+        heading: '4. If something goes wrong after treatment',
+        paragraphs: [
+          'We help you go back to hospital. We help you contact your travel insurance. We send your family a WhatsApp update every day until you are stable. We are not doctors. Treatment is by the hospital.',
+          'Please take travel + medical insurance that covers treatment in India. Without insurance, extra hospital days are paid by you to the hospital directly.',
+          'Visa depends on current government rules. Flight and insurance are booked by you. We help with papers.',
+        ],
+      },
+      {
+        heading: '5. What if hospital says I cannot have surgery?',
+        paragraphs: [
+          "We will share the hospital's reason in writing. We do not push you to travel. If you want, we can ask a second hospital for an opinion.",
+        ],
+      },
+      {
+        heading: '6. After you go home',
+        paragraphs: [
+          'After you go home, we help you share your hospital papers with your physio at home. Hospital gives hospital papers after treatment + physio plan + X-ray after surgery in English, for your physio at home.',
         ],
       },
     ],

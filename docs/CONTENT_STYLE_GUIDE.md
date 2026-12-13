@@ -27,8 +27,9 @@ Write for two primary readers:
 - **Warm, calm, companionable, and non-pressuring.** Never rush a family into booking flights or surgery.
 - **Healing-centered without medical promises.** Focus on practical support after hospital stay (quiet stay, familiar food, physiotherapy, nearby stay for family, hospital papers after treatment & medicines, check-in after you go home)—never claim "guaranteed recovery" or medical outcomes.
 - **Factual, never combative.** Explain our process clearly instead of attacking competitors or brokers.
-- **Transparent about funding and optional in-person support.** State plainly that **Banyan Planning** is free to the family (the hospital pays us, and you pay the hospital directly) while **Banyan Presence** is an optional in-person add-on with full details behind `"See Details & Add Presence"`.
-- **Strictly non-medical.** BanyanSutra is a planning help desk. We are not doctors. We do not give medical advice, diagnosis, or treatment. Doctors and hospitals decide treatment and billing.
+- **Transparent about fees and optional in-person support.** State plainly: **Planning is free. If you choose Banyan Presence, you pay BanyanSutra ₹35,000. You pay hospital directly. We do not take commission from hospitals.**
+- **Strictly non-medical.** BanyanSutra is a planning help desk. We are not doctors. We do not give medical advice, diagnosis, or treatment. Doctors and hospitals decide treatment and billing. Never promise prices, recovery times, or outcomes.
+- **Approved core phrasing:** Always use `written estimate from hospital`, `after treatment`, `care after treatment`, `NABH / JCI-approved`, `example only`, and `your hospital gives your exact price in writing`. Never use promotional market-size claims, fictional patient names, or outcome promises.
 
 ## 4. Approved vs. Banned Phrases
 
