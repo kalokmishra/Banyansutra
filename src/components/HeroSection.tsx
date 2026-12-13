@@ -87,7 +87,7 @@ export function HeroSection() {
               <p>{publishedContent.hero.hero_hospital_line}</p>
 
               <p className="text-[13.5px] leading-[1.55] text-[var(--muted)]">
-                Verify any hospital directly on the official{' '}
+                {'Verify any hospital directly on the official\u00A0'}
                 <a
                   href={siteConfig.accreditationLinks.nabhUrl}
                   target="_blank"
@@ -95,8 +95,8 @@ export function HeroSection() {
                   className="text-[var(--green)] underline underline-offset-2 decoration-[var(--green)]/50 hover:decoration-[var(--green)] transition-colors"
                 >
                   NABH public list
-                </a>{' '}
-                or{' '}
+                </a>
+                {' or\u00A0'}
                 <a
                   href={siteConfig.accreditationLinks.jciUrl}
                   target="_blank"

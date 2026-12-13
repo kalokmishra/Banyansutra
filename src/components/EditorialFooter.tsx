@@ -13,7 +13,7 @@ export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
         <div className="flex items-center gap-3">
           <BanyanSutraLogoMark className="w-9 h-9 shrink-0" />
           <p className="font-serif text-[19px] font-medium text-[var(--ink)]">
-            {siteConfig.brand.name} — {siteConfig.brand.subLabel}
+            {`${siteConfig.brand.name} — ${siteConfig.brand.subLabel}`}
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
         </div>
 
         <p className="pt-4 border-t border-[var(--sand)] text-[13.5px] text-[var(--muted)]">
-          © {siteConfig.brand.copyrightYear} {siteConfig.brand.name} — Treatment in India, Planned For You
+          {`© ${siteConfig.brand.copyrightYear} ${siteConfig.brand.name} — Treatment in India, Planned For You`}
         </p>
       </div>
     </footer>

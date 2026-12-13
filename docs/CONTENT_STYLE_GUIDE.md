@@ -4,7 +4,7 @@
 
 - **Brand name:** Always write **`BanyanSutra`** (capital `B`, capital `S`, no space).
 - **Primary brand line:** `BanyanSutra — Treatment in India, Planned For You`
-- **Healing line:** `We don't just plan treatment. We plan your healing — so you return home stronger than you left.`
+- **Healing line:** `We don't just plan treatment. We plan your healing so you return home stronger than you left.`
 
 ## 2. Audience & Simple-English Standard
 
@@ -38,7 +38,7 @@ Write for two primary readers:
 | `Facilitation fee` | `Hospital pays us` | Clear and simple without corporate jargon. |
 | `Non-clinical concierge desk` / `concierge` | `Planning help desk` | Immediately clear to international families. |
 | `Accredited` | `Approved` (e.g., `NABH / JCI-approved hospitals`) | Simpler word with the exact same practical meaning. |
-| `Discharge summary` | `Hospital papers after treatment` | Plain everyday phrasing. |
+| `Discharge summary` / `after discharge` / `post-discharge` | `Hospital papers after treatment` / `after treatment` / `care after treatment` | Plain everyday phrasing understood by international families. |
 | `Attendant` | `Family member travelling with you` | Warm, natural English (only keep "Medical Attendant Visa" for the official Indian visa name). |
 | `Follow-up` | `Check-in after you go home` | Warmer and easier to understand. |
 | `Procedure` (in public form labels) | `Treatment` (`"What treatment do you need?"`) | Simpler word for everyday families. |

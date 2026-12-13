@@ -1,6 +1,22 @@
 # BanyanSutra — Changelog
 
-## Latest — Simple-English Sweep, Price Estimates Placement, Sticky Bar & Print Fixes, and 6 New Admin Fields
+## Latest — PDF Print Typography Fixes, Step 01 Scan Icon, Intake Presence Checkbox & Hero Verification Links
+
+- **PDF Export Typography & Spacing Fixes (`src/index.css`, `src/components/HeroSection.tsx`, `src/components/EditorialFooter.tsx`):**
+  - Disabled OpenType ligatures (`font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0;`) globally and in `@media print` so `ffi` ligatures in `Plus Jakarta Sans` never render as `"o!cial"` instead of `"official"` in PDF exports.
+  - Preserved non-collapsing spaces before the external NABH and JCI links in the Hero verification line (`"official NABH public list or JCI public list."`) so PDF export never merges `"or JCI"` into `"orJCI"`.
+  - Unified the footer brand and copyright lines into single template-string text nodes (`"© 2026 BanyanSutra — Treatment in India, Planned For You"`) so Chrome Print-to-PDF never collapses the space between `2026` and `BanyanSutra`.
+- **Simple-English Recovery Copy (`src/components/CostSection.tsx`, `src/lib/contentSchema.ts`, `scripts/fetch-content.mjs`):**
+  - Replaced `"after discharge"` with `"after treatment"` in Healing Card 1 (`"We plan your stay after treatment — quiet stay, physiotherapy, and familiar food."`) and replaced `"post-discharge care"` with `"care after treatment"` in the Cost `"See the details"` comparison note (`"US figure excludes care after treatment, travel, and rehab. Compare like with like."`).
+- **Step 01 Icon, Deduplication & Intake Flow (`src/components/BanyanSutraIcons.tsx`, `src/components/CostSection.tsx`, `src/components/PeopleSection.tsx`, `src/components/PricingSection.tsx`, `src/components/StartSection.tsx`, `src/components/HeroSection.tsx`):**
+  - Replaced the Step 01 clasped-hands icon with a clean fine-line medical scan / itemized report SVG (`2px` uniform stroke in Deep Banyan Green `#14532D` with Bengaluru Terracotta `#9A3412` accents).
+  - Removed the duplicate Bengaluru fee range line under `"See the details"` in `CostSection.tsx` and the redundant standalone `"Alok"` subheading below `"Meet Alok"` in `PeopleSection.tsx`.
+  - Added the optional **"Include Banyan Presence (on-ground Bengaluru support from ₹35,000)"** checkbox to `#start`, wired **"See Details & Add Presence"** to smoothly scroll to `#start` and check it automatically (with **"View full fee details"** keeping the breakdown modal accessible), and appended `"Interested in: Banyan Presence (from ₹35,000)"` to the generated WhatsApp message when checked.
+  - Restored external NABH & JCI public list verification links directly below the Hero hospital line, cleaned up spacing in the Hero healing subheadline (`"We don't just plan treatment. We plan your healing so you return home stronger than you left."`), and standardized the em-dash brand separator across Hero and footer.
+
+---
+
+## Previous — Simple-English Sweep, Price Estimates Placement, Sticky Bar & Print Fixes, and 6 New Admin Fields
 
 ### Simple-English Copy & Section Refinements Across the Entire Site
 - **Hero (`#top`):** Updated fee line to `"Planning is free to you. You pay the hospital directly."`, deleted `"Accreditation list is being updated..."` so only the single line `"We request estimates only from NABH / JCI-approved hospitals in Bengaluru."` remains, removed `"three"` from `"Bengaluru hospitals"`, and made both lines editable from `/admin` (**Hero & tagline** tab).

@@ -297,7 +297,7 @@ export const DEFAULT_HEALING_SECTION = {
   },
   healing_card_1_title: 'Recovery, Not Just Surgery',
   healing_card_1_text:
-    'We plan your stay after discharge — quiet stay, physiotherapy, and familiar food.',
+    'We plan your stay after treatment — quiet stay, physiotherapy, and familiar food.',
   healing_card_1_icon: '🌿',
   healing_card_2_title: 'Family Stays Close',
   healing_card_2_text:

@@ -1,7 +1,7 @@
 # BanyanSutra — Core Value Proposition & Claim Status
 
 **Official Brand Line:** `BanyanSutra — Treatment in India, Planned For You`  
-**Healing Positioning:** `We don't just plan treatment. We plan your healing — so you return home stronger than you left.`
+**Healing Positioning:** `We don't just plan treatment. We plan your healing so you return home stronger than you left.`
 
 This document lists every core value point presented on the BanyanSutra homepage in simple English, along with the basis for each claim and the owner's verification status before launch.
 

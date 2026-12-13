@@ -225,7 +225,7 @@ export function CostSection() {
               )}
 
               <p className="text-[14.5px] leading-[1.6] text-[var(--ink)]">
-                US figure excludes post-discharge care, travel, and rehab. Compare like with like.
+                US figure excludes care after treatment, travel, and rehab. Compare like with like.
               </p>
             </div>
           </div>

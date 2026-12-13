@@ -15,10 +15,11 @@ We do **not** sell, rent, advertise against, or broker your contact details or m
 
 ## 2. What the Website Intake Form Collects
 
-The start form on our homepage (`#start`) collects only two non-medical details:
+The start form on our homepage (`#start`) collects only two required non-medical details (plus one optional support checkbox):
 
 1. **What treatment do you need?** (selected from the treatment list)
 2. **WhatsApp number** (with country code)
+3. **Include Banyan Presence** (optional checkbox if you want on-ground Bengaluru support from ₹35,000)
 
 **Details go via WhatsApp:** Form fields are composed locally in your browser to pre-fill a direct WhatsApp message to BanyanSutra Bengaluru (`+91 78146 81855`), which also prompts for where you are writing from, how many family members will travel, and your preferred timeline. Nothing is uploaded to this website; your details are sent via WhatsApp only when you choose to open and send the message.
 
