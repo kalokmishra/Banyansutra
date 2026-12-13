@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeCostPercentageRange,
+  DEFAULT_HEALING_SECTION,
+  DEFAULT_HERO,
   DEFAULT_HOSPITAL_TRUST,
   DEFAULT_MEET_ALOK,
   DEFAULT_START_FORM,
@@ -126,31 +128,53 @@ describe('Zod schemas and publish validation', () => {
     expect(validateForPublish(DEFAULT_CONTENT)).toEqual({ valid: true, errors: [] });
   });
 
-  it('backfills defaults when parsing legacy KV records without meetAlok, startForm, step4, or hospitalTrust', async () => {
-    const legacyRecord = { ...DEFAULT_CONTENT } as Record<string, unknown>;
+  it('backfills defaults when parsing legacy KV records without new hero, meetAlok, startForm, step4, hospitalTrust, or healingSection fields', async () => {
+    const legacyRecord = {
+      ...DEFAULT_CONTENT,
+      hero: {
+        eyebrow: DEFAULT_HERO.eyebrow,
+        heading: DEFAULT_HERO.heading,
+        subline: DEFAULT_HERO.subline,
+      },
+    } as Record<string, unknown>;
     delete legacyRecord.meetAlok;
     delete legacyRecord.startForm;
     delete legacyRecord.step4;
     delete legacyRecord.hospitalTrust;
+    delete legacyRecord.healingSection;
 
     const parsed = siteContentSchema.safeParse(legacyRecord);
     expect(parsed.success).toBe(true);
     if (parsed.success) {
+      expect(parsed.data.hero.hero_brand_line).toBe(
+        'BanyanSutra — Treatment in India, Planned For You'
+      );
+      expect(parsed.data.hero.hero_healing_line).toBe(DEFAULT_HERO.hero_healing_line);
+      expect(parsed.data.hero.hero_subtext).toBe(DEFAULT_HERO.hero_subtext);
       expect(parsed.data.meetAlok.alok_headline).toBe(DEFAULT_MEET_ALOK.alok_headline);
       expect(parsed.data.startForm.form_title).toBe(DEFAULT_START_FORM.form_title);
+      expect(parsed.data.step4.step4_title).toBe('Arrive, heal, and fly home with support');
       expect(parsed.data.step4.step4_items).toEqual(DEFAULT_STEP_4.step4_items);
       expect(parsed.data.hospitalTrust.hospital_section_title).toBe(
         DEFAULT_HOSPITAL_TRUST.hospital_section_title
       );
       expect(parsed.data.hospitalTrust.hospital_logos).toEqual([]);
+      expect(parsed.data.healingSection.healing_section_title).toBe(
+        DEFAULT_HEALING_SECTION.healing_section_title
+      );
+      expect(parsed.data.healingSection.healing_section_image.url).toBe('');
     }
 
     const fetched = await fetchPublishedContent({
       reader: async () => legacyRecord,
     });
     expect(fetched.source).toBe('store');
+    expect((fetched.content as SiteContent).hero.hero_brand_line).toBe(
+      'BanyanSutra — Treatment in India, Planned For You'
+    );
     expect((fetched.content as SiteContent).step4.step4_items).toHaveLength(5);
     expect((fetched.content as SiteContent).hospitalTrust.hospital_logos).toEqual([]);
+    expect((fetched.content as SiteContent).healingSection.healing_card_1_icon).toBe('🌿');
   });
 
   it('rejects invalid step4 bullet count or unsafe hospital logo URLs', () => {

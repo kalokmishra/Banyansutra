@@ -15,13 +15,13 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_DIMENSION = 1600;
 
 const uploadPhotoSchema = z.object({
-  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo']),
+  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo', 'healingBanner']),
   dataBase64: z.string().min(16),
   alt: z.string().trim().max(240),
 });
 
 const removePhotoSchema = z.object({
-  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo']),
+  slot: z.enum(['hero', 'advisor', 'alok', 'hospitalLogo', 'healingBanner']),
   logoId: z.string().trim().min(1).max(60).optional(),
 });
 
@@ -68,6 +68,17 @@ export async function handlePhoto(
           ),
         },
       };
+    } else if (parsed.data.slot === 'healingBanner') {
+      nextDraft = {
+        ...draft,
+        healingSection: {
+          ...draft.healingSection,
+          healing_section_image: {
+            url: '',
+            alt: draft.healingSection.healing_section_image.alt,
+          },
+        },
+      };
     } else {
       nextDraft = {
         ...draft,
@@ -93,6 +104,7 @@ export async function handlePhoto(
       photos: nextDraft.photos,
       meetAlok: nextDraft.meetAlok,
       hospitalTrust: nextDraft.hospitalTrust,
+      healingSection: nextDraft.healingSection,
     });
     return;
   }
@@ -174,6 +186,17 @@ export async function handlePhoto(
         ],
       },
     };
+  } else if (parsed.data.slot === 'healingBanner') {
+    nextDraft = {
+      ...draft,
+      healingSection: {
+        ...draft.healingSection,
+        healing_section_image: {
+          url: blob.url,
+          alt: parsed.data.alt || draft.healingSection.healing_section_title,
+        },
+      },
+    };
   } else {
     nextDraft = {
       ...draft,
@@ -200,6 +223,7 @@ export async function handlePhoto(
     photos: nextDraft.photos,
     meetAlok: nextDraft.meetAlok,
     hospitalTrust: nextDraft.hospitalTrust,
+    healingSection: nextDraft.healingSection,
   });
 }
 

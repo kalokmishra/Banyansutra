@@ -1,4 +1,6 @@
 import {
+  DEFAULT_HEALING_SECTION,
+  DEFAULT_HERO,
   DEFAULT_HOSPITAL_TRUST,
   DEFAULT_MEET_ALOK,
   DEFAULT_START_FORM,
@@ -94,10 +96,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
 
   hero: {
-    eyebrow: 'For families abroad, and NRIs caring for parents in India',
-    heading: "Planning surgery far from home? You don't have to figure it out alone.",
-    subline:
-      "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+    ...DEFAULT_HERO,
   },
 
   contact: {
@@ -133,6 +132,11 @@ export const DEFAULT_CONTENT: SiteContent = {
   hospitalTrust: {
     ...DEFAULT_HOSPITAL_TRUST,
     hospital_logos: [],
+  },
+
+  healingSection: {
+    ...DEFAULT_HEALING_SECTION,
+    healing_section_image: { ...DEFAULT_HEALING_SECTION.healing_section_image },
   },
 
   changeLog: [],
@@ -171,7 +175,7 @@ export const siteConfig = {
   },
 
   howItWorks: {
-    heading: 'Four steps, one at a time',
+    heading: 'Your journey in 4 steps',
     steps: [
       {
         number: '01',

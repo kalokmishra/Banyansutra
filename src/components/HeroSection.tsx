@@ -36,19 +36,23 @@ export function HeroSection() {
 
       <div className="relative max-w-[1120px] mx-auto px-5 md:px-8 pt-6 pb-14 md:py-[72px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 md:space-y-6">
+          <div className="lg:col-span-6 space-y-4 md:space-y-5">
             <p className="text-[14px] md:text-[15px] font-medium text-[var(--green)]">
-              {publishedContent.hero.eyebrow}
+              {publishedContent.hero.hero_subtext || publishedContent.hero.eyebrow}
             </p>
 
             <h1
               id="hero-heading"
-              className="font-serif font-medium text-[40px] leading-[1.1] md:text-[56px] md:leading-[1.08] tracking-[-0.02em] text-[var(--green)]"
+              className="font-serif font-medium text-[32px] leading-[1.14] sm:text-[40px] md:text-[48px] md:leading-[1.1] tracking-[-0.02em] text-[var(--green)]"
             >
-              {publishedContent.hero.heading}
+              {publishedContent.hero.hero_brand_line}
             </h1>
 
-            <p className="text-[17px] md:text-[18px] leading-[1.58] text-[var(--muted)] max-w-[54ch]">
+            <p className="font-serif italic text-[17.5px] leading-[1.42] sm:text-[20px] md:text-[22px] text-[var(--muted)] max-w-[46ch]">
+              {publishedContent.hero.hero_healing_line}
+            </p>
+
+            <p className="text-[16px] md:text-[17px] leading-[1.6] text-[var(--muted)] max-w-[54ch]">
               {publishedContent.hero.subline}
             </p>
 

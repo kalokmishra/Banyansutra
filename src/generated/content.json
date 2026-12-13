@@ -60,7 +60,10 @@
   "hero": {
     "eyebrow": "For families abroad, and NRIs caring for parents in India",
     "heading": "Planning surgery far from home? You don't have to figure it out alone.",
-    "subline": "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight."
+    "subline": "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+    "hero_brand_line": "BanyanSutra — Treatment in India, Planned For You",
+    "hero_healing_line": "We don't just plan treatment. We plan your healing — so you return home stronger than you left.",
+    "hero_subtext": "For families abroad, and NRIs caring for parents in India"
   },
   "contact": {
     "whatsappNumber": "917814681855",
@@ -75,6 +78,53 @@
       "url": "",
       "alt": ""
     }
+  },
+  "meetAlok": {
+    "alok_photo": {
+      "url": "",
+      "alt": "Alok, patient concierge in Bengaluru"
+    },
+    "alok_name": "Alok",
+    "alok_headline": "Hi, I'm Alok, based in Bengaluru.",
+    "alok_bio": "I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you fly back home. You will talk to me, not a call centre.",
+    "alok_subtext": "Based in Bengaluru • Replies on WhatsApp in English"
+  },
+  "startForm": {
+    "form_title": "Send my scans",
+    "form_subtitle": "Nothing is uploaded to this website. We will ask for scans on WhatsApp.",
+    "whatsapp_prefill_template": "Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?"
+  },
+  "step4": {
+    "step4_title": "Arrive, heal, and fly home with support",
+    "step4_items": [
+      "Airport pickup arranged",
+      "Help with hospital admission",
+      "Stay coordination near hospital for family",
+      "Help collecting discharge summary & medicines",
+      "Follow-up call after you return home"
+    ]
+  },
+  "hospitalTrust": {
+    "hospital_section_title": "Where estimates come from",
+    "hospital_section_text": "We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.",
+    "hospital_logos": []
+  },
+  "healingSection": {
+    "healing_section_title": "Healing, Not Just Treatment",
+    "healing_section_subtitle": "Other facilitators stop after surgery. We stay until you are home, recovering, and stronger.",
+    "healing_section_image": {
+      "url": "",
+      "alt": "Calm garden courtyard in Bengaluru for post-surgery family recovery"
+    },
+    "healing_card_1_title": "Recovery, Not Just Surgery",
+    "healing_card_1_text": "We plan your stay after discharge — quiet stay, physiotherapy, and food your family can eat.",
+    "healing_card_1_icon": "🌿",
+    "healing_card_2_title": "Family Stays Close",
+    "healing_card_2_text": "We arrange stay for family near the hospital, so you are never alone in a new city.",
+    "healing_card_2_icon": "👨‍👩‍👧",
+    "healing_card_3_title": "You Return Home Stronger",
+    "healing_card_3_text": "We help collect discharge summary, medicines, and a follow-up call after you land home.",
+    "healing_card_3_icon": "💪"
   },
   "changeLog": []
 }

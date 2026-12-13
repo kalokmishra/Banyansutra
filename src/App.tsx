@@ -5,6 +5,7 @@ import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { CostSection } from './components/CostSection';
 import { HospitalTrustSection } from './components/HospitalTrustSection';
+import { HealingSection } from './components/HealingSection';
 import { FaqSection } from './components/FaqSection';
 import { MeetAlokSection } from './components/MeetAlokSection';
 import { PeopleSection } from './components/PeopleSection';
@@ -93,6 +94,7 @@ export default function App() {
         <HowItWorksSection />
         <CostSection />
         <HospitalTrustSection />
+        <HealingSection />
         <FaqSection />
         <MeetAlokSection />
         <PeopleSection />

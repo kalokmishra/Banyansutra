@@ -1,6 +1,25 @@
 # BanyanSutra — Changelog
 
-## Latest — Ballpark Cost Estimates, Brand Artwork & Two-Factor Admin CMS
+## Latest — Brand Tagline, Healing Positioning, Meet Alok, 4-Step Journey & 2-Field Scan Form
+
+### Brand Positioning, Hero Healing Line & Metadata
+- Updated the official brand line across Hero and HTML metadata (`index.html` `<title>`, `<meta name="description">`, Open Graph, and Twitter cards) to **`BanyanSutra — Treatment in India, Planned For You`**.
+- Added Admin-editable `hero_brand_line`, `hero_healing_line` (calm italic serif below H1), and `hero_subtext` in the new **Hero & tagline** (`/admin`) tab, and loaded italic `Newsreader` font weights in `index.html`.
+
+### "Healing, Not Just Treatment" Section & Step 4 Healing Language
+- Added `src/components/HealingSection.tsx` directly below `"Where estimates come from"` with centered heading/subtitle, optional wide banner image (`healing_section_image`, hidden when empty, uploaded via Vercel Blob slot `healingBanner`), and 3 responsive recovery & family support cards with calm icon pickers—all editable in the **Healing section** Admin tab.
+- Updated `HowItWorksSection.tsx` to **"Your journey in 4 steps"** and added Step 4 (**`"Arrive, heal, and fly home with support"`**) with 5 concise, Admin-editable bullets in the **Step 4** Admin tab.
+
+### "Meet Alok" Trust Card, Hospital Trust Placeholder & Shortened 2-Field Form
+- Added `src/components/MeetAlokSection.tsx` directly above `"Message Alok on WhatsApp"` (`PeopleSection.tsx`) with a 120px circular portrait (or `"A"` initial fallback when empty), responsive mobile stacking, and full editing + photo upload (`alok`) in the **Meet Alok** Admin tab.
+- Added `src/components/HospitalTrustSection.tsx` (**"Where estimates come from"**) directly below the Ballpark Guide (`CostSection.tsx`) with Admin-editable copy, optional grayscale `hospital_logos` upload/removal (hidden when empty), and the muted disclosure that hospital names and surgeon profiles are shared privately in personal estimates until formal partnerships are confirmed.
+- Shortened `src/components/StartSection.tsx` to 2 required fields (`Procedure` with 5 focused orthopedic/other options + `WhatsApp number` with basic phone validation) while retaining existing config lists and auto-appending the 3 follow-up questions (`Where are you writing from?`, `How many family members will travel?`, `Preferred timeline?`) via an Admin-editable `whatsapp_prefill_template` in the **Send scans form** tab.
+- Updated `src/App.tsx` so the sticky mobile `"Send my scans"` bar hides automatically while `#start` is in view and never covers form fields at 375px width.
+- Added backward-compatible Zod defaults across `src/lib/contentSchema.ts` and `scripts/fetch-content.mjs` so older KV records automatically inherit all new section defaults, verified by 20 passing Vitest tests (`tests/content.test.ts`, `tests/auth.test.ts`).
+
+---
+
+## Previous Release — Ballpark Cost Estimates, Brand Artwork & Passcode Admin CMS
 
 ### Ballpark Cost Estimates Mode
 - Updated `src/lib/contentSchema.ts`, `src/components/CostSection.tsx`, and `src/admin/AdminTabsPrimary.tsx` so `#cost` displays clearly labeled **indicative ballpark ranges** (`$30,000 to $50,000` US self-pay vs. `$3,000 to $5,500` Bengaluru hospital and surgeon fees, including implant — about `6% to 18%`) immediately without requiring source citations, dates, or an INR/USD exchange rate first.
@@ -10,16 +29,12 @@
 ### Brand Emblem & Fine-Line Journey Icons
 - Cropped and processed the custom BanyanSutra banyan-and-sutra emblem (`/public/images/brand/banyansutra-emblem.png`) and all six fine-line icons (`/public/images/icons/{support,estimates,surgeon,visa,arrival,recovery}.png`) with clean transparent backgrounds.
 - Wired `BanyanSutraLogoMark` to the new emblem across the header, footer, advisor fallback card, and `/admin` pages, and updated `index.html` favicon and `apple-touch-icon` to match.
-- Wired `StepIcon` and `JourneyAccentIcon` in `HowItWorksSection.tsx` so all three step cards and the post-decision travel note display the six matching line-art icons.
+- Wired `StepIcon` and `JourneyAccentIcon` in `HowItWorksSection.tsx`.
 
-### Passcode-Protected Admin Dashboard (`/admin`) & Expanded Public Homepage
+### Passcode-Protected Admin Dashboard (`/admin`)
 - Simplified `/admin` authentication to a single `ADMIN_PASSCODE` Sensitive secret in Vercel (no authenticator app, QR code, or local setup script required), protected with timing-safe SHA-256 verification, rate limiting, `HttpOnly; Secure; SameSite=Strict` HMAC-signed session cookies, CSRF write headers, and 90-day IP-retained security audit logs.
 - Added Vercel KV / Upstash Redis content storage with 10-version publish history & rollback, Vercel Blob photo uploads, and build-time `scripts/fetch-content.mjs` + SSR prerendering (`scripts/prerender.mjs`).
 - Added a Vitest test suite (`tests/auth.test.ts`, `tests/content.test.ts`).
-- Expanded the public homepage to seven focused sections (`#top`, `#how-it-works`, `#cost`, `#accreditation`, `#people`, `#faq`, `#start`):
-  - `AccreditationSection.tsx`: Links directly to official NABH and JCI public verification lists and renders verified partner entries published via `/admin`.
-  - `FaqSection.tsx`: Three expandable plain-language FAQs managed in `/admin`.
-  - `StartSection.tsx`: Five-field intake form (`Procedure`, `Where you're writing from`, `Family members travelling with the patient`, `Preferred timeline`, `WhatsApp number`) with phone validation, `BS-BLR-2026-XXX` reference generation, and local WhatsApp handoff.
 
 ---
 

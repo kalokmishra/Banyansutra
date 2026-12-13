@@ -186,10 +186,24 @@ export const ownerNoteSchema = z.object({
     }),
 });
 
+export const DEFAULT_HERO = {
+  eyebrow: 'For families abroad, and NRIs caring for parents in India',
+  heading: "Planning surgery far from home? You don't have to figure it out alone.",
+  subline:
+    "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+  hero_brand_line: 'BanyanSutra — Treatment in India, Planned For You',
+  hero_healing_line:
+    "We don't just plan treatment. We plan your healing — so you return home stronger than you left.",
+  hero_subtext: 'For families abroad, and NRIs caring for parents in India',
+};
+
 export const heroSchema = z.object({
-  eyebrow: z.string().trim().min(1).max(160),
-  heading: z.string().trim().min(1).max(200),
-  subline: z.string().trim().min(1).max(400),
+  eyebrow: z.string().trim().min(1).max(160).default(DEFAULT_HERO.eyebrow),
+  heading: z.string().trim().min(1).max(200).default(DEFAULT_HERO.heading),
+  subline: z.string().trim().min(1).max(400).default(DEFAULT_HERO.subline),
+  hero_brand_line: z.string().trim().min(1).max(160).default(DEFAULT_HERO.hero_brand_line),
+  hero_healing_line: z.string().trim().min(1).max(320).default(DEFAULT_HERO.hero_healing_line),
+  hero_subtext: z.string().trim().min(1).max(180).default(DEFAULT_HERO.hero_subtext),
 });
 
 export const contactSchema = z.object({
@@ -233,7 +247,7 @@ export const DEFAULT_START_FORM = {
 };
 
 export const DEFAULT_STEP_4 = {
-  step4_title: 'Arrive, get treated, fly home — with support',
+  step4_title: 'Arrive, heal, and fly home with support',
   step4_items: [
     'Airport pickup arranged',
     'Help with hospital admission',
@@ -248,6 +262,28 @@ export const DEFAULT_HOSPITAL_TRUST = {
   hospital_section_text:
     'We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
   hospital_logos: [] as Array<{ id: string; url: string; alt: string }>,
+};
+
+export const DEFAULT_HEALING_SECTION = {
+  healing_section_title: 'Healing, Not Just Treatment',
+  healing_section_subtitle:
+    'Other facilitators stop after surgery. We stay until you are home, recovering, and stronger.',
+  healing_section_image: {
+    url: '',
+    alt: 'Calm garden courtyard in Bengaluru for post-surgery family recovery',
+  },
+  healing_card_1_title: 'Recovery, Not Just Surgery',
+  healing_card_1_text:
+    'We plan your stay after discharge — quiet stay, physiotherapy, and food your family can eat.',
+  healing_card_1_icon: '🌿',
+  healing_card_2_title: 'Family Stays Close',
+  healing_card_2_text:
+    'We arrange stay for family near the hospital, so you are never alone in a new city.',
+  healing_card_2_icon: '👨‍👩‍👧',
+  healing_card_3_title: 'You Return Home Stronger',
+  healing_card_3_text:
+    'We help collect discharge summary, medicines, and a follow-up call after you land home.',
+  healing_card_3_icon: '💪',
 };
 
 export const meetAlokSchema = z.object({
@@ -305,6 +341,73 @@ export const hospitalTrustSchema = z.object({
   hospital_logos: z.array(hospitalLogoSchema).max(12).default([]),
 });
 
+export const healingSectionSchema = z.object({
+  healing_section_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(160)
+    .default(DEFAULT_HEALING_SECTION.healing_section_title),
+  healing_section_subtitle: z
+    .string()
+    .trim()
+    .min(1)
+    .max(320)
+    .default(DEFAULT_HEALING_SECTION.healing_section_subtitle),
+  healing_section_image: photoSlotSchema.default(DEFAULT_HEALING_SECTION.healing_section_image),
+  healing_card_1_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .default(DEFAULT_HEALING_SECTION.healing_card_1_title),
+  healing_card_1_text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(320)
+    .default(DEFAULT_HEALING_SECTION.healing_card_1_text),
+  healing_card_1_icon: z
+    .string()
+    .trim()
+    .max(16)
+    .default(DEFAULT_HEALING_SECTION.healing_card_1_icon),
+  healing_card_2_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .default(DEFAULT_HEALING_SECTION.healing_card_2_title),
+  healing_card_2_text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(320)
+    .default(DEFAULT_HEALING_SECTION.healing_card_2_text),
+  healing_card_2_icon: z
+    .string()
+    .trim()
+    .max(16)
+    .default(DEFAULT_HEALING_SECTION.healing_card_2_icon),
+  healing_card_3_title: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .default(DEFAULT_HEALING_SECTION.healing_card_3_title),
+  healing_card_3_text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(320)
+    .default(DEFAULT_HEALING_SECTION.healing_card_3_text),
+  healing_card_3_icon: z
+    .string()
+    .trim()
+    .max(16)
+    .default(DEFAULT_HEALING_SECTION.healing_card_3_icon),
+});
+
 export const changeLogEntrySchema = z.object({
   timestamp: z.string().trim(),
   summary: z.string().trim().max(240),
@@ -325,6 +428,7 @@ export const siteContentSchema = z.object({
   startForm: startFormSchema.default(DEFAULT_START_FORM),
   step4: step4Schema.default(DEFAULT_STEP_4),
   hospitalTrust: hospitalTrustSchema.default(DEFAULT_HOSPITAL_TRUST),
+  healingSection: healingSectionSchema.default(DEFAULT_HEALING_SECTION),
   changeLog: z.array(changeLogEntrySchema).max(50),
 });
 
@@ -338,6 +442,7 @@ export type StartFormContent = z.infer<typeof startFormSchema>;
 export type Step4Content = z.infer<typeof step4Schema>;
 export type HospitalLogoItem = z.infer<typeof hospitalLogoSchema>;
 export type HospitalTrustContent = z.infer<typeof hospitalTrustSchema>;
+export type HealingSectionContent = z.infer<typeof healingSectionSchema>;
 
 export function renderWhatsAppPrefillMessage(
   template: string,

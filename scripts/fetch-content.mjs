@@ -71,6 +71,10 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     heading: "Planning surgery far from home? You don't have to figure it out alone.",
     subline:
       "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+    hero_brand_line: 'BanyanSutra — Treatment in India, Planned For You',
+    hero_healing_line:
+      "We don't just plan treatment. We plan your healing — so you return home stronger than you left.",
+    hero_subtext: 'For families abroad, and NRIs caring for parents in India',
   },
   contact: {
     whatsappNumber: '917814681855',
@@ -104,7 +108,7 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       'Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?',
   },
   step4: {
-    step4_title: 'Arrive, get treated, fly home — with support',
+    step4_title: 'Arrive, heal, and fly home with support',
     step4_items: [
       'Airport pickup arranged',
       'Help with hospital admission',
@@ -118,6 +122,27 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     hospital_section_text:
       'We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
     hospital_logos: [],
+  },
+  healingSection: {
+    healing_section_title: 'Healing, Not Just Treatment',
+    healing_section_subtitle:
+      'Other facilitators stop after surgery. We stay until you are home, recovering, and stronger.',
+    healing_section_image: {
+      url: '',
+      alt: 'Calm garden courtyard in Bengaluru for post-surgery family recovery',
+    },
+    healing_card_1_title: 'Recovery, Not Just Surgery',
+    healing_card_1_text:
+      'We plan your stay after discharge — quiet stay, physiotherapy, and food your family can eat.',
+    healing_card_1_icon: '🌿',
+    healing_card_2_title: 'Family Stays Close',
+    healing_card_2_text:
+      'We arrange stay for family near the hospital, so you are never alone in a new city.',
+    healing_card_2_icon: '👨‍👩‍👧',
+    healing_card_3_title: 'You Return Home Stronger',
+    healing_card_3_text:
+      'We help collect discharge summary, medicines, and a follow-up call after you land home.',
+    healing_card_3_icon: '💪',
   },
   changeLog: [],
 };
@@ -191,9 +216,15 @@ const publishedReadSchema = z.object({
     text: z.string().max(400),
   }),
   hero: z.object({
-    eyebrow: z.string().min(1),
-    heading: z.string().min(1),
-    subline: z.string().min(1),
+    eyebrow: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.eyebrow),
+    heading: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.heading),
+    subline: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.subline),
+    hero_brand_line: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.hero_brand_line),
+    hero_healing_line: z
+      .string()
+      .min(1)
+      .default(DEFAULT_PUBLISHED_CONTENT.hero.hero_healing_line),
+    hero_subtext: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.hero_subtext),
   }),
   contact: z.object({
     whatsappNumber: z.string().regex(/^[1-9]\d{7,14}$/),
@@ -245,6 +276,54 @@ const publishedReadSchema = z.object({
         .default([]),
     })
     .default(DEFAULT_PUBLISHED_CONTENT.hospitalTrust),
+  healingSection: z
+    .object({
+      healing_section_title: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_section_title),
+      healing_section_subtitle: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_section_subtitle),
+      healing_section_image: z
+        .object({ url: z.string(), alt: z.string() })
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_section_image),
+      healing_card_1_title: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_1_title),
+      healing_card_1_text: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_1_text),
+      healing_card_1_icon: z
+        .string()
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_1_icon),
+      healing_card_2_title: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_2_title),
+      healing_card_2_text: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_2_text),
+      healing_card_2_icon: z
+        .string()
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_2_icon),
+      healing_card_3_title: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_3_title),
+      healing_card_3_text: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_3_text),
+      healing_card_3_icon: z
+        .string()
+        .default(DEFAULT_PUBLISHED_CONTENT.healingSection.healing_card_3_icon),
+    })
+    .default(DEFAULT_PUBLISHED_CONTENT.healingSection),
   changeLog: z.array(
     z.object({
       timestamp: z.string(),

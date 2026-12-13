@@ -26,9 +26,12 @@ import {
   StartFormTab,
   Step4Tab,
 } from './AdminTabsTrustAndForm';
+import { HealingSectionTab, HeroHealingTab } from './AdminTabsHealing';
 
 type TabKey =
+  | 'heroHealing'
   | 'cost'
+  | 'healingSection'
   | 'meetAlok'
   | 'startForm'
   | 'step4'
@@ -42,7 +45,9 @@ type TabKey =
   | 'publish';
 
 const TABS: Array<{ key: TabKey; label: string }> = [
+  { key: 'heroHealing', label: 'Hero & tagline' },
   { key: 'cost', label: 'Cost figures' },
+  { key: 'healingSection', label: 'Healing section' },
   { key: 'meetAlok', label: 'Meet Alok' },
   { key: 'startForm', label: 'Send scans form' },
   { key: 'step4', label: 'Step 4' },
@@ -293,7 +298,13 @@ export default function AdminApp() {
 
         {draft && published && (
           <div className="rounded-[20px] border border-[var(--sand)] bg-white p-5 sm:p-7 space-y-6">
+            {activeTab === 'heroHealing' && (
+              <HeroHealingTab draft={draft} onChange={setDraft} />
+            )}
             {activeTab === 'cost' && <CostTab draft={draft} onChange={setDraft} />}
+            {activeTab === 'healingSection' && (
+              <HealingSectionTab draft={draft} onChange={setDraft} />
+            )}
             {activeTab === 'meetAlok' && <MeetAlokTab draft={draft} onChange={setDraft} />}
             {activeTab === 'startForm' && <StartFormTab draft={draft} onChange={setDraft} />}
             {activeTab === 'step4' && <Step4Tab draft={draft} onChange={setDraft} />}
