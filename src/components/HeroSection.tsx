@@ -45,11 +45,13 @@ export function HeroSection() {
               id="hero-heading"
               className="font-serif font-medium text-[32px] leading-[1.14] sm:text-[40px] md:text-[48px] md:leading-[1.1] tracking-[-0.02em] text-[var(--green)]"
             >
-              {publishedContent.hero.hero_brand_line}
+              {publishedContent.hero.hero_brand_line
+                .replace(/\s+[-–—]\s+/g, ' — ')
+                .replace(/\s{2,}/g, ' ')}
             </h1>
 
             <p className="font-serif italic text-[17.5px] leading-[1.42] sm:text-[20px] md:text-[22px] text-[var(--muted)] max-w-[46ch]">
-              {publishedContent.hero.hero_healing_line}
+              {publishedContent.hero.hero_healing_line.replace(/\s{2,}/g, ' ')}
             </p>
 
             <p className="text-[16px] md:text-[17px] leading-[1.6] text-[var(--muted)] max-w-[54ch]">
@@ -81,8 +83,30 @@ export function HeroSection() {
               {publishedContent.hero.hero_no_fee_line}
             </p>
 
-            <div className="pt-3 border-t border-[var(--sand)] space-y-2.5 text-[14px] leading-[1.6] text-[var(--muted)]">
+            <div className="pt-3 border-t border-[var(--sand)] space-y-2 text-[14px] leading-[1.6] text-[var(--muted)]">
               <p>{publishedContent.hero.hero_hospital_line}</p>
+
+              <p className="text-[13.5px] leading-[1.55] text-[var(--muted)]">
+                Verify any hospital directly on the official{' '}
+                <a
+                  href={siteConfig.accreditationLinks.nabhUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--green)] underline underline-offset-2 decoration-[var(--green)]/50 hover:decoration-[var(--green)] transition-colors"
+                >
+                  NABH public list
+                </a>{' '}
+                or{' '}
+                <a
+                  href={siteConfig.accreditationLinks.jciUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--green)] underline underline-offset-2 decoration-[var(--green)]/50 hover:decoration-[var(--green)] transition-colors"
+                >
+                  JCI public list
+                </a>
+                .
+              </p>
 
               {verifiedHospitals.length > 0 && (
                 <ul className="space-y-1.5 text-[13.5px] text-[var(--ink)]">

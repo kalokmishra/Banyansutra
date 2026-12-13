@@ -88,6 +88,78 @@ export function StepIcon({
   icon: StepIconKey;
   className?: string;
 }) {
+  if (icon === 'scans') {
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={`select-none ${className}`}
+      >
+        {/* Document outline with folded top-right corner */}
+        <path
+          d="M12 7H29L36 14V39C36 40.1046 35.1046 41 34 41H12C10.8954 41 10 40.1046 10 39V9C10 7.89543 10.8954 7 12 7Z"
+          stroke="#14532D"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M29 7V14H36"
+          stroke="#14532D"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Medical scan film frame */}
+        <rect
+          x="15"
+          y="16"
+          width="16"
+          height="11"
+          rx="2"
+          stroke="#14532D"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Subtle Bengaluru Terracotta medical scan accent */}
+        <path
+          d="M23 18.8V24.2M20.3 21.5H25.7"
+          stroke="#9A3412"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        {/* Itemized report lines */}
+        <path
+          d="M15 32H16.5"
+          stroke="#9A3412"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M20 32H31"
+          stroke="#14532D"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M15 36H16.5"
+          stroke="#9A3412"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M20 36H27.5"
+          stroke="#14532D"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
   return (
     <img
       src={STEP_ICON_PATHS[icon]}

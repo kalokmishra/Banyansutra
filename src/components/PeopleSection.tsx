@@ -56,8 +56,6 @@ export function PeopleSection() {
               Meet {advisor.name}
             </h2>
 
-            <p className="text-[18px] font-medium text-[var(--ink)]">{advisor.name}</p>
-
             {showOwnerNote && (
               <p className="text-[17px] md:text-[18px] leading-[1.65] text-[var(--muted)] max-w-[52ch]">
                 {ownerNote.text}

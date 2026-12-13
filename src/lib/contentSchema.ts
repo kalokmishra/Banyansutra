@@ -207,7 +207,7 @@ export const DEFAULT_HERO = {
     "Send your scans. Usually within 24–48 hours, you'll have written estimates from Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
   hero_brand_line: 'BanyanSutra — Treatment in India, Planned For You',
   hero_healing_line:
-    "We don't just plan treatment. We plan your healing — so you return home stronger than you left.",
+    "We don't just plan treatment. We plan your healing so you return home stronger than you left.",
   hero_subtext: 'For families abroad, and NRIs caring for parents in India',
   hero_no_fee_line: 'Planning is free to you. You pay the hospital directly.',
   hero_hospital_line:

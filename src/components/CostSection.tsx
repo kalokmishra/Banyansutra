@@ -27,15 +27,6 @@ export function CostSection() {
   const ratioRange = computeCostPercentageRange(cost);
   const whatsappUrl = buildWhatsAppLink(siteConfig.whatsappMessages.askQuestion);
 
-  const totalLow =
-    hasNumbers && hasFlights && cost.bengaluruLow !== null && cost.flightsLow !== null
-      ? cost.bengaluruLow + cost.flightsLow
-      : null;
-  const totalHigh =
-    hasNumbers && hasFlights && cost.bengaluruHigh !== null && cost.flightsHigh !== null
-      ? cost.bengaluruHigh + cost.flightsHigh
-      : null;
-
   return (
     <section
       id="cost"
@@ -205,45 +196,8 @@ export function CostSection() {
               hidden={!detailsOpen}
               className="mt-4 rounded-[20px] border border-[var(--sand)] bg-white p-6 md:p-7 space-y-5"
             >
-              {hasNumbers && cost.bengaluruLow !== null && cost.bengaluruHigh !== null ? (
-                <dl className="divide-y divide-[var(--sand)] text-[15.5px]">
-                  <div className="pb-3 flex items-baseline justify-between gap-4">
-                    <dt className="text-[var(--muted)]">
-                      Bengaluru hospital and surgeon fees (incl. implant
-                      {isFullySourced ? '' : ', estimate'})
-                    </dt>
-                    <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
-                      {formatUsd(cost.bengaluruLow)} – {formatUsd(cost.bengaluruHigh)}
-                    </dd>
-                  </div>
-                  {hasFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
-                    <div className="py-3 flex items-baseline justify-between gap-4">
-                      <dt className="text-[var(--muted)]">
-                        Flights and 14-night recovery stay
-                        {flightsOriginLabel ? ` (estimated from ${flightsOriginLabel})` : ' (estimate)'}
-                      </dt>
-                      <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
-                        {formatUsd(cost.flightsLow)} – {formatUsd(cost.flightsHigh)}
-                      </dd>
-                    </div>
-                  )}
-                  {totalLow !== null && totalHigh !== null && (
-                    <div className="pt-3 flex items-baseline justify-between gap-4">
-                      <dt className="font-medium text-[var(--ink)]">Estimated all-in total</dt>
-                      <dd className="font-mono tabular-nums text-[17px] font-semibold text-[var(--green)]">
-                        {formatUsd(totalLow)} – {formatUsd(totalHigh)}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-              ) : (
-                <p className="text-[15px] text-[var(--muted)]">
-                  Figures are being updated. Ask us on WhatsApp for current estimates.
-                </p>
-              )}
-
               {benchmarkDetails.cases.length > 0 && (
-                <div className="space-y-4 pt-2 border-t border-[var(--sand)]">
+                <div className="space-y-4 pb-4 border-b border-[var(--sand)]">
                   {benchmarkDetails.cases.map((item) => (
                     <div key={item.id} className="space-y-1 text-[14.5px]">
                       <p className="font-medium text-[var(--ink)]">
@@ -270,7 +224,7 @@ export function CostSection() {
                 </div>
               )}
 
-              <p className="text-[14.5px] leading-[1.6] text-[var(--ink)] pt-1">
+              <p className="text-[14.5px] leading-[1.6] text-[var(--ink)]">
                 US figure excludes post-discharge care, travel, and rehab. Compare like with like.
               </p>
             </div>

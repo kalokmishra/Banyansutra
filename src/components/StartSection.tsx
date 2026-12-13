@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Check, Copy, MessageCircle, X } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, Copy, MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink, publishedContent, siteConfig } from '../config/siteConfig';
 import { renderWhatsAppPrefillMessage } from '../lib/contentSchema';
 import type { LegalDocumentKey } from './LegalDocumentModal';
@@ -9,6 +9,8 @@ interface StartSectionProps {
   includePresence?: boolean;
   onChangeIncludePresence?: (next: boolean) => void;
 }
+
+const PRESENCE_INTEREST_LINE = 'Interested in: Banyan Presence (from ₹35,000)';
 
 export function StartSection({
   onOpenDocument,
@@ -21,9 +23,9 @@ export function StartSection({
     form_treatment_label,
     form_phone_placeholder,
     whatsapp_prefill_template,
-    whatsapp_prefill_presence,
   } = publishedContent.startForm;
 
+  const [localIncludePresence, setLocalIncludePresence] = useState(includePresence);
   const [procedure, setProcedure] = useState(siteConfig.start.procedures[0]);
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
@@ -33,7 +35,36 @@ export function StartSection({
   } | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const directPresenceUrl = buildWhatsAppLink(whatsapp_prefill_presence);
+  const isPresenceChecked = onChangeIncludePresence ? includePresence : localIncludePresence;
+
+  const setPresenceChecked = (next: boolean) => {
+    if (onChangeIncludePresence) {
+      onChangeIncludePresence(next);
+    } else {
+      setLocalIncludePresence(next);
+    }
+  };
+
+  const composeMessage = (proc: string, rawPhone: string, withPresence: boolean) => {
+    const baseMessage = renderWhatsAppPrefillMessage(
+      whatsapp_prefill_template,
+      proc,
+      rawPhone
+    );
+    return withPresence ? `${baseMessage}\n${PRESENCE_INTEREST_LINE}` : baseMessage;
+  };
+
+  // Keep an already-prepared message synchronized if Banyan Presence is toggled externally or via checkbox
+  useEffect(() => {
+    setPrepared((prev) => {
+      if (!prev) return prev;
+      const cleanedProcedure = procedure.trim();
+      const cleanedPhone = phone.trim();
+      if (!cleanedProcedure || !cleanedPhone) return prev;
+      const message = composeMessage(cleanedProcedure, cleanedPhone, isPresenceChecked);
+      return { message, url: buildWhatsAppLink(message) };
+    });
+  }, [isPresenceChecked]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,15 +86,7 @@ export function StartSection({
       return;
     }
 
-    const baseMessage = renderWhatsAppPrefillMessage(
-      whatsapp_prefill_template,
-      cleanedProcedure,
-      cleanedPhone
-    );
-
-    const message = includePresence
-      ? `${whatsapp_prefill_presence.trim()}\n\n${baseMessage}`
-      : baseMessage;
+    const message = composeMessage(cleanedProcedure, cleanedPhone, isPresenceChecked);
 
     setError('');
     setPrepared({ message, url: buildWhatsAppLink(message) });
@@ -95,42 +118,6 @@ export function StartSection({
             <p className="mt-3 text-[16px] leading-[1.6] text-[var(--muted)]">
               {form_subtitle}
             </p>
-          )}
-
-          {includePresence && (
-            <div
-              role="status"
-              aria-live="polite"
-              className="mt-5 rounded-[14px] border border-[var(--green)]/30 bg-[#EEF5F0] p-4 space-y-2.5"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <p className="min-w-0 flex-1 break-words text-[14.5px] font-medium text-[var(--green)]">
-                  Banyan Presence added — your WhatsApp message will include this request
-                </p>
-                {onChangeIncludePresence && (
-                  <button
-                    type="button"
-                    aria-label="Remove Banyan Presence from message"
-                    onClick={() => onChangeIncludePresence(false)}
-                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--green)] hover:bg-white/70 cursor-pointer shrink-0"
-                  >
-                    <X size={16} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-              <p className="text-[13.5px] leading-[1.5] text-[#37463F] break-words">
-                &ldquo;{whatsapp_prefill_presence}&rdquo;
-              </p>
-              <a
-                href={directPresenceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--green)] underline underline-offset-4 hover:text-[var(--green-hover)]"
-              >
-                <MessageCircle size={15} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-                <span>Or open WhatsApp now about Banyan Presence</span>
-              </a>
-            </div>
           )}
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -175,6 +162,26 @@ export function StartSection({
                 className="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] border border-[var(--sand)] bg-[var(--bg)] text-[16px] text-[var(--ink)] placeholder:text-[var(--muted)] scroll-mb-28"
               />
             </div>
+
+            <label
+              htmlFor="start-include-presence"
+              className={`flex items-start gap-3 min-h-[48px] rounded-[12px] border px-4 py-3 cursor-pointer transition-colors ${
+                isPresenceChecked
+                  ? 'border-[var(--green)]/40 bg-[#EEF5F0]'
+                  : 'border-[var(--sand)] bg-[var(--bg)]/60 hover:bg-[var(--bg)]'
+              }`}
+            >
+              <input
+                id="start-include-presence"
+                type="checkbox"
+                checked={isPresenceChecked}
+                onChange={(e) => setPresenceChecked(e.target.checked)}
+                className="mt-0.5 h-5 w-5 rounded border-[var(--sand)] accent-[var(--green)] cursor-pointer shrink-0"
+              />
+              <span className="min-w-0 flex-1 text-[15px] leading-[1.45] text-[var(--ink)]">
+                Include Banyan Presence (on-ground Bengaluru support from ₹35,000)
+              </span>
+            </label>
 
             <div aria-live="polite">
               {error && (

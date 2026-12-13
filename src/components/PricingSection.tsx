@@ -308,7 +308,29 @@ export function PricingSection({
                       {pricing.pricing_card2_footer}
                     </p>
 
-                    <div className="relative group inline-block w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                      <div className="relative group inline-block w-full sm:w-auto">
+                        <button
+                          type="button"
+                          tabIndex={card2Open ? 0 : -1}
+                          onClick={() => {
+                            setActiveTooltip(null);
+                            onAddPresence();
+                          }}
+                          className="w-full sm:w-auto inline-flex items-center justify-center text-center whitespace-normal leading-snug min-h-[50px] px-7 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
+                        >
+                          See Details &amp; Add Presence
+                        </button>
+
+                        {/* Desktop hover tooltip */}
+                        <div
+                          role="tooltip"
+                          className="pointer-events-none hidden md:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 bottom-full mb-2.5 z-30 w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3 text-[13px] leading-[1.45] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.12)]"
+                        >
+                          {pricing.pricing_card2_tooltip}
+                        </div>
+                      </div>
+
                       <button
                         type="button"
                         tabIndex={card2Open ? 0 : -1}
@@ -316,18 +338,10 @@ export function PricingSection({
                           setActiveTooltip(null);
                           setModalOpen(true);
                         }}
-                        className="w-full sm:w-auto inline-flex items-center justify-center text-center whitespace-normal leading-snug min-h-[50px] px-7 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
+                        className="inline-flex items-center justify-center sm:justify-start min-h-[44px] text-[14.5px] font-medium text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/50 hover:decoration-[var(--green)] cursor-pointer transition-colors"
                       >
-                        See Details &amp; Add Presence
+                        View full fee details
                       </button>
-
-                      {/* Desktop hover tooltip */}
-                      <div
-                        role="tooltip"
-                        className="pointer-events-none hidden md:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 bottom-full mb-2.5 z-30 w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3 text-[13px] leading-[1.45] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.12)]"
-                      >
-                        {pricing.pricing_card2_tooltip}
-                      </div>
                     </div>
                   </div>
                 </div>
