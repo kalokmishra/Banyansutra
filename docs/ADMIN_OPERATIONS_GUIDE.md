@@ -40,15 +40,16 @@ No CLI script or authenticator app is needed—set `ADMIN_PASSCODE` directly in 
 
 ---
 
-## 4. Admin Tabs Reference (14 Tabs)
+## 4. Admin Tabs Reference (15 Tabs)
 
 | Tab | Editable Fields | Notes & Validation |
 |---|---|---|
 | **Hero & tagline** | `hero_subtext` (eyebrow), `hero_brand_line` (H1), `hero_healing_line` (italic line below H1), and supporting `hero.subline`. | Use exact capitalisation: `BanyanSutra`. Keep `hero_healing_line` concise so it fits within 3 lines on 375px mobile. |
 | **Cost figures** | US self-pay & Bengaluru dollar ranges (whole USD), optional source names/URLs/dates, optional INR/USD FX rate/source/date, optional flights & 14-night stay range, and `writtenPricingConfirmed` toggle. | Shows ballpark ranges on `#cost` immediately; upgrades to sourced citations automatically when sources, non-future dates, and FX rate (50–150) are provided. Blocks `low > high`, decimals, future dates, or FX outside 50–150. |
 | **Healing section** | `healing_section_title`, `healing_section_subtitle`, optional wide banner `healing_section_image` (upload/remove + alt), and 3 recovery cards (`healing_card_1/2/3_title`, `_text`, `_icon`). | If `healing_section_image` is empty, the banner area stays completely hidden. Avoid clinical outcome guarantees. |
+| **Pricing & Presence** | `pricing_section_title`, Card 1 & Card 2 fields (`pricing_card1/2_title`, `_price_label`, `_desc`, `_items`, `_footer`, collapsed row summary `_note`, `_tooltip`, and `pricing_card2_badge`), Presence details modal (`presence_modal_title`, `presence_small_title/price`, `presence_large_title/price`, `presence_extra_day`, `presence_payment_note`, `presence_not_included`, `presence_ending`), and `whatsapp_prefill_presence`. | Powers the collapsible 2-card accordion on `#pricing` (expanding one folds the other) and the Presence details modal / mobile bottom sheet. Keep warm phrasing (`"I'll be there with you"`, `"A familiar face with you in Bengaluru"`). Detailed prices and exclusions stay inside the modal only. |
 | **Meet Alok** | `alok_photo` (upload/remove + alt), `alok_name`, `alok_headline`, `alok_bio`, `alok_subtext`. | Displayed as a responsive card with a 120px circular portrait directly above `"Message Alok on WhatsApp"`. Shows a circular `"A"` initial fallback when no photo is uploaded. |
-| **Send scans form** | `form_title`, `form_subtitle`, `whatsapp_prefill_template` (with live message preview). | Powers the 2-field `#start` form (`Procedure` + `WhatsApp number`). Use `[Procedure]` and `[number]` tokens in the template. |
+| **Send scans form** | `form_title`, `form_subtitle`, `whatsapp_prefill_template`, and `whatsapp_prefill_presence` (with live message preview). | Powers the 2-field `#start` form (`Procedure` + `WhatsApp number`). Use `[Procedure]` and `[number]` tokens in the template; automatically switches to `whatsapp_prefill_presence` when a visitor selects **Add Banyan Presence**. |
 | **Step 4** | `step4_title` (default: `"Arrive, heal, and fly home with support"`) and `step4_items` (5 editable bullets). | Keep bullets concise so each stays within 1–2 lines on 375px mobile. |
 | **Where estimates come from** | `hospital_section_title`, `hospital_section_text`, and optional `hospital_logos` list (upload/remove + alt text, up to 12). | Shown directly below the Ballpark Guide (`#cost`). Logo row stays completely hidden when empty; renders grayscale logos once uploaded. Only add logos for confirmed formal partnerships. |
 | **Contact & brand** | WhatsApp number (8–15 digits, no `+`), display format, advisor name, office location, and desk hours note. | Blocks known placeholder WhatsApp numbers (`919999999999`, `99999...`). |

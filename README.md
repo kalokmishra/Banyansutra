@@ -43,7 +43,8 @@ No setup script or authenticator app is needed—set `ADMIN_PASSCODE` directly i
 6. **FAQ (`#faq`)** — 3 expandable plain-language questions managed in `/admin`.
 7. **Meet Alok (`#meet-alok`)** — Responsive trust card with circular 120px photo (or `"A"` initial fallback), headline, bio, and subtext editable in `/admin`.
 8. **Someone who will reply (`#people`)** — Direct WhatsApp CTA and optional owner note.
-9. **Send my scans (`#start`)** — Streamlined 2-field form (`Procedure` + `WhatsApp number`) that composes a pre-filled WhatsApp message from an Admin-editable template, with privacy link and non-clinical disclaimer.
+9. **How BanyanSutra supports your family (`#pricing`)** — Collapsible 2-card accordion (**Banyan Planning** — Free to you; **Banyan Presence** — Optional from ₹35,000) where expanding one folds the other, collapsed rows show only `"Banyan Planning — Best for..."` and `"Banyan Presence — Recommended for..."`, hover/tap `(i)` tooltips clarify fees, and detailed Presence pricing & exclusions open inside a dedicated modal / mobile bottom sheet.
+10. **Send my scans (`#start`)** — Streamlined 2-field form (`Procedure` + `WhatsApp number`) that composes a pre-filled WhatsApp message from an Admin-editable template (automatically switching to `whatsapp_prefill_presence` if the visitor clicked **Add Banyan Presence**), with privacy link and non-clinical disclaimer.
 
 ---
 
@@ -65,7 +66,7 @@ Full launch verification steps live in `docs/LAUNCH_CHECKLIST.md`.
 
 1. Visit `/admin` (never linked from the public homepage and marked `noindex`).
 2. Enter your `ADMIN_PASSCODE` and click **Sign in**.
-3. Edit any of the 14 tabs and click **Save draft**.
+3. Edit any of the 15 tabs and click **Save draft**.
 4. Open **Publish & history**, review the changed sections, and click **Publish to live site** → **Confirm publish**.
    - **Ballpark vs. sourced cost figures:** You can publish numeric ballpark ranges right away (they render on `#cost` clearly labeled as indicative ballpark estimates, with no placeholder strings shown). Whenever you add verified source names, non-future dates, and an INR/USD exchange rate (50–150), the homepage upgrades automatically to display full citations and FX details.
    - Once accepted, Vercel triggers `VERCEL_DEPLOY_HOOK_URL`, runs `scripts/fetch-content.mjs`, and prerenders the updated static HTML in about a minute.
@@ -80,7 +81,7 @@ For a full tab-by-tab owner handbook, see `docs/ADMIN_OPERATIONS_GUIDE.md`.
 
 | Document | Purpose |
 |---|---|
-| `docs/ADMIN_OPERATIONS_GUIDE.md` | Setting up Vercel secrets, signing into `/admin`, managing all 14 tabs, uploading images, publishing, and rolling back |
+| `docs/ADMIN_OPERATIONS_GUIDE.md` | Setting up Vercel secrets, signing into `/admin`, managing all 15 tabs, uploading images, publishing, and rolling back |
 | `docs/LAUNCH_CHECKLIST.md` | End-to-end pre-launch verification checklist |
 | `docs/CHANGELOG.md` | Record of product, brand, content, and security changes |
 | `docs/CONTENT_STYLE_GUIDE.md` | Brand capitalisation, tone, plain-English rules, approved/banned phrases, and ballpark vs. sourced pricing guidelines |

@@ -174,7 +174,7 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       '30 days WhatsApp follow-up after you reach home',
     ],
     pricing_card2_footer: 'Optional add-on. Most NRI families choose it for peace of mind.',
-    pricing_card2_note: 'Best for families coming from abroad with no one in Bengaluru.',
+    pricing_card2_note: 'Recommended for families coming from abroad with no one in Bengaluru.',
     pricing_card2_tooltip:
       'Includes in-person support. Cabs & stay at actual cost. Click for full details.',
     presence_modal_title: 'Banyan Presence — Full Details',

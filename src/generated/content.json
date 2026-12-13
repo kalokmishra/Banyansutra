@@ -92,7 +92,8 @@
   "startForm": {
     "form_title": "Send my scans",
     "form_subtitle": "Nothing is uploaded to this website. We will ask for scans on WhatsApp.",
-    "whatsapp_prefill_template": "Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?"
+    "whatsapp_prefill_template": "Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?",
+    "whatsapp_prefill_presence": "Hi, I want to add Banyan Presence for my treatment in Bengaluru. Please share full details."
   },
   "step4": {
     "step4_title": "Arrive, heal, and fly home with support",
@@ -125,6 +126,52 @@
     "healing_card_3_title": "You Return Home Stronger",
     "healing_card_3_text": "We help collect discharge summary, medicines, and a follow-up call after you land home.",
     "healing_card_3_icon": "💪"
+  },
+  "pricing": {
+    "pricing_section_title": "How BanyanSutra supports your family",
+    "pricing_card1_title": "Banyan Planning",
+    "pricing_card1_price_label": "Free To You",
+    "pricing_card1_desc": "A clear plan before you travel. No commitment.",
+    "pricing_card1_items": [
+      "Collect your scans on WhatsApp",
+      "Get 2-3 written estimates from Bengaluru hospitals",
+      "Video consult with doctor",
+      "Help with medical visa letter"
+    ],
+    "pricing_card1_footer": "You pay ₹0 to BanyanSutra. You pay hospital directly. Hospital pays us a facilitation fee.",
+    "pricing_card1_note": "Best for families who have someone in Bengaluru.",
+    "pricing_card1_tooltip": "Planning is free. Hospital pays us a facilitation fee from their outreach budget. You never pay us for planning.",
+    "pricing_card2_badge": "Most Families Choose This",
+    "pricing_card2_title": "Banyan Presence",
+    "pricing_card2_price_label": "Optional • From ₹35,000",
+    "pricing_card2_desc": "A familiar face with you in Bengaluru — from airport to discharge.",
+    "pricing_card2_items": [
+      "I'll be there with you at the airport when you land",
+      "I'll be there with you at hospital admission & billing desk",
+      "I'll be there with you at discharge & pharmacy",
+      "I'll drop you at the airport for your flight home",
+      "30 days WhatsApp follow-up after you reach home"
+    ],
+    "pricing_card2_footer": "Optional add-on. Most NRI families choose it for peace of mind.",
+    "pricing_card2_note": "Recommended for families coming from abroad with no one in Bengaluru.",
+    "pricing_card2_tooltip": "Includes in-person support. Cabs & stay at actual cost. Click for full details.",
+    "presence_modal_title": "Banyan Presence — Full Details",
+    "presence_small_title": "Small Family — Patient + 1 Attendant",
+    "presence_small_price": "₹35,000 for up to 7 days",
+    "presence_large_title": "Large Family — Patient + 2 to 4 Attendants",
+    "presence_large_price": "₹50,000 for up to 7 days",
+    "presence_extra_day": "Extra days beyond 7 days: ₹5,000 / day (Small Family) / ₹7,000 / day (Large Family)",
+    "presence_payment_note": "Presence fee is paid in advance, 7 days before travel, via bank transfer / UPI / Wise.",
+    "presence_not_included": [
+      "Cabs, hotel, food & hospital bill are NOT included in Presence fee.",
+      "They are at actual cost. Example: Sedan Airport → City approx ₹2,000 one way, Innova approx ₹4,000 one way. Receipts shared on WhatsApp. No markup from us.",
+      "Hospital bill is always paid by you directly to the hospital."
+    ],
+    "presence_ending": [
+      "Banyan Presence (in-person) ends when we drop you at the airport for your flight home.",
+      "Banyan Planning (remote) ends 30 days after you reach home. Includes help with report review and one follow-up call with your doctor.",
+      "After 30 days, your Banyan journey is complete. You can always message us for your next visit."
+    ]
   },
   "changeLog": []
 }

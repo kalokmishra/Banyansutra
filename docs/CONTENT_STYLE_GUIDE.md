@@ -27,7 +27,7 @@ Write for two primary readers:
 - **Warm, calm, companionable, and non-pressuring.** Never rush a family into booking flights or surgery.
 - **Healing-centered without medical promises.** Focus on practical post-discharge support (quiet stay, physiotherapy coordination, family stay near hospital, discharge summary & medicines, follow-up call home)—never claim "guaranteed recovery" or clinical outcomes.
 - **Factual, never combative.** Explain our process clearly instead of attacking competitors or brokers.
-- **Transparent about funding.** State plainly that partner hospitals pay BanyanSutra a facilitation fee from their international outreach budgets, you pay nothing to BanyanSutra, and you pay the hospital directly.
+- **Transparent about funding and optional in-person support.** State plainly that **Banyan Planning** is free to the family (partner hospitals pay BanyanSutra a facilitation fee from their international outreach budgets, and you pay the hospital directly) while **Banyan Presence** is an optional in-person add-on with full details behind `"See Details & Add Presence"`.
 - **Strictly non-clinical.** BanyanSutra coordinates logistics and written estimates; only licensed physicians provide medical advice, diagnosis, treatment, or surgeon-issued travel clearance coordinated by the hospital.
 
 ## 4. Approved vs. Banned Phrases
@@ -44,6 +44,7 @@ Write for two primary readers:
 | `fit-to-fly clearance`, `clinical fit` | `surgeon-issued travel clearance coordinated by the hospital`, `speak with the surgeon` | Makes clear BanyanSutra never issues clinical clearance or judgment. |
 | `packages`, `medical tourism agent`, `get a quote` | `written estimates`, `concierge desk`, `send my scans` | Calm, non-transactional phrasing with one clear first step. |
 | Label-style eyebrows with dots/slashes (`FOR NRIs · BENGALURU · INDIA`) | Plain sentence (`For families abroad, and NRIs caring for parents in India`) | Warmer and easier for non-native readers to scan. |
+| `My time`, `My presence`, `My fee for being there` | `I'll be there with you`, `A familiar face with you in Bengaluru`, `I'll walk with you, from airport to discharge` | Avoids cold or transactional wording when describing optional in-person support. |
 
 ## 5. Ballpark Estimates, Hospital Names & Verified Sources
 
@@ -51,3 +52,4 @@ Write for two primary readers:
 - **Ballpark estimates must be labeled plainly:** When showing indicative US and Bengaluru cost ranges without formal citations yet, label them clearly as an **Indicative ballpark guide** and explain that exact written estimates come directly from Bengaluru hospital billing desks after scan review.
 - **Upgrade automatically when verified:** Once confirmed source names, non-future dates (`YYYY-MM-DD`), and an INR/USD exchange rate are entered and published in `/admin`, display the source attribution and update date directly beside each range.
 - **Never render raw placeholders publicly:** Internal placeholders (`[DATE]`, `[RATE]`, `[SOURCE TO CONFIRM]`) must never appear on the live homepage.
+- **Keep Presence fee breakdowns inside the details modal:** Never display detailed tier tables, extra-day rates, cab fare examples, payment terms, or service-ending clauses directly on the main homepage cards—keep them neatly organized inside the `"Banyan Presence — Full Details"` modal/bottom sheet, while the collapsed homepage rows show only `"Banyan Planning — Best for..."` and `"Banyan Presence — Recommended for..."`.

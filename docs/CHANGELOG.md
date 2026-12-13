@@ -1,6 +1,23 @@
 # BanyanSutra — Changelog
 
-## Latest — Brand Tagline, Healing Positioning, Meet Alok, 4-Step Journey & 2-Field Scan Form
+## Latest — Collapsible "Banyan Planning" & "Banyan Presence" Cards, Details Modal & Pricing Admin Tab
+
+### Collapsible 2-Card Pricing & Presence Section (`#pricing`)
+- Added `src/components/PricingSection.tsx` directly above `#start` (`StartSection`) and removed the redundant standalone `"No fee to you"` paragraph from `src/components/CostSection.tsx` (preserving the Ballpark Guide and `"See the details"` disclosure).
+- Implemented mutually exclusive collapsible cards where expanding one automatically folds the other, and each collapsed row displays only a clean single-line summary (`"Banyan Planning — Best for families who have someone in Bengaluru."` and `"Banyan Presence — Recommended for families coming from abroad with no one in Bengaluru."`).
+- Built **Card 1 — Banyan Planning (White)** (`Free To You`, 4 bullets, `(i)` hover/tap tooltip explaining hospital facilitation fee, `"Send My Scans — Free"` CTA scrolling to `#start`) and **Card 2 — Banyan Presence (Light Green, Highlighted)** (`"Most Families Choose This"` badge, `"Optional • From ₹35,000"`, warm companionable language, 5 bullets, `(i)` and desktop hover tooltip on `"See Details & Add Presence"`).
+
+### Presence Full Details Modal / Mobile Bottom Sheet & WhatsApp Prefill Flow
+- Kept all detailed pricing tiers (Small Family ₹35,000 / Large Family ₹50,000 for up to 7 days, extra-day rates, 7-day advance payment via bank transfer / UPI / Wise), actual-cost exclusions (cabs, hotel, food, hospital bill with receipts & no markup), and service-ending boundaries strictly inside the scrollable **"Banyan Presence — Full Details"** modal (bottom sheet on mobile; closes via `Escape`, backdrop click, or `X`).
+- Clicking **"Add Banyan Presence"** inside the modal closes it, scrolls to `#start`, displays a removable Presence intent banner, and automatically switches the WhatsApp handoff in `StartSection.tsx` to the Admin-editable `whatsapp_prefill_presence` message.
+
+### Admin Dashboard (15th Tab) & Schema Compatibility
+- Added `src/admin/AdminTabPricing.tsx` (**Pricing & Presence** tab in `/admin`) so every card label, collapsed summary, bullet item, tooltip, modal price tier, exclusion line, ending line, and `whatsapp_prefill_presence` template is editable without code changes.
+- Extended `src/lib/contentSchema.ts`, `src/config/siteConfig.ts`, `scripts/fetch-content.mjs`, and `tests/content.test.ts` with backward-compatible Zod defaults so existing KV records load cleanly.
+
+---
+
+## Previous — Brand Tagline, Healing Positioning, Meet Alok, 4-Step Journey & 2-Field Scan Form
 
 ### Brand Positioning, Hero Healing Line & Metadata
 - Updated the official brand line across Hero and HTML metadata (`index.html` `<title>`, `<meta name="description">`, Open Graph, and Twitter cards) to **`BanyanSutra — Treatment in India, Planned For You`**.

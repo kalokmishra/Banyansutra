@@ -154,7 +154,7 @@ export function PricingTab({ draft, onChange }: TabProps) {
           </div>
           <div>
             <label htmlFor="p-c1-note" className={labelCls}>
-              Italic note below button (pricing_card1_note)
+              Collapsed row summary (pricing_card1_note)
             </label>
             <input
               id="p-c1-note"
@@ -292,7 +292,7 @@ export function PricingTab({ draft, onChange }: TabProps) {
           </div>
           <div>
             <label htmlFor="p-c2-note" className={labelCls}>
-              Italic note below button (pricing_card2_note)
+              Collapsed row summary (pricing_card2_note)
             </label>
             <input
               id="p-c2-note"

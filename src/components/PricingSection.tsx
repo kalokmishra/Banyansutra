@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Info, X } from 'lucide-react';
+import { Check, ChevronDown, Info, X } from 'lucide-react';
 import { publishedContent } from '../config/siteConfig';
 
 interface PricingSectionProps {
@@ -12,6 +12,7 @@ export function PricingSection({
   onAddPresence,
 }: PricingSectionProps) {
   const pricing = publishedContent.pricing;
+  const [expandedCard, setExpandedCard] = useState<'card1' | 'card2' | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTooltip, setActiveTooltip] = useState<'card1' | 'card2' | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,10 +51,18 @@ export function PricingSection({
     };
   }, [modalOpen]);
 
+  const toggleCard = (card: 'card1' | 'card2') => {
+    setActiveTooltip(null);
+    setExpandedCard((prev) => (prev === card ? null : card));
+  };
+
   const handleConfirmPresence = () => {
     setModalOpen(false);
     onAddPresence();
   };
+
+  const card1Open = expandedCard === 'card1';
+  const card2Open = expandedCard === 'card2';
 
   return (
     <section
@@ -72,182 +81,232 @@ export function PricingSection({
           </h2>
         </div>
 
-        <div className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {/* CARD 1 — Banyan Planning (White) */}
-          <div className="rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <h3 className="font-serif font-medium text-[26px] leading-[1.2] text-[var(--ink)]">
+        <div className="mt-8 md:mt-10 max-w-[820px] mx-auto space-y-4">
+          {/* CARD 1 — Banyan Planning (White, Collapsible) */}
+          <div className="rounded-[20px] border border-[var(--sand)] bg-white overflow-hidden transition-colors">
+            <button
+              type="button"
+              aria-expanded={card1Open}
+              aria-controls="pricing-card1-panel"
+              onClick={() => toggleCard('card1')}
+              className="w-full min-h-[68px] px-5 sm:px-7 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bg)]/60 transition-colors"
+            >
+              <span className="text-[16px] sm:text-[18px] leading-[1.45] text-[var(--ink)]">
+                <span className="font-serif font-medium text-[20px] sm:text-[22px] text-[var(--green)]">
                   {pricing.pricing_card1_title}
-                </h3>
-
-                <div className="relative inline-flex items-center gap-2">
-                  <p className="text-[17px] font-semibold text-[var(--green)]">
-                    {pricing.pricing_card1_price_label}
-                  </p>
-                  <button
-                    type="button"
-                    aria-label="How Banyan Planning stays free"
-                    aria-expanded={activeTooltip === 'card1'}
-                    onClick={() =>
-                      setActiveTooltip((prev) => (prev === 'card1' ? null : 'card1'))
-                    }
-                    onMouseEnter={() => setActiveTooltip('card1')}
-                    onMouseLeave={() =>
-                      setActiveTooltip((prev) => (prev === 'card1' ? null : prev))
-                    }
-                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--muted)] hover:text-[var(--green)] hover:bg-[var(--sand)]/40 cursor-pointer transition-colors"
-                  >
-                    <Info size={16} strokeWidth={1.9} aria-hidden="true" />
-                  </button>
-
-                  {activeTooltip === 'card1' && (
-                    <div
-                      role="tooltip"
-                      className="absolute left-0 top-full mt-2 z-30 w-[260px] sm:w-[290px] rounded-[12px] border border-[var(--sand)] bg-white p-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.1)]"
-                    >
-                      {pricing.pricing_card1_tooltip}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <p className="text-[16px] leading-[1.55] text-[var(--muted)] line-clamp-2">
-                {pricing.pricing_card1_desc}
-              </p>
-
-              <ul className="pt-2 space-y-3 text-[15.5px] leading-[1.5] text-[var(--ink)]">
-                {pricing.pricing_card1_items.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <Check
-                      size={18}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                      className="mt-0.5 text-[var(--green)] shrink-0"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--sand)] space-y-4">
-              <p className="text-[14px] leading-[1.55] text-[var(--muted)]">
-                {pricing.pricing_card1_footer}
-              </p>
-
-              <button
-                type="button"
-                onClick={onSelectPlanning}
-                className="w-full inline-flex items-center justify-center min-h-[50px] px-6 py-3 rounded-full bg-[var(--green)] hover:bg-[var(--green-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
-              >
-                Send My Scans — Free
-              </button>
-
-              {pricing.pricing_card1_note.trim() && (
-                <p className="text-[13.5px] italic text-[var(--muted)] text-center">
-                  {pricing.pricing_card1_note}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* CARD 2 — Banyan Presence (Light Green, Highlighted) */}
-          <div className="rounded-[20px] border-2 border-[var(--green)]/30 bg-[#EEF5F0] p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                {pricing.pricing_card2_badge.trim() && (
-                  <span className="inline-block px-3 py-1 rounded-full bg-[var(--green)] text-white text-[12.5px] font-medium tracking-[0.01em]">
-                    {pricing.pricing_card2_badge}
+                </span>
+                {pricing.pricing_card1_note.trim() && (
+                  <span className="text-[var(--muted)]">
+                    {' '}
+                    — {pricing.pricing_card1_note}
                   </span>
                 )}
+              </span>
 
-                <h3 className="font-serif font-medium text-[26px] leading-[1.2] text-[var(--ink)]">
-                  {pricing.pricing_card2_title}
-                </h3>
+              <ChevronDown
+                size={20}
+                strokeWidth={2}
+                aria-hidden="true"
+                className={`text-[var(--green)] shrink-0 transition-transform duration-200 ${
+                  card1Open ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
 
-                <div className="relative inline-flex items-center gap-2">
-                  <p className="text-[17px] font-semibold text-[var(--green)]">
-                    {pricing.pricing_card2_price_label}
+            {card1Open && (
+              <div
+                id="pricing-card1-panel"
+                className="px-5 sm:px-7 pb-6 sm:pb-8 pt-2 border-t border-[var(--sand)] space-y-5"
+              >
+                <div className="space-y-3 pt-2">
+                  <div className="relative inline-flex items-center gap-2">
+                    <p className="text-[17px] font-semibold text-[var(--green)]">
+                      {pricing.pricing_card1_price_label}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label="How Banyan Planning stays free"
+                      aria-expanded={activeTooltip === 'card1'}
+                      onClick={() =>
+                        setActiveTooltip((prev) => (prev === 'card1' ? null : 'card1'))
+                      }
+                      onMouseEnter={() => setActiveTooltip('card1')}
+                      onMouseLeave={() =>
+                        setActiveTooltip((prev) => (prev === 'card1' ? null : prev))
+                      }
+                      className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--muted)] hover:text-[var(--green)] hover:bg-[var(--sand)]/40 cursor-pointer transition-colors"
+                    >
+                      <Info size={16} strokeWidth={1.9} aria-hidden="true" />
+                    </button>
+
+                    {activeTooltip === 'card1' && (
+                      <div
+                        role="tooltip"
+                        className="absolute left-0 top-full mt-2 z-30 w-[260px] sm:w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.1)]"
+                      >
+                        {pricing.pricing_card1_tooltip}
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="text-[16px] leading-[1.55] text-[var(--muted)]">
+                    {pricing.pricing_card1_desc}
                   </p>
+
+                  <ul className="pt-1 space-y-3 text-[15.5px] leading-[1.5] text-[var(--ink)]">
+                    {pricing.pricing_card1_items.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <Check
+                          size={18}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="mt-0.5 text-[var(--green)] shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-5 border-t border-[var(--sand)] space-y-4">
+                  <p className="text-[14px] leading-[1.55] text-[var(--muted)]">
+                    {pricing.pricing_card1_footer}
+                  </p>
+
                   <button
                     type="button"
-                    aria-label="Quick summary of Banyan Presence"
-                    aria-expanded={activeTooltip === 'card2'}
-                    onClick={() =>
-                      setActiveTooltip((prev) => (prev === 'card2' ? null : 'card2'))
-                    }
-                    onMouseEnter={() => setActiveTooltip('card2')}
-                    onMouseLeave={() =>
-                      setActiveTooltip((prev) => (prev === 'card2' ? null : prev))
-                    }
-                    className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--green)]/80 hover:text-[var(--green)] hover:bg-white/70 cursor-pointer transition-colors"
+                    onClick={onSelectPlanning}
+                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[50px] px-7 py-3 rounded-full bg-[var(--green)] hover:bg-[var(--green-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
                   >
-                    <Info size={16} strokeWidth={1.9} aria-hidden="true" />
+                    Send My Scans — Free
                   </button>
+                </div>
+              </div>
+            )}
+          </div>
 
-                  {activeTooltip === 'card2' && (
+          {/* CARD 2 — Banyan Presence (Light Green, Highlighted, Collapsible) */}
+          <div className="rounded-[20px] border-2 border-[var(--green)]/30 bg-[#EEF5F0] overflow-hidden transition-colors">
+            <button
+              type="button"
+              aria-expanded={card2Open}
+              aria-controls="pricing-card2-panel"
+              onClick={() => toggleCard('card2')}
+              className="w-full min-h-[68px] px-5 sm:px-7 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[#E5F0E8] transition-colors"
+            >
+              <span className="text-[16px] sm:text-[18px] leading-[1.45] text-[var(--ink)]">
+                <span className="font-serif font-medium text-[20px] sm:text-[22px] text-[var(--green)]">
+                  {pricing.pricing_card2_title}
+                </span>
+                {pricing.pricing_card2_note.trim() && (
+                  <span className="text-[#37463F]">
+                    {' '}
+                    — {pricing.pricing_card2_note}
+                  </span>
+                )}
+              </span>
+
+              <ChevronDown
+                size={20}
+                strokeWidth={2}
+                aria-hidden="true"
+                className={`text-[var(--green)] shrink-0 transition-transform duration-200 ${
+                  card2Open ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {card2Open && (
+              <div
+                id="pricing-card2-panel"
+                className="px-5 sm:px-7 pb-6 sm:pb-8 pt-3 border-t border-[var(--green)]/15 space-y-5"
+              >
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {pricing.pricing_card2_badge.trim() && (
+                      <span className="inline-block px-3 py-1 rounded-full bg-[var(--green)] text-white text-[12.5px] font-medium tracking-[0.01em]">
+                        {pricing.pricing_card2_badge}
+                      </span>
+                    )}
+
+                    <div className="relative inline-flex items-center gap-2">
+                      <p className="text-[17px] font-semibold text-[var(--green)]">
+                        {pricing.pricing_card2_price_label}
+                      </p>
+                      <button
+                        type="button"
+                        aria-label="Quick summary of Banyan Presence"
+                        aria-expanded={activeTooltip === 'card2'}
+                        onClick={() =>
+                          setActiveTooltip((prev) => (prev === 'card2' ? null : 'card2'))
+                        }
+                        onMouseEnter={() => setActiveTooltip('card2')}
+                        onMouseLeave={() =>
+                          setActiveTooltip((prev) => (prev === 'card2' ? null : prev))
+                        }
+                        className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[var(--green)]/80 hover:text-[var(--green)] hover:bg-white/70 cursor-pointer transition-colors"
+                      >
+                        <Info size={16} strokeWidth={1.9} aria-hidden="true" />
+                      </button>
+
+                      {activeTooltip === 'card2' && (
+                        <div
+                          role="tooltip"
+                          className="absolute left-0 top-full mt-2 z-30 w-[260px] sm:w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.1)]"
+                        >
+                          {pricing.pricing_card2_tooltip}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-[16px] leading-[1.55] text-[#37463F]">
+                    {pricing.pricing_card2_desc}
+                  </p>
+
+                  <ul className="pt-1 space-y-3 text-[15.5px] leading-[1.5] text-[var(--ink)]">
+                    {pricing.pricing_card2_items.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <Check
+                          size={18}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="mt-0.5 text-[var(--green)] shrink-0"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-5 border-t border-[var(--green)]/15 space-y-4">
+                  <p className="text-[14px] leading-[1.55] text-[#37463F]">
+                    {pricing.pricing_card2_footer}
+                  </p>
+
+                  <div className="relative group inline-block w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTooltip(null);
+                        setModalOpen(true);
+                      }}
+                      className="w-full sm:w-auto inline-flex items-center justify-center min-h-[50px] px-7 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
+                    >
+                      See Details &amp; Add Presence
+                    </button>
+
+                    {/* Desktop hover tooltip */}
                     <div
                       role="tooltip"
-                      className="absolute left-0 top-full mt-2 z-30 w-[260px] sm:w-[290px] rounded-[12px] border border-[var(--sand)] bg-white p-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)] shadow-[0_8px_24px_rgba(17,24,39,0.1)]"
+                      className="pointer-events-none hidden md:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-2.5 z-30 w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3 text-[13px] leading-[1.45] text-[var(--ink)] text-center shadow-[0_8px_24px_rgba(17,24,39,0.12)]"
                     >
                       {pricing.pricing_card2_tooltip}
                     </div>
-                  )}
+                  </div>
                 </div>
               </div>
-
-              <p className="text-[16px] leading-[1.55] text-[#37463F] line-clamp-2">
-                {pricing.pricing_card2_desc}
-              </p>
-
-              <ul className="pt-2 space-y-3 text-[15.5px] leading-[1.5] text-[var(--ink)]">
-                {pricing.pricing_card2_items.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <Check
-                      size={18}
-                      strokeWidth={2}
-                      aria-hidden="true"
-                      className="mt-0.5 text-[var(--green)] shrink-0"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pt-5 border-t border-[var(--green)]/15 space-y-4">
-              <p className="text-[14px] leading-[1.55] text-[#37463F]">
-                {pricing.pricing_card2_footer}
-              </p>
-
-              <div className="relative group">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTooltip(null);
-                    setModalOpen(true);
-                  }}
-                  className="w-full inline-flex items-center justify-center min-h-[50px] px-6 py-3 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[15.5px] font-medium cursor-pointer transition-colors"
-                >
-                  See Details &amp; Add Presence
-                </button>
-
-                {/* Desktop hover tooltip */}
-                <div
-                  role="tooltip"
-                  className="pointer-events-none hidden md:block opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-2.5 z-30 w-[300px] rounded-[12px] border border-[var(--sand)] bg-white p-3 text-[13px] leading-[1.45] text-[var(--ink)] text-center shadow-[0_8px_24px_rgba(17,24,39,0.12)]"
-                >
-                  {pricing.pricing_card2_tooltip}
-                </div>
-              </div>
-
-              {pricing.pricing_card2_note.trim() && (
-                <p className="text-[13.5px] italic text-[#37463F] text-center">
-                  {pricing.pricing_card2_note}
-                </p>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </div>
