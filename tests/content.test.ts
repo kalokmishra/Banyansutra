@@ -24,6 +24,7 @@ function makeValidPublishableContent(): SiteContent {
   return {
     ...DEFAULT_CONTENT,
     cost: {
+      ...DEFAULT_CONTENT.cost,
       usLow: 30000,
       usHigh: 50000,
       usSourceName: 'Hospital Transparency Benchmark',
@@ -91,7 +92,7 @@ describe('Cost percentage range calculation', () => {
     expect(res?.lowPercent).toBe(6);
     expect(res?.highPercent).toBe(18);
     expect(res?.sentence).toBe(
-      'Bengaluru fees are about 6% to 18% of typical US self-pay prices.'
+      'Treatment in Bengaluru usually costs much less than in the US or UK. Here are simple examples.'
     );
   });
 
@@ -106,7 +107,7 @@ describe('Cost percentage range calculation', () => {
     expect(res?.highPercent).toBe(13);
   });
 
-  it('displays ballpark ratio when numbers exist without citations, and returns null when numbers are missing', () => {
+  it('displays price estimates summary when numbers exist without citations, and returns null when numbers are missing', () => {
     expect(hasDisplayableCostNumbers(DEFAULT_CONTENT.cost)).toBe(true);
     expect(isValidPublishedCost(DEFAULT_CONTENT.cost)).toBe(false);
     expect(computeCostPercentageRange(DEFAULT_CONTENT.cost)?.lowPercent).toBe(6);
@@ -125,7 +126,7 @@ describe('Zod schemas and publish validation', () => {
     expect(validateForPublish(doc)).toEqual({ valid: true, errors: [] });
   });
 
-  it('allows publishing ballpark estimates without confirmed sources or FX rate', () => {
+  it('allows publishing price estimates without confirmed sources or FX rate', () => {
     expect(validateForPublish(DEFAULT_CONTENT)).toEqual({ valid: true, errors: [] });
   });
 
@@ -153,8 +154,18 @@ describe('Zod schemas and publish validation', () => {
       );
       expect(parsed.data.hero.hero_healing_line).toBe(DEFAULT_HERO.hero_healing_line);
       expect(parsed.data.hero.hero_subtext).toBe(DEFAULT_HERO.hero_subtext);
+      expect(parsed.data.hero.hero_no_fee_line).toBe(DEFAULT_HERO.hero_no_fee_line);
+      expect(parsed.data.hero.hero_hospital_line).toBe(DEFAULT_HERO.hero_hospital_line);
+      expect(parsed.data.cost.cost_section_title).toBe('What it costs your family');
+      expect(parsed.data.cost.cost_section_subtitle).toBe(
+        'Treatment in Bengaluru usually costs much less than in the US or UK. Here are simple examples.'
+      );
       expect(parsed.data.meetAlok.alok_headline).toBe(DEFAULT_MEET_ALOK.alok_headline);
       expect(parsed.data.startForm.form_title).toBe(DEFAULT_START_FORM.form_title);
+      expect(parsed.data.startForm.form_treatment_label).toBe('What treatment do you need?');
+      expect(parsed.data.startForm.form_phone_placeholder).toBe(
+        'e.g. +254 700 000 000 (Kenya) or +44 7700 900123 (UK)'
+      );
       expect(parsed.data.startForm.whatsapp_prefill_presence).toBe(
         DEFAULT_START_FORM.whatsapp_prefill_presence
       );
@@ -287,7 +298,7 @@ describe('WhatsApp link builder & build-time fallback', () => {
     );
   });
 
-  it('falls back to safe ballpark defaults when store is unreachable', async () => {
+  it('falls back to safe price estimate defaults when store is unreachable', async () => {
     const { content, source } = await fetchPublishedContent({
       reader: async () => {
         throw new Error('ECONNREFUSED');

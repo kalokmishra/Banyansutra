@@ -48,7 +48,7 @@ type TabKey =
 
 const TABS: Array<{ key: TabKey; label: string }> = [
   { key: 'heroHealing', label: 'Hero & tagline' },
-  { key: 'cost', label: 'Cost figures' },
+  { key: 'cost', label: 'Price Estimates' },
   { key: 'healingSection', label: 'Healing section' },
   { key: 'pricing', label: 'Pricing & Presence' },
   { key: 'meetAlok', label: 'Meet Alok' },

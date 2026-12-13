@@ -78,34 +78,13 @@ export function HeroSection() {
             </div>
 
             <p className="text-[14px] text-[var(--muted)]">
-              No fee to you. You pay the hospital directly.
+              {publishedContent.hero.hero_no_fee_line}
             </p>
 
             <div className="pt-3 border-t border-[var(--sand)] space-y-2.5 text-[14px] leading-[1.6] text-[var(--muted)]">
-              <p>
-                Partner hospitals are NABH- or JCI-accredited. You can check each one on the
-                accreditor&apos;s public list:{' '}
-                <a
-                  href={siteConfig.accreditationLinks.nabhUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/50 hover:decoration-[var(--green)] font-medium"
-                >
-                  NABH public list
-                </a>{' '}
-                or{' '}
-                <a
-                  href={siteConfig.accreditationLinks.jciUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/50 hover:decoration-[var(--green)] font-medium"
-                >
-                  JCI public list
-                </a>
-                .
-              </p>
+              <p>{publishedContent.hero.hero_hospital_line}</p>
 
-              {verifiedHospitals.length > 0 ? (
+              {verifiedHospitals.length > 0 && (
                 <ul className="space-y-1.5 text-[13.5px] text-[var(--ink)]">
                   {verifiedHospitals.map((entry) => (
                     <li key={entry.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -128,10 +107,6 @@ export function HeroSection() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p className="text-[13.5px] text-[var(--muted)]">
-                  Accreditation list is being updated. Check the NABH or JCI public lists directly.
-                </p>
               )}
             </div>
           </div>
@@ -141,13 +116,13 @@ export function HeroSection() {
               {!imgFailed ? (
                 <img
                   src={imgSrc}
-                  alt={publishedContent.photos.hero.alt || 'Bengaluru concierge desk'}
+                  alt={publishedContent.photos.hero.alt || 'Bengaluru planning help desk'}
                   onError={handleImageError}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center p-8 text-center text-[15px] text-[var(--green)]">
-                  Bengaluru concierge desk
+                  Bengaluru planning help desk
                 </div>
               )}
             </div>

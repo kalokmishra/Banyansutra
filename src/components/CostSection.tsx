@@ -48,8 +48,12 @@ export function CostSection() {
             id="cost-heading"
             className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--green)]"
           >
-            What it costs your family
+            {cost.cost_section_title}
           </h2>
+
+          <p className="mt-3 text-[17px] md:text-[18px] leading-[1.6] text-[var(--muted)]">
+            {cost.cost_section_subtitle}
+          </p>
 
           {hasNumbers &&
           ratioRange &&
@@ -61,11 +65,11 @@ export function CostSection() {
               {!isFullySourced && (
                 <div className="pb-4 border-b border-[var(--sand)] space-y-1">
                   <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
-                    Indicative ballpark guide · Primary total knee replacement
+                    Price Estimates · Primary total knee replacement
                   </p>
                   <p className="text-[14px] leading-[1.55] text-[#414F48]">
-                    Rough planning ranges only. Your exact written estimates come directly from
-                    Bengaluru hospital billing desks after they review your scans.
+                    Simple example ranges only. Your exact written estimates come directly from
+                    Bengaluru hospitals after they review your scans.
                   </p>
                 </div>
               )}
@@ -73,7 +77,7 @@ export function CostSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                 <div>
                   <p className="text-[14px] font-medium text-[#414F48]">
-                    {hasUsCitation ? 'US self-pay, all-in' : 'US self-pay, all-in (ballpark)'}
+                    {hasUsCitation ? 'US self-pay, all-in' : 'US self-pay, all-in (estimate)'}
                   </p>
                   <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--ink)]">
                     {formatUsd(cost.usLow)} to {formatUsd(cost.usHigh)}
@@ -97,7 +101,7 @@ export function CostSection() {
                     </p>
                   ) : (
                     <p className="mt-2 text-[13.5px] text-[#414F48]">
-                      Illustrative US self-pay ballpark; varies widely by hospital and state.
+                      Example US self-pay estimate; varies widely by hospital and state.
                     </p>
                   )}
                 </div>
@@ -106,7 +110,7 @@ export function CostSection() {
                   <p className="text-[14px] font-medium text-[var(--green)]">
                     {hasBengaluruCitation
                       ? 'Bengaluru hospital and surgeon fees, including implant'
-                      : 'Bengaluru hospital and surgeon fees, incl. implant (ballpark)'}
+                      : 'Bengaluru hospital and surgeon fees, incl. implant (estimate)'}
                   </p>
                   <p className="mt-2 font-mono tabular-nums text-[28px] md:text-[34px] font-medium leading-tight text-[var(--green)]">
                     {formatUsd(cost.bengaluruLow)} to {formatUsd(cost.bengaluruHigh)}
@@ -130,17 +134,13 @@ export function CostSection() {
                     </p>
                   ) : (
                     <p className="mt-2 text-[13.5px] text-[#414F48]">
-                      Indicative ballpark range; varies by hospital, implant model, and room choice.
+                      Example estimate; varies by hospital, implant model, and room choice.
                     </p>
                   )}
                 </div>
               </div>
 
-              <p className="pt-5 border-t border-[var(--sand)] text-[17px] md:text-[18px] font-medium text-[var(--ink)]">
-                {ratioRange.sentence}
-              </p>
-
-              <div className="space-y-2 text-[14.5px] text-[#414F48]">
+              <div className="pt-5 border-t border-[var(--sand)] space-y-2 text-[14.5px] text-[#414F48]">
                 {hasFx ? (
                   <p>
                     Exchange rate used:{' '}
@@ -151,8 +151,8 @@ export function CostSection() {
                   </p>
                 ) : (
                   <p>
-                    Shown in USD as a rough guide. Hospital billing desks issue formal quotes based
-                    on your scans and the prevailing INR/USD exchange rate.
+                    Shown in USD as a simple guide. Hospitals issue formal written estimates based
+                    on your scans and the exchange rate on that day.
                   </p>
                 )}
                 {hasFlights && cost.flightsLow !== null && cost.flightsHigh !== null && (
@@ -210,7 +210,7 @@ export function CostSection() {
                   <div className="pb-3 flex items-baseline justify-between gap-4">
                     <dt className="text-[var(--muted)]">
                       Bengaluru hospital and surgeon fees (incl. implant
-                      {isFullySourced ? '' : ', ballpark'})
+                      {isFullySourced ? '' : ', estimate'})
                     </dt>
                     <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
                       {formatUsd(cost.bengaluruLow)} – {formatUsd(cost.bengaluruHigh)}
@@ -220,7 +220,7 @@ export function CostSection() {
                     <div className="py-3 flex items-baseline justify-between gap-4">
                       <dt className="text-[var(--muted)]">
                         Flights and 14-night recovery stay
-                        {flightsOriginLabel ? ` (estimated from ${flightsOriginLabel})` : ' (ballpark)'}
+                        {flightsOriginLabel ? ` (estimated from ${flightsOriginLabel})` : ' (estimate)'}
                       </dt>
                       <dd className="font-mono tabular-nums font-medium text-[var(--ink)]">
                         {formatUsd(cost.flightsLow)} – {formatUsd(cost.flightsHigh)}

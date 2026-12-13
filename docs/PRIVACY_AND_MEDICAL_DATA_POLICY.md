@@ -2,36 +2,33 @@
 
 **Document ID:** `BS-DOC-01`  
 **Last Reviewed:** `[DATE]`  
-**Entity:** BanyanSutra — Patient Concierge Desk, Bengaluru, Karnataka, India  
+**Entity:** BanyanSutra — Planning Help Desk, Bengaluru, Karnataka, India  
 **Contact:** Alok at BanyanSutra Bengaluru (`+91 78146 81855`)
 
 ---
 
 ## 1. Plain-Spoken Commitment
 
-BanyanSutra handles family contact details, clinical scans (MRIs, X-rays, dental scans, lab summaries), and travel identity documents solely to coordinate hospital-issued billing estimates, 15-minute surgeon video calls, and hospital Visa Invitation Letters at your explicit request.
+BanyanSutra handles family contact details, medical scans (MRIs, X-rays, or reports), and travel identity documents solely to coordinate written hospital estimates, surgeon video calls, and hospital Visa Invitation Letters at your explicit request.
 
 We do **not** sell, rent, advertise against, or broker your contact details or medical records to third-party marketing lists.
 
 ## 2. What the Website Intake Form Collects
 
-The start form on our homepage (`#start`) collects only five non-clinical details:
+The start form on our homepage (`#start`) collects only two non-medical details:
 
-1. **Procedure** (selected from the procedure list)
-2. **Where you're writing from** (city and country)
-3. **Family members travelling with the patient** (`0`, `1`, or `2`)
-4. **Preferred timeline** (`Within 30 days`, `1 to 3 months`, or `Exploring estimates`)
-5. **WhatsApp number** (with country code)
+1. **What treatment do you need?** (selected from the treatment list)
+2. **WhatsApp number** (with country code)
 
-**Details go via WhatsApp:** Form fields are composed locally in your browser to pre-fill a direct WhatsApp message to BanyanSutra Bengaluru (`+91 78146 81855`) with a locally generated Reference ID (`BS-BLR-2026-XXX`). Nothing is uploaded to this website; your details are sent via WhatsApp only when you choose to open and send the message.
+**Details go via WhatsApp:** Form fields are composed locally in your browser to pre-fill a direct WhatsApp message to BanyanSutra Bengaluru (`+91 78146 81855`), which also prompts for where you are writing from, how many family members will travel, and your preferred timeline. Nothing is uploaded to this website; your details are sent via WhatsApp only when you choose to open and send the message.
 
-**Medical files are not sent through the form:** Please do not paste or attach medical scans or reports in the website form. Scans and medical reports are shared securely directly on WhatsApp once your conversation with Alok begins.
+**Medical files are not sent through the form:** Please do not paste or attach medical scans or reports in the website form. Scans and medical reports are shared directly on WhatsApp once your conversation with Alok begins.
 
 ## 3. How Medical Scans & Travel Documents Are Used
 
-1. **Hospital Estimate Review:** Clinical scans and medication lists shared by you on WhatsApp are forwarded exclusively to the International Desk and designated specialist surgeons at three shortlisted NABH- or JCI-accredited Bengaluru hospitals.
-2. **Visa Invitation Letters (VIL):** Passport bio pages are forwarded solely to your chosen hospital's international desk to issue official Visa Invitation Letters for the patient and up to two family attendants, and (if requested) to assist with current FRRO paperwork after arrival.
-3. **Recovery Logistics:** Only non-clinical logistical details (arrival dates, wheelchair needs, companion count) are shared with airport pickup drivers or recovery stay providers.
+1. **Hospital Estimate Review:** Medical scans and medication lists shared by you on WhatsApp are forwarded exclusively to the International Desk and designated specialist surgeons at shortlisted NABH- or JCI-approved Bengaluru hospitals.
+2. **Visa Invitation Letters (VIL):** Passport bio pages are forwarded solely to your chosen hospital's international desk to issue official Visa Invitation Letters for you and up to two family members travelling with you, and (if requested) to assist with current FRRO paperwork after arrival.
+3. **Recovery Logistics:** Only non-medical travel details (arrival dates, wheelchair needs, number of family members travelling) are shared with airport pickup drivers or recovery stay providers.
 
 ## 4. Third-Party Web Fonts (Google Fonts)
 
@@ -43,5 +40,5 @@ For our internal `/admin` dashboard, the security audit log records the timestam
 
 ## 6. Inquiry Record Retention & Deletion Rights (India DPDP Act 2023 Aligned)
 
-- **Retention Period:** `[TO CONFIRM]` — Active family inquiry files and scans are kept only as long as needed for pre-travel coordination, your Bengaluru stay, and post-return follow-up, subject to the confirmed retention schedule.
-- **Deletion Requests:** You may message `Delete my records` along with your Reference ID (`BS-BLR-2026-XXX`) to `+91 78146 81855` on WhatsApp at any time. BanyanSutra will remove your scans, passport copies, and contact details from our working archive and confirm completion.
+- **Retention Period:** `[TO CONFIRM]` — Active family inquiry files and scans are kept only as long as needed for trip planning, your Bengaluru stay, and check-in after you go home, subject to the confirmed retention schedule.
+- **Deletion Requests:** You may message `Delete my records` to `+91 78146 81855` on WhatsApp at any time. BanyanSutra will remove your scans, passport copies, and contact details from our working archive and confirm completion.

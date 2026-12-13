@@ -36,7 +36,7 @@ export function HospitalTrustSection() {
                 >
                   <img
                     src={logo.url}
-                    alt={logo.alt || 'Accredited hospital logo'}
+                    alt={logo.alt || 'Approved hospital logo'}
                     loading="lazy"
                     className="h-10 sm:h-12 w-auto max-w-[150px] object-contain grayscale opacity-80 hover:opacity-100 transition-opacity"
                   />
@@ -44,11 +44,6 @@ export function HospitalTrustSection() {
               ))}
             </ul>
           )}
-
-          <p className="text-[14px] md:text-[14.5px] leading-[1.6] text-[var(--muted)] pt-1">
-            Hospital names and surgeon profiles are shared in your personal estimates. We do not
-            publish them publicly until a formal partnership is confirmed.
-          </p>
         </div>
       </div>
     </section>

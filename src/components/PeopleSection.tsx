@@ -1,12 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { BanyanSutraLogoMark } from './BanyanSutraIcons';
 import { buildWhatsAppLink, publishedContent, siteConfig } from '../config/siteConfig';
 
 export function PeopleSection() {
+  const { advisor, ownerNote, photos, meetAlok } = publishedContent;
+  const photoUrl = photos.advisor.url.trim() || meetAlok.alok_photo.url.trim();
+  const photoAlt =
+    photos.advisor.alt.trim() ||
+    meetAlok.alok_photo.alt.trim() ||
+    `${advisor.name} at the Bengaluru planning help desk`;
+
   const [imgError, setImgError] = useState(false);
-  const { advisor, ownerNote, photos } = publishedContent;
-  const hasPhoto = Boolean(photos.advisor.url) && !imgError;
+  useEffect(() => {
+    setImgError(false);
+  }, [photoUrl]);
+
+  const hasPhoto = Boolean(photoUrl) && !imgError;
   const showOwnerNote = ownerNote.show && ownerNote.text.trim().length > 0;
   const messageAdvisorUrl = buildWhatsAppLink(siteConfig.whatsappMessages.messageAdvisor);
 
@@ -22,8 +32,8 @@ export function PeopleSection() {
             <div className="rounded-[20px] overflow-hidden border border-[var(--sand)] bg-[var(--sand)]/35 aspect-[4/3]">
               {hasPhoto ? (
                 <img
-                  src={photos.advisor.url}
-                  alt={photos.advisor.alt || `${advisor.name} at the Bengaluru concierge desk`}
+                  src={photoUrl}
+                  alt={photoAlt}
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover"
                 />
@@ -43,7 +53,7 @@ export function PeopleSection() {
               id="people-heading"
               className="font-serif font-medium text-[30px] md:text-[40px] leading-[1.18] tracking-[-0.015em] text-[var(--green)]"
             >
-              Someone who will reply
+              Meet {advisor.name}
             </h2>
 
             <p className="text-[18px] font-medium text-[var(--ink)]">{advisor.name}</p>

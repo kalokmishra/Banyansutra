@@ -18,6 +18,8 @@ export function StartSection({
   const {
     form_title,
     form_subtitle,
+    form_treatment_label,
+    form_phone_placeholder,
     whatsapp_prefill_template,
     whatsapp_prefill_presence,
   } = publishedContent.startForm;
@@ -40,14 +42,14 @@ export function StartSection({
     const normalizedPhone = cleanedPhone.replace(/[\s+().-]/g, '');
 
     if (!cleanedProcedure) {
-      setError('Please choose a procedure.');
+      setError('Please choose a treatment.');
       setPrepared(null);
       return;
     }
 
     if (!/^\d{8,15}$/.test(normalizedPhone)) {
       setError(
-        'Please enter a valid WhatsApp number with country code (8 to 15 digits, e.g. +44 7700 900123).'
+        'Please enter a valid WhatsApp number with country code (8 to 15 digits, e.g. +254 700 000 000 or +44 7700 900123).'
       );
       setPrepared(null);
       return;
@@ -80,7 +82,7 @@ export function StartSection({
 
   return (
     <section id="start" aria-labelledby="start-heading" className="scroll-mt-20">
-      <div className="max-w-[1120px] mx-auto px-5 md:px-8 pt-14 pb-20 md:py-[72px]">
+      <div className="max-w-[1120px] mx-auto px-5 md:px-8 pt-14 pb-[100px] md:py-[72px] print:pb-[100px]">
         <div className="max-w-[660px] rounded-[20px] border border-[var(--sand)] bg-white p-6 sm:p-8 md:p-10">
           <h2
             id="start-heading"
@@ -102,7 +104,7 @@ export function StartSection({
               className="mt-5 rounded-[14px] border border-[var(--green)]/30 bg-[#EEF5F0] p-4 space-y-2.5"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="text-[14.5px] font-medium text-[var(--green)]">
+                <p className="min-w-0 flex-1 break-words text-[14.5px] font-medium text-[var(--green)]">
                   Banyan Presence added — your WhatsApp message will include this request
                 </p>
                 {onChangeIncludePresence && (
@@ -116,7 +118,7 @@ export function StartSection({
                   </button>
                 )}
               </div>
-              <p className="text-[13.5px] leading-[1.5] text-[#37463F]">
+              <p className="text-[13.5px] leading-[1.5] text-[#37463F] break-words">
                 &ldquo;{whatsapp_prefill_presence}&rdquo;
               </p>
               <a
@@ -125,7 +127,7 @@ export function StartSection({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--green)] underline underline-offset-4 hover:text-[var(--green-hover)]"
               >
-                <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
+                <MessageCircle size={15} strokeWidth={2} aria-hidden="true" className="shrink-0" />
                 <span>Or open WhatsApp now about Banyan Presence</span>
               </a>
             </div>
@@ -137,7 +139,7 @@ export function StartSection({
                 htmlFor="start-procedure"
                 className="block text-[15px] font-medium text-[var(--ink)] mb-1.5"
               >
-                Procedure
+                {form_treatment_label}
               </label>
               <select
                 id="start-procedure"
@@ -167,7 +169,7 @@ export function StartSection({
                 required
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="e.g. +44 7700 900123 or +1 415 555 0198"
+                placeholder={form_phone_placeholder}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full min-h-[48px] px-4 py-2.5 rounded-[12px] border border-[var(--sand)] bg-[var(--bg)] text-[16px] text-[var(--ink)] placeholder:text-[var(--muted)] scroll-mb-28"
@@ -241,9 +243,7 @@ export function StartSection({
             .
           </p>
           <p className="mt-3 text-[13.5px] leading-[1.6] text-[var(--muted)]">
-            BanyanSutra is a non-clinical concierge desk. We do not provide medical advice,
-            diagnosis, clinical clearance, or treatment. Clinical decisions and billing are
-            delivered by licensed physicians at accredited partner hospitals.
+            {siteConfig.footer.disclaimer}
           </p>
         </div>
       </div>

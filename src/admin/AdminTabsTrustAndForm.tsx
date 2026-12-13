@@ -218,7 +218,7 @@ export function StartFormTab({ draft, onChange }: TabProps) {
   return (
     <div className="space-y-5">
       <p className="text-[14.5px] text-[var(--muted)]">
-        Controls the 2-field &quot;Send my scans&quot; form (Procedure + WhatsApp number) and the pre-filled WhatsApp message.
+        Controls the 2-field &quot;Send my scans&quot; form (Treatment + WhatsApp number) and the pre-filled WhatsApp message.
       </p>
 
       <div>
@@ -249,6 +249,36 @@ export function StartFormTab({ draft, onChange }: TabProps) {
         />
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="form-treatment-label" className={labelCls}>
+            Treatment dropdown label (form_treatment_label)
+          </label>
+          <input
+            id="form-treatment-label"
+            type="text"
+            maxLength={140}
+            value={startForm.form_treatment_label}
+            onChange={(e) => updateStartForm({ form_treatment_label: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="form-phone-placeholder" className={labelCls}>
+            WhatsApp placeholder example (form_phone_placeholder)
+          </label>
+          <input
+            id="form-phone-placeholder"
+            type="text"
+            maxLength={160}
+            value={startForm.form_phone_placeholder}
+            onChange={(e) => updateStartForm({ form_phone_placeholder: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+      </div>
+
       <div>
         <label htmlFor="wa-prefill-template" className={labelCls}>
           WhatsApp pre-fill template (whatsapp_prefill_template)
@@ -265,7 +295,7 @@ export function StartFormTab({ draft, onChange }: TabProps) {
         />
         <p className="mt-1 text-[13px] text-[var(--muted)]">
           Use <code className="font-mono">[Procedure]</code> and{' '}
-          <code className="font-mono">[number]</code> placeholders to insert the visitor&apos;s selected procedure and WhatsApp number.
+          <code className="font-mono">[number]</code> placeholders to insert the visitor&apos;s selected treatment and WhatsApp number.
         </p>
       </div>
 
@@ -412,7 +442,7 @@ export function HospitalTrustTab({ draft, onChange }: TabProps) {
   return (
     <div className="space-y-6">
       <p className="text-[14.5px] text-[var(--muted)]">
-        Shown directly below the Ballpark Guide section. When no logos are uploaded, the logo row stays completely hidden on the public website.
+        Controls the &quot;Where estimates come from&quot; section. When no logos are uploaded, the logo row stays completely hidden on the public website.
       </p>
 
       <div>

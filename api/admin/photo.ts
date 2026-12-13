@@ -166,7 +166,7 @@ export async function handlePhoto(
         ...draft.meetAlok,
         alok_photo: {
           url: blob.url,
-          alt: parsed.data.alt || `${draft.meetAlok.alok_name}, patient concierge in Bengaluru`,
+          alt: parsed.data.alt || `${draft.meetAlok.alok_name}, planning help desk in Bengaluru`,
         },
       },
     };

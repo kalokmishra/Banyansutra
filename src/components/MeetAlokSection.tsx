@@ -1,11 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { publishedContent } from '../config/siteConfig';
 
 export function MeetAlokSection() {
-  const [imgError, setImgError] = useState(false);
   const { alok_photo, alok_name, alok_headline, alok_bio, alok_subtext } =
     publishedContent.meetAlok;
-  const hasPhoto = Boolean(alok_photo.url) && !imgError;
+  const photoUrl = alok_photo.url.trim() || publishedContent.photos.advisor.url.trim();
+  const photoAlt =
+    alok_photo.alt.trim() ||
+    publishedContent.photos.advisor.alt.trim() ||
+    `${alok_name}, based in Bengaluru`;
+
+  const [imgError, setImgError] = useState(false);
+  useEffect(() => {
+    setImgError(false);
+  }, [photoUrl]);
+
+  const hasPhoto = Boolean(photoUrl) && !imgError;
   const initial = alok_name.trim().charAt(0).toUpperCase() || 'A';
 
   return (
@@ -19,8 +29,8 @@ export function MeetAlokSection() {
           <div className="w-[120px] h-[120px] rounded-full overflow-hidden border border-[var(--sand)] bg-[var(--sand)]/55 shrink-0 flex items-center justify-center">
             {hasPhoto ? (
               <img
-                src={alok_photo.url}
-                alt={alok_photo.alt || `${alok_name}, based in Bengaluru`}
+                src={photoUrl}
+                alt={photoAlt}
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover"
               />

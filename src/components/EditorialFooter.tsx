@@ -8,7 +8,7 @@ interface EditorialFooterProps {
 
 export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
   return (
-    <footer className="border-t border-[var(--sand)] bg-[var(--bg)] pb-24 md:pb-12">
+    <footer className="border-t border-[var(--sand)] bg-[var(--bg)] pb-[100px] md:pb-12 print:pb-[100px]">
       <div className="max-w-[1120px] mx-auto px-5 md:px-8 pt-10 md:pt-12 space-y-6">
         <div className="flex items-center gap-3">
           <BanyanSutraLogoMark className="w-9 h-9 shrink-0" />
@@ -34,19 +34,19 @@ export function EditorialFooter({ onOpenDocument }: EditorialFooterProps) {
             onClick={() => onOpenDocument('fiduciary')}
             className="min-h-[44px] inline-flex items-center text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/45 hover:decoration-[var(--green)] cursor-pointer transition-colors"
           >
-            Non-Clinical Terms &amp; Fee Charter
+            Terms &amp; How Fees Work
           </button>
           <button
             type="button"
             onClick={() => onOpenDocument('checklist')}
             className="min-h-[44px] inline-flex items-center text-[var(--green)] underline underline-offset-4 decoration-[var(--green)]/45 hover:decoration-[var(--green)] cursor-pointer transition-colors"
           >
-            Patient Pre-Travel Checklist
+            Before You Travel Checklist
           </button>
         </div>
 
         <p className="pt-4 border-t border-[var(--sand)] text-[13.5px] text-[var(--muted)]">
-          © {siteConfig.brand.copyrightYear} {siteConfig.brand.name}
+          © {siteConfig.brand.copyrightYear} {siteConfig.brand.name} — Treatment in India, Planned For You
         </p>
       </div>
     </footer>

@@ -48,6 +48,9 @@ export const DEFAULT_CONTENT: SiteContent = {
     flightsDate: '[DATE]',
 
     writtenPricingConfirmed: false,
+    cost_section_title: 'What it costs your family',
+    cost_section_subtitle:
+      'Treatment in Bengaluru usually costs much less than in the US or UK. Here are simple examples.',
   },
 
   accreditation: {
@@ -70,16 +73,16 @@ export const DEFAULT_CONTENT: SiteContent = {
       },
       {
         id: 'check-accreditation',
-        question: 'How do I check that a hospital is accredited?',
+        question: 'How do I check that a hospital is approved?',
         answer:
-          "Each partner hospital's accreditation can be checked on the NABH or JCI public list. We will show you the listing.",
+          "Each partner hospital's NABH or JCI approval can be checked on the NABH or JCI public list. We will show you the listing.",
         lastReviewed: '[DATE]',
       },
       {
         id: 'pay-anything',
         question: 'Do I pay anything to receive the estimates?',
         answer:
-          'No. You pay nothing to BanyanSutra. You pay the hospital directly at its international billing desk.',
+          'No. Planning is free to you. You pay the hospital directly at its international billing desk.',
         lastReviewed: '[DATE]',
       },
     ],
@@ -164,7 +167,7 @@ export const publishedContent: SiteContent = resolvePublishedContent(generatedCo
 export const siteConfig = {
   brand: {
     name: 'BanyanSutra',
-    subLabel: 'Patient Concierge Desk, Bengaluru',
+    subLabel: 'Planning Help Desk, Bengaluru',
     advisorName: publishedContent.advisor.name,
     whatsappNumber: publishedContent.contact.whatsappNumber,
     whatsappDisplay: publishedContent.contact.whatsappDisplay,
@@ -191,21 +194,21 @@ export const siteConfig = {
         icon: 'scans',
         title: 'Send your scans',
         sentence:
-          'Share your MRI, X-ray, or dental scan on WhatsApp. Nothing is uploaded to this website.',
+          'Share your MRI, X-ray, or reports on WhatsApp. Nothing is uploaded to this website.',
       },
       {
         number: '02',
         icon: 'estimates',
         title: 'Receive written estimates',
         sentence:
-          "Usually within 24–48 hours, you get estimates from three Bengaluru hospitals, each issued by the hospital's billing desk.",
+          'Usually within 24–48 hours, you get estimates from Bengaluru hospitals. Each estimate is issued in writing by the hospital.',
       },
       {
         number: '03',
         icon: 'surgeon',
         title: 'Talk to the surgeon first',
         sentence:
-          'A 15-minute video call with the operating surgeon, where the hospital allows it. Your family can join. You decide whether to travel.',
+          'A video call with the operating surgeon, where the hospital allows it. Your family can join. You decide whether to travel.',
       },
     ] as HowItWorksStep[],
     afterNote: 'Visa invitation and airport help are arranged after you decide to go ahead.',
@@ -232,7 +235,7 @@ export const siteConfig = {
 
   footer: {
     disclaimer:
-      'BanyanSutra is a non-clinical concierge desk. We do not provide medical advice, diagnosis, clinical clearance, or treatment. We never handle patient funds. Clinical decisions and billing are delivered by licensed physicians at accredited partner hospitals.',
+      'BanyanSutra is a planning help desk. We are not doctors. We do not give medical advice, diagnosis, or treatment. Doctors and hospitals decide treatment and billing.',
   },
 };
 

@@ -24,6 +24,7 @@ export default function App() {
   const [activeDoc, setActiveDoc] = useState<LegalDocumentKey | null>(null);
   const [includePresence, setIncludePresence] = useState(false);
   const [heroOutOfView, setHeroOutOfView] = useState(false);
+  const [pricingInView, setPricingInView] = useState(false);
   const [startInView, setStartInView] = useState(false);
 
   const isAdminRoute =
@@ -34,6 +35,7 @@ export default function App() {
     if (typeof IntersectionObserver === 'undefined') return;
 
     const heroEl = document.getElementById('top');
+    const pricingEl = document.getElementById('pricing');
     const startEl = document.getElementById('start');
 
     const heroObserver = heroEl
@@ -45,20 +47,31 @@ export default function App() {
         )
       : null;
 
+    const pricingObserver = pricingEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            setPricingInView(entry.isIntersecting);
+          },
+          { threshold: 0.05 }
+        )
+      : null;
+
     const startObserver = startEl
       ? new IntersectionObserver(
           ([entry]) => {
             setStartInView(entry.isIntersecting);
           },
-          { threshold: 0.15 }
+          { threshold: 0.05 }
         )
       : null;
 
     if (heroEl && heroObserver) heroObserver.observe(heroEl);
+    if (pricingEl && pricingObserver) pricingObserver.observe(pricingEl);
     if (startEl && startObserver) startObserver.observe(startEl);
 
     return () => {
       heroObserver?.disconnect();
+      pricingObserver?.disconnect();
       startObserver?.disconnect();
     };
   }, [isAdminRoute]);
@@ -78,7 +91,7 @@ export default function App() {
   }
 
   const sendScansUrl = buildWhatsAppLink(siteConfig.whatsappMessages.sendScans);
-  const showMobileBar = heroOutOfView && !startInView;
+  const showMobileBar = heroOutOfView && !pricingInView && !startInView;
 
   const scrollToStart = () => {
     const startEl = document.getElementById('start');
@@ -109,9 +122,9 @@ export default function App() {
       <main id="main-content" className="flex-1">
         <HeroSection />
         <HowItWorksSection />
-        <CostSection />
         <HospitalTrustSection />
         <HealingSection />
+        <CostSection />
         <FaqSection />
         <MeetAlokSection />
         <PeopleSection />
@@ -129,7 +142,7 @@ export default function App() {
       <EditorialFooter onOpenDocument={setActiveDoc} />
 
       {showMobileBar && (
-        <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--bg)]/95 backdrop-blur-sm border-t border-[var(--sand)] px-5 py-3">
+        <div className="md:hidden print:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--bg)]/95 backdrop-blur-sm border-t border-[var(--sand)] px-5 py-3">
           <a
             href={sendScansUrl}
             target="_blank"

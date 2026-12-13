@@ -1,11 +1,26 @@
 # BanyanSutra — Changelog
 
-## Latest — Collapsible "Banyan Planning" & "Banyan Presence" Cards, Details Modal & Pricing Admin Tab
+## Latest — Simple-English Sweep, Price Estimates Placement, Sticky Bar & Print Fixes, and 6 New Admin Fields
+
+### Simple-English Copy & Section Refinements Across the Entire Site
+- **Hero (`#top`):** Updated fee line to `"Planning is free to you. You pay the hospital directly."`, deleted `"Accreditation list is being updated..."` so only the single line `"We request estimates only from NABH / JCI-approved hospitals in Bengaluru."` remains, removed `"three"` from `"Bengaluru hospitals"`, and made both lines editable from `/admin` (**Hero & tagline** tab).
+- **Your journey in 4 steps (`#how-it-works`):** Simplified Step 1 (`"MRI, X-ray, or reports"`), Step 2 (`"Each estimate is issued in writing by the hospital."`), Step 3 (`"A video call"`), and Step 4 bullet 1 (`"Airport pickup can be arranged with Banyan Presence."`), plus simplified discharge/follow-up wording.
+- **Where estimates come from (`#hospitals`):** Removed the second `"Hospital names and surgeon profiles..."` paragraph so only the single clean paragraph remains.
+- **Healing, Not Just Treatment (`#healing`):** Replaced `"food your family can eat"` with `"familiar food"`, `"discharge summary"` with `"hospital papers after treatment"`, and `"follow-up call"` with `"check-in after you go home"`.
+- **Price Estimates (`#cost`):** Replaced every instance of US-slang rough-estimate terminology across the entire codebase with **`Price Estimates`** / **`What it costs your family`** (`"Treatment in Bengaluru usually costs much less than in the US or UK. Here are simple examples."`), removed the confusing `"6% to 18%"` percentage sentence, moved `<CostSection />` directly below `<HealingSection />` (between **Healing** and **Pricing**), and renamed the Admin tab to **Price Estimates**.
+- **Meet Alok (`#meet-alok` & `#people`):** Changed the `#people` heading from `"Someone who will reply"` to **`"Meet Alok"`**, updated Alok's bio ending to `"until you are home and recovering."`, added cross-fallback between `meetAlok.alok_photo` and `photos.advisor` (with `"A"` fallback only when no photo is uploaded), and expanded `vercel.json` CSP `img-src` for Vercel Blob domains.
+- **Collapsible Pricing Cards (`#pricing`):** Added smooth CSS grid-row height, opacity, visibility, and subtle slide transitions when toggling between **Banyan Planning** and **Banyan Presence** (both start collapsed on load; expanding one folds the other). Fixed desktop tooltip alignment and row flex-wrap (`min-w-0 flex-1 break-words`) so `"Banyan Presence"` never clips horizontally, and updated Card 1's collapsed line to `"Best for families who already have someone in Bengaluru."`.
+- **Send my scans form (`#start`), Sticky Bar, Footer & Print/PDF:** Updated treatment dropdown label to `"What treatment do you need?"` and WhatsApp placeholder to `"e.g. +254 700 000 000 (Kenya) or +44 7700 900123 (UK)"` (both editable in `/admin`). Updated the sticky mobile `"Send my scans"` bar to hide whenever `#pricing` OR `#start` is in view and added `print:hidden` plus `100px` bottom padding (`pb-[100px]`, `@media print`) so it never overlaps Pricing, Form, or Footer on mobile or PDF exports. Simplified the disclaimer (`"BanyanSutra is a planning help desk. We are not doctors..."`), updated footer copyright to `© 2026 BanyanSutra — Treatment in India, Planned For You`, and renamed legal links to `"Before You Travel Checklist"` and `"Terms & How Fees Work"`.
+- **6 New Backward-Compatible Admin Fields:** `cost.cost_section_title`, `cost.cost_section_subtitle`, `hero.hero_no_fee_line`, `hero.hero_hospital_line`, `startForm.form_treatment_label`, and `startForm.form_phone_placeholder`.
+
+---
+
+## Previous — Collapsible "Banyan Planning" & "Banyan Presence" Cards, Details Modal & Pricing Admin Tab
 
 ### Collapsible 2-Card Pricing & Presence Section (`#pricing`)
-- Added `src/components/PricingSection.tsx` directly above `#start` (`StartSection`) and removed the redundant standalone `"No fee to you"` paragraph from `src/components/CostSection.tsx` (preserving the Ballpark Guide and `"See the details"` disclosure).
-- Implemented mutually exclusive collapsible cards where expanding one automatically folds the other, and each collapsed row displays only a clean single-line summary (`"Banyan Planning — Best for families who have someone in Bengaluru."` and `"Banyan Presence — Recommended for families coming from abroad with no one in Bengaluru."`).
-- Built **Card 1 — Banyan Planning (White)** (`Free To You`, 4 bullets, `(i)` hover/tap tooltip explaining hospital facilitation fee, `"Send My Scans — Free"` CTA scrolling to `#start`) and **Card 2 — Banyan Presence (Light Green, Highlighted)** (`"Most Families Choose This"` badge, `"Optional • From ₹35,000"`, warm companionable language, 5 bullets, `(i)` and desktop hover tooltip on `"See Details & Add Presence"`).
+- Added `src/components/PricingSection.tsx` directly above `#start` (`StartSection`) and removed the redundant standalone `"No fee to you"` paragraph from `src/components/CostSection.tsx`.
+- Implemented mutually exclusive collapsible cards where expanding one automatically folds the other, and each collapsed row displays only a clean single-line summary.
+- Built **Card 1 — Banyan Planning (White)** (`Free To You`, 4 bullets, `(i)` hover/tap tooltip, `"Send My Scans — Free"` CTA scrolling to `#start`) and **Card 2 — Banyan Presence (Light Green, Highlighted)** (`"Most Families Choose This"` badge, `"Optional • From ₹35,000"`, warm companionable language, 5 bullets, `(i)` and desktop hover tooltip on `"See Details & Add Presence"`).
 
 ### Presence Full Details Modal / Mobile Bottom Sheet & WhatsApp Prefill Flow
 - Kept all detailed pricing tiers (Small Family ₹35,000 / Large Family ₹50,000 for up to 7 days, extra-day rates, 7-day advance payment via bank transfer / UPI / Wise), actual-cost exclusions (cabs, hotel, food, hospital bill with receipts & no markup), and service-ending boundaries strictly inside the scrollable **"Banyan Presence — Full Details"** modal (bottom sheet on mobile; closes via `Escape`, backdrop click, or `X`).
@@ -21,45 +36,22 @@
 
 ### Brand Positioning, Hero Healing Line & Metadata
 - Updated the official brand line across Hero and HTML metadata (`index.html` `<title>`, `<meta name="description">`, Open Graph, and Twitter cards) to **`BanyanSutra — Treatment in India, Planned For You`**.
-- Added Admin-editable `hero_brand_line`, `hero_healing_line` (calm italic serif below H1), and `hero_subtext` in the new **Hero & tagline** (`/admin`) tab, and loaded italic `Newsreader` font weights in `index.html`.
+- Added Admin-editable `hero_brand_line`, `hero_healing_line` (calm italic serif below H1), and `hero_subtext` in the **Hero & tagline** (`/admin`) tab, and loaded italic `Newsreader` font weights in `index.html`.
 
 ### "Healing, Not Just Treatment" Section & Step 4 Healing Language
 - Added `src/components/HealingSection.tsx` directly below `"Where estimates come from"` with centered heading/subtitle, optional wide banner image (`healing_section_image`, hidden when empty, uploaded via Vercel Blob slot `healingBanner`), and 3 responsive recovery & family support cards with calm icon pickers—all editable in the **Healing section** Admin tab.
 - Updated `HowItWorksSection.tsx` to **"Your journey in 4 steps"** and added Step 4 (**`"Arrive, heal, and fly home with support"`**) with 5 concise, Admin-editable bullets in the **Step 4** Admin tab.
 
-### "Meet Alok" Trust Card, Hospital Trust Placeholder & Shortened 2-Field Form
-- Added `src/components/MeetAlokSection.tsx` directly above `"Message Alok on WhatsApp"` (`PeopleSection.tsx`) with a 120px circular portrait (or `"A"` initial fallback when empty), responsive mobile stacking, and full editing + photo upload (`alok`) in the **Meet Alok** Admin tab.
-- Added `src/components/HospitalTrustSection.tsx` (**"Where estimates come from"**) directly below the Ballpark Guide (`CostSection.tsx`) with Admin-editable copy, optional grayscale `hospital_logos` upload/removal (hidden when empty), and the muted disclosure that hospital names and surgeon profiles are shared privately in personal estimates until formal partnerships are confirmed.
-- Shortened `src/components/StartSection.tsx` to 2 required fields (`Procedure` with 5 focused orthopedic/other options + `WhatsApp number` with basic phone validation) while retaining existing config lists and auto-appending the 3 follow-up questions (`Where are you writing from?`, `How many family members will travel?`, `Preferred timeline?`) via an Admin-editable `whatsapp_prefill_template` in the **Send scans form** tab.
-- Updated `src/App.tsx` so the sticky mobile `"Send my scans"` bar hides automatically while `#start` is in view and never covers form fields at 375px width.
-- Added backward-compatible Zod defaults across `src/lib/contentSchema.ts` and `scripts/fetch-content.mjs` so older KV records automatically inherit all new section defaults, verified by 20 passing Vitest tests (`tests/content.test.ts`, `tests/auth.test.ts`).
+### "Meet Alok" Trust Card, Hospital Trust Section & Shortened 2-Field Form
+- Added `src/components/MeetAlokSection.tsx` directly above `#people` with a 120px circular portrait (or `"A"` initial fallback when empty), responsive mobile stacking, and full editing + photo upload (`alok`) in the **Meet Alok** Admin tab.
+- Added `src/components/HospitalTrustSection.tsx` (**"Where estimates come from"**) with Admin-editable copy and optional grayscale `hospital_logos` upload/removal (hidden when empty).
+- Shortened `src/components/StartSection.tsx` to 2 required fields (Treatment + WhatsApp number) while auto-appending the 3 follow-up questions (`Where are you writing from?`, `How many family members will travel?`, `Preferred timeline?`) via an Admin-editable `whatsapp_prefill_template` in the **Send scans form** tab.
 
 ---
 
-## Previous Release — Ballpark Cost Estimates, Brand Artwork & Passcode Admin CMS
+## Earlier Release — Price Estimates Mode, Brand Artwork & Passcode Admin CMS
 
-### Ballpark Cost Estimates Mode
-- Updated `src/lib/contentSchema.ts`, `src/components/CostSection.tsx`, and `src/admin/AdminTabsPrimary.tsx` so `#cost` displays clearly labeled **indicative ballpark ranges** (`$30,000 to $50,000` US self-pay vs. `$3,000 to $5,500` Bengaluru hospital and surgeon fees, including implant — about `6% to 18%`) immediately without requiring source citations, dates, or an INR/USD exchange rate first.
-- Never prints raw placeholders (`[SOURCE TO CONFIRM]`, `[DATE]`, `[RATE]`) on the public page; automatically upgrades each block to full source citations, dates, and FX rate details as soon as they are published via `/admin`.
-- Updated `validateForPublish` so the owner can publish ballpark dollar ranges immediately while still blocking invalid ranges (`low > high`, non-integer dollars), FX rates outside `50–150` when provided, future dates, missing verified dates on accreditation entries, and placeholder WhatsApp numbers.
-
-### Brand Emblem & Fine-Line Journey Icons
-- Cropped and processed the custom BanyanSutra banyan-and-sutra emblem (`/public/images/brand/banyansutra-emblem.png`) and all six fine-line icons (`/public/images/icons/{support,estimates,surgeon,visa,arrival,recovery}.png`) with clean transparent backgrounds.
-- Wired `BanyanSutraLogoMark` to the new emblem across the header, footer, advisor fallback card, and `/admin` pages, and updated `index.html` favicon and `apple-touch-icon` to match.
-- Wired `StepIcon` and `JourneyAccentIcon` in `HowItWorksSection.tsx`.
-
-### Passcode-Protected Admin Dashboard (`/admin`)
-- Simplified `/admin` authentication to a single `ADMIN_PASSCODE` Sensitive secret in Vercel (no authenticator app, QR code, or local setup script required), protected with timing-safe SHA-256 verification, rate limiting, `HttpOnly; Secure; SameSite=Strict` HMAC-signed session cookies, CSRF write headers, and 90-day IP-retained security audit logs.
-- Added Vercel KV / Upstash Redis content storage with 10-version publish history & rollback, Vercel Blob photo uploads, and build-time `scripts/fetch-content.mjs` + SSR prerendering (`scripts/prerender.mjs`).
-- Added a Vitest test suite (`tests/auth.test.ts`, `tests/content.test.ts`).
-
----
-
-## Earlier Release — Editorial Redesign & Hero Polish
-
-- Replaced the original 8-section homepage (~16,000 characters) with a calm, companionable editorial design (`#FAF9F6` cream canvas, Deep Banyan Green `#14532D`, warm terracotta accent `#B5562F`, `Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`).
-- Standardized every WhatsApp CTA and intake handoff through `buildWhatsAppLink(message)` in `src/config/siteConfig.ts` targeting `+91 78146 81855` (`917814681855`).
-- Added subtle fade-in (`heroFadeIn`) and soft hover shadow elevation to the hero image in `HeroSection.tsx`, disabled automatically under `prefers-reduced-motion: reduce`.
-- Added mobile sticky `"Send my scans"` button that appears only after `#top` scrolls out of view.
-- Hardened `vercel.json` with strict CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy`.
-- Standardized non-clinical terminology across UI, legal modal, and `docs/` (`surgeon-issued travel clearance coordinated by the hospital`, direct payment to hospital, no fee to patients).
+- Updated `src/lib/contentSchema.ts`, `src/components/CostSection.tsx`, and `src/admin/AdminTabsPrimary.tsx` so `#cost` displays clearly labeled **indicative price examples** (`$30,000 to $50,000` US self-pay vs. `$3,000 to $5,500` Bengaluru hospital and surgeon fees) immediately without requiring source citations, dates, or an INR/USD exchange rate first, automatically upgrading when sources are published via `/admin`.
+- Added the custom BanyanSutra emblem (`/public/images/brand/banyansutra-emblem.png`) and fine-line journey icons (`/public/images/icons/{support,estimates,surgeon,visa,arrival,recovery}.png`).
+- Simplified `/admin` authentication to `ADMIN_PASSCODE` with timing-safe SHA-256 verification, rate limiting, `HttpOnly; Secure; SameSite=Strict` signed session cookies, CSRF write headers, 90-day audit logs, Vercel KV / Upstash Redis content storage with 10-version history, and Vercel Blob image uploads.
+- Replaced the original homepage with a calm, companionable editorial design (`#FAF9F6` cream canvas, Deep Banyan Green `#14532D`, warm terracotta accent `#B5562F`, `Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`) and hardened `vercel.json` security headers.

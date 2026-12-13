@@ -24,6 +24,9 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     flightsOrigin: '[ORIGIN TO CONFIRM]',
     flightsDate: '[DATE]',
     writtenPricingConfirmed: false,
+    cost_section_title: 'What it costs your family',
+    cost_section_subtitle:
+      'Treatment in Bengaluru usually costs much less than in the US or UK. Here are simple examples.',
   },
   accreditation: {
     entries: [],
@@ -43,16 +46,16 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       },
       {
         id: 'check-accreditation',
-        question: 'How do I check that a hospital is accredited?',
+        question: 'How do I check that a hospital is approved?',
         answer:
-          "Each partner hospital's accreditation can be checked on the NABH or JCI public list. We will show you the listing.",
+          "Each partner hospital's NABH or JCI approval can be checked on the NABH or JCI public list. We will show you the listing.",
         lastReviewed: '[DATE]',
       },
       {
         id: 'pay-anything',
         question: 'Do I pay anything to receive the estimates?',
         answer:
-          'No. You pay nothing to BanyanSutra. You pay the hospital directly at its international billing desk.',
+          'No. Planning is free to you. You pay the hospital directly at its international billing desk.',
         lastReviewed: '[DATE]',
       },
     ],
@@ -70,11 +73,14 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     eyebrow: 'For families abroad, and NRIs caring for parents in India',
     heading: "Planning surgery far from home? You don't have to figure it out alone.",
     subline:
-      "Send your scans. Usually within 24–48 hours, you'll have written estimates from three Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
+      "Send your scans. Usually within 24–48 hours, you'll have written estimates from Bengaluru hospitals. Then speak with the surgeon, with your family on the call where the hospital allows it, before you book a flight.",
     hero_brand_line: 'BanyanSutra — Treatment in India, Planned For You',
     hero_healing_line:
       "We don't just plan treatment. We plan your healing — so you return home stronger than you left.",
     hero_subtext: 'For families abroad, and NRIs caring for parents in India',
+    hero_no_fee_line: 'Planning is free to you. You pay the hospital directly.',
+    hero_hospital_line:
+      'We request estimates only from NABH / JCI-approved hospitals in Bengaluru.',
   },
   contact: {
     whatsappNumber: '917814681855',
@@ -93,17 +99,19 @@ export const DEFAULT_PUBLISHED_CONTENT = {
   meetAlok: {
     alok_photo: {
       url: '',
-      alt: 'Alok, patient concierge in Bengaluru',
+      alt: 'Alok, planning help desk in Bengaluru',
     },
     alok_name: 'Alok',
     alok_headline: "Hi, I'm Alok, based in Bengaluru.",
     alok_bio:
-      'I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you fly back home. You will talk to me, not a call centre.',
+      'I personally collect your scans, get written estimates from Bengaluru hospitals, and stay on WhatsApp with your family until you are home and recovering. You will talk to me, not a call centre.',
     alok_subtext: 'Based in Bengaluru • Replies on WhatsApp in English',
   },
   startForm: {
     form_title: 'Send my scans',
     form_subtitle: 'Nothing is uploaded to this website. We will ask for scans on WhatsApp.',
+    form_treatment_label: 'What treatment do you need?',
+    form_phone_placeholder: 'e.g. +254 700 000 000 (Kenya) or +44 7700 900123 (UK)',
     whatsapp_prefill_template:
       'Hi Alok, I want estimates for [Procedure]. My WhatsApp is [number]. Could you also tell me: 1) Where are you writing from? 2) How many family members will travel? 3) Preferred timeline?',
     whatsapp_prefill_presence:
@@ -112,17 +120,17 @@ export const DEFAULT_PUBLISHED_CONTENT = {
   step4: {
     step4_title: 'Arrive, heal, and fly home with support',
     step4_items: [
-      'Airport pickup arranged',
+      'Airport pickup can be arranged with Banyan Presence.',
       'Help with hospital admission',
       'Stay coordination near hospital for family',
-      'Help collecting discharge summary & medicines',
-      'Follow-up call after you return home',
+      'Help collecting hospital papers after treatment & medicines',
+      'Check-in after you go home',
     ],
   },
   hospitalTrust: {
     hospital_section_title: 'Where estimates come from',
     hospital_section_text:
-      'We request written estimates from NABH / JCI-accredited hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
+      'We request written estimates from NABH / JCI-approved hospitals in Bengaluru. Exact hospital, surgeon and room options are shared in your written estimates after they review your scans.',
     hospital_logos: [],
   },
   healingSection: {
@@ -135,7 +143,7 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     },
     healing_card_1_title: 'Recovery, Not Just Surgery',
     healing_card_1_text:
-      'We plan your stay after discharge — quiet stay, physiotherapy, and food your family can eat.',
+      'We plan your stay after discharge — quiet stay, physiotherapy, and familiar food.',
     healing_card_1_icon: '🌿',
     healing_card_2_title: 'Family Stays Close',
     healing_card_2_text:
@@ -143,7 +151,7 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     healing_card_2_icon: '👨‍👩‍👧',
     healing_card_3_title: 'You Return Home Stronger',
     healing_card_3_text:
-      'We help collect discharge summary, medicines, and a follow-up call after you land home.',
+      'We help collect hospital papers after treatment, medicines, and a check-in after you go home.',
     healing_card_3_icon: '💪',
   },
   pricing: {
@@ -158,10 +166,10 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       'Help with medical visa letter',
     ],
     pricing_card1_footer:
-      'You pay ₹0 to BanyanSutra. You pay hospital directly. Hospital pays us a facilitation fee.',
-    pricing_card1_note: 'Best for families who have someone in Bengaluru.',
+      'You pay ₹0 to BanyanSutra. You pay hospital directly. The hospital pays us.',
+    pricing_card1_note: 'Best for families who already have someone in Bengaluru.',
     pricing_card1_tooltip:
-      'Planning is free. Hospital pays us a facilitation fee from their outreach budget. You never pay us for planning.',
+      'Planning is free to you. The hospital pays us from their outreach budget. You never pay us for planning.',
     pricing_card2_badge: 'Most Families Choose This',
     pricing_card2_title: 'Banyan Presence',
     pricing_card2_price_label: 'Optional • From ₹35,000',
@@ -171,16 +179,16 @@ export const DEFAULT_PUBLISHED_CONTENT = {
       "I'll be there with you at hospital admission & billing desk",
       "I'll be there with you at discharge & pharmacy",
       "I'll drop you at the airport for your flight home",
-      '30 days WhatsApp follow-up after you reach home',
+      '30 days WhatsApp check-in after you go home',
     ],
     pricing_card2_footer: 'Optional add-on. Most NRI families choose it for peace of mind.',
     pricing_card2_note: 'Recommended for families coming from abroad with no one in Bengaluru.',
     pricing_card2_tooltip:
       'Includes in-person support. Cabs & stay at actual cost. Click for full details.',
     presence_modal_title: 'Banyan Presence — Full Details',
-    presence_small_title: 'Small Family — Patient + 1 Attendant',
+    presence_small_title: 'Small Family — Patient + 1 family member travelling with you',
     presence_small_price: '₹35,000 for up to 7 days',
-    presence_large_title: 'Large Family — Patient + 2 to 4 Attendants',
+    presence_large_title: 'Large Family — Patient + 2 to 4 family members travelling with you',
     presence_large_price: '₹50,000 for up to 7 days',
     presence_extra_day:
       'Extra days beyond 7 days: ₹5,000 / day (Small Family) / ₹7,000 / day (Large Family)',
@@ -193,7 +201,7 @@ export const DEFAULT_PUBLISHED_CONTENT = {
     ],
     presence_ending: [
       'Banyan Presence (in-person) ends when we drop you at the airport for your flight home.',
-      'Banyan Planning (remote) ends 30 days after you reach home. Includes help with report review and one follow-up call with your doctor.',
+      'Banyan Planning (remote) ends 30 days after you reach home. Includes help with report review and one check-in call with your doctor after you go home.',
       'After 30 days, your Banyan journey is complete. You can always message us for your next visit.',
     ],
   },
@@ -220,6 +228,14 @@ const publishedReadSchema = z.object({
     flightsOrigin: z.string(),
     flightsDate: z.string(),
     writtenPricingConfirmed: z.boolean(),
+    cost_section_title: z
+      .string()
+      .min(1)
+      .default(DEFAULT_PUBLISHED_CONTENT.cost.cost_section_title),
+    cost_section_subtitle: z
+      .string()
+      .min(1)
+      .default(DEFAULT_PUBLISHED_CONTENT.cost.cost_section_subtitle),
   }),
   accreditation: z.object({
     entries: z.array(
@@ -278,6 +294,11 @@ const publishedReadSchema = z.object({
       .min(1)
       .default(DEFAULT_PUBLISHED_CONTENT.hero.hero_healing_line),
     hero_subtext: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.hero_subtext),
+    hero_no_fee_line: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.hero.hero_no_fee_line),
+    hero_hospital_line: z
+      .string()
+      .min(1)
+      .default(DEFAULT_PUBLISHED_CONTENT.hero.hero_hospital_line),
   }),
   contact: z.object({
     whatsappNumber: z.string().regex(/^[1-9]\d{7,14}$/),
@@ -302,6 +323,14 @@ const publishedReadSchema = z.object({
     .object({
       form_title: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.startForm.form_title),
       form_subtitle: z.string().min(1).default(DEFAULT_PUBLISHED_CONTENT.startForm.form_subtitle),
+      form_treatment_label: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.startForm.form_treatment_label),
+      form_phone_placeholder: z
+        .string()
+        .min(1)
+        .default(DEFAULT_PUBLISHED_CONTENT.startForm.form_phone_placeholder),
       whatsapp_prefill_template: z
         .string()
         .min(1)

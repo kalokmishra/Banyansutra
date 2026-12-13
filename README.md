@@ -1,6 +1,6 @@
 # BanyanSutra — Treatment in India, Planned For You
 
-Single-page React + TypeScript + Vite web application for BanyanSutra (Patient Concierge Desk, Bengaluru) with a passcode-protected admin dashboard (`/admin`) backed by Vercel Serverless Functions (`/api/admin/*`), Vercel KV (or Upstash Redis), and Vercel Blob.
+Single-page React + TypeScript + Vite web application for BanyanSutra (Planning Help Desk, Bengaluru) with a passcode-protected admin dashboard (`/admin`) backed by Vercel Serverless Functions (`/api/admin/*`), Vercel KV (or Upstash Redis), and Vercel Blob.
 
 ---
 
@@ -35,16 +35,16 @@ No setup script or authenticator app is needed—set `ADMIN_PASSCODE` directly i
 
 ## 3. Public Homepage Structure
 
-1. **Hero (`#top`)** — Brand tagline (`"BanyanSutra — Treatment in India, Planned For You"`), italic healing line, supporting copy, WhatsApp CTAs, `"No fee to you"` line, NABH/JCI public list links, and hero visual.
-2. **Your journey in 4 steps (`#how-it-works`)** — Steps 1–3 plus Step 4 (`"Arrive, heal, and fly home with support"`) with 5 Admin-editable bullets.
-3. **Ballpark Cost Guide (`#cost`)** — Clearly labeled indicative ballpark ranges that upgrade automatically to sourced benchmarks when citations & FX details are published in `/admin`.
-4. **Where estimates come from (`#hospitals`)** — Explains NABH/JCI Bengaluru estimates without inventing hospital names; optionally displays grayscale partner hospital logos once uploaded in `/admin`.
-5. **Healing, Not Just Treatment (`#healing`)** — Centered heading, optional wide banner image, and 3 post-discharge recovery & family support cards editable from `/admin`.
-6. **FAQ (`#faq`)** — 3 expandable plain-language questions managed in `/admin`.
-7. **Meet Alok (`#meet-alok`)** — Responsive trust card with circular 120px photo (or `"A"` initial fallback), headline, bio, and subtext editable in `/admin`.
-8. **Someone who will reply (`#people`)** — Direct WhatsApp CTA and optional owner note.
-9. **How BanyanSutra supports your family (`#pricing`)** — Collapsible 2-card accordion (**Banyan Planning** — Free to you; **Banyan Presence** — Optional from ₹35,000) where expanding one folds the other, collapsed rows show only `"Banyan Planning — Best for..."` and `"Banyan Presence — Recommended for..."`, hover/tap `(i)` tooltips clarify fees, and detailed Presence pricing & exclusions open inside a dedicated modal / mobile bottom sheet.
-10. **Send my scans (`#start`)** — Streamlined 2-field form (`Procedure` + `WhatsApp number`) that composes a pre-filled WhatsApp message from an Admin-editable template (automatically switching to `whatsapp_prefill_presence` if the visitor clicked **Add Banyan Presence**), with privacy link and non-clinical disclaimer.
+1. **Hero (`#top`)** — Brand tagline (`"BanyanSutra — Treatment in India, Planned For You"`), italic healing line, supporting copy, WhatsApp CTAs, `"Planning is free to you. You pay the hospital directly."`, single NABH / JCI-approved hospitals line, and hero visual.
+2. **Your journey in 4 steps (`#how-it-works`)** — Steps 1–3 (`MRI, X-ray, or reports`, written estimates issued by Bengaluru hospitals, video call with the surgeon) plus Step 4 (`"Arrive, heal, and fly home with support"`) with 5 Admin-editable bullets.
+3. **Where estimates come from (`#hospitals`)** — Explains NABH / JCI-approved Bengaluru hospitals without inventing hospital names; optionally displays grayscale partner hospital logos once uploaded in `/admin`.
+4. **Healing, Not Just Treatment (`#healing`)** — Centered heading, optional wide banner image, and 3 recovery & family support cards (familiar food, nearby stay, hospital papers after treatment, and check-in after you go home) editable from `/admin`.
+5. **What it costs your family — Price Estimates (`#cost`)** — Placed between Healing and Pricing; shows simple, clearly labeled indicative price examples that upgrade automatically to sourced figures when citations & FX details are published in `/admin`.
+6. **FAQ (`#faq`)** — 3 expandable plain-English questions managed in `/admin`.
+7. **Meet Alok (`#meet-alok`)** — Responsive trust card with circular 120px photo (cross-fallback with advisor photo, or `"A"` initial only if no photo is uploaded), headline, bio, and subtext editable in `/admin`.
+8. **Meet Alok — Direct WhatsApp (`#people`)** — Direct WhatsApp CTA (`"Message Alok on WhatsApp"`) and optional owner note.
+9. **How BanyanSutra supports your family (`#pricing`)** — Smooth CSS-animated collapsible 2-card accordion (**Banyan Planning** — Free to you; **Banyan Presence** — Optional from ₹35,000) where both cards start collapsed and expanding one folds the other. Collapsed rows show only `"Banyan Planning — Best for families who already have someone in Bengaluru."` and `"Banyan Presence — Recommended for families coming from abroad with no one in Bengaluru."`, hover/tap `(i)` tooltips clarify fees, and detailed Presence pricing & exclusions open inside a dedicated modal / mobile bottom sheet.
+10. **Send my scans (`#start`)** — Streamlined 2-field form (`"What treatment do you need?"` + `WhatsApp number` with Kenya/UK country-code placeholder) that composes a pre-filled WhatsApp message from an Admin-editable template (automatically switching to `whatsapp_prefill_presence` if the visitor clicked **Add Banyan Presence**), with privacy link and plain-English non-medical disclaimer. The sticky mobile `"Send my scans"` bar hides automatically while `#pricing` or `#start` is in view and is hidden in print/PDF output.
 
 ---
 
@@ -56,7 +56,7 @@ No setup script or authenticator app is needed—set `ADMIN_PASSCODE` directly i
 - [ ] Upload hospital logos in `Where estimates come from` only once formal hospital partnerships are signed.
 - [ ] Test WhatsApp links (`+91 78146 81855`) and the 2-field `#start` form on iOS, Android, and desktop.
 - [ ] Confirm inquiry record retention period (`[TO CONFIRM]`) in `docs/PRIVACY_AND_MEDICAL_DATA_POLICY.md` and `src/components/LegalDocumentModal.tsx`.
-- [ ] Review funding disclosure and non-clinical terms with legal counsel.
+- [ ] Review funding disclosure and non-medical terms with legal counsel.
 
 Full launch verification steps live in `docs/LAUNCH_CHECKLIST.md`.
 
@@ -68,7 +68,7 @@ Full launch verification steps live in `docs/LAUNCH_CHECKLIST.md`.
 2. Enter your `ADMIN_PASSCODE` and click **Sign in**.
 3. Edit any of the 15 tabs and click **Save draft**.
 4. Open **Publish & history**, review the changed sections, and click **Publish to live site** → **Confirm publish**.
-   - **Ballpark vs. sourced cost figures:** You can publish numeric ballpark ranges right away (they render on `#cost` clearly labeled as indicative ballpark estimates, with no placeholder strings shown). Whenever you add verified source names, non-future dates, and an INR/USD exchange rate (50–150), the homepage upgrades automatically to display full citations and FX details.
+   - **Indicative vs. sourced price estimates:** You can publish numeric price examples right away (they render on `#cost` clearly labeled as indicative price estimates, with no placeholder strings shown). Whenever you add verified source names, non-future dates, and an INR/USD exchange rate (50–150), the homepage upgrades automatically to display full citations and FX details.
    - Once accepted, Vercel triggers `VERCEL_DEPLOY_HOOK_URL`, runs `scripts/fetch-content.mjs`, and prerenders the updated static HTML in about a minute.
 5. **To revert:** In **Publish & history**, pick any of the last 10 published versions and click **Revert** → **Confirm revert**.
 6. **To change your passcode:** Update `ADMIN_PASSCODE` in **Vercel → Settings → Environment Variables**, trigger a redeploy, and click **Sign out all sessions** in `/admin`.
@@ -84,9 +84,9 @@ For a full tab-by-tab owner handbook, see `docs/ADMIN_OPERATIONS_GUIDE.md`.
 | `docs/ADMIN_OPERATIONS_GUIDE.md` | Setting up Vercel secrets, signing into `/admin`, managing all 15 tabs, uploading images, publishing, and rolling back |
 | `docs/LAUNCH_CHECKLIST.md` | End-to-end pre-launch verification checklist |
 | `docs/CHANGELOG.md` | Record of product, brand, content, and security changes |
-| `docs/CONTENT_STYLE_GUIDE.md` | Brand capitalisation, tone, plain-English rules, approved/banned phrases, and ballpark vs. sourced pricing guidelines |
-| `docs/VALUE_PROPOSITION.md` | Core value points, covered procedures, and owner verification status |
+| `docs/CONTENT_STYLE_GUIDE.md` | Brand capitalisation, tone, simple-English rules, approved/banned phrases, and Price Estimates guidelines |
+| `docs/VALUE_PROPOSITION.md` | Core value points, covered treatments, and owner verification status |
 | `docs/PRIVACY_AND_MEDICAL_DATA_POLICY.md` | Public privacy, WhatsApp scan handling, web fonts, and 90-day admin log retention (`BS-DOC-01`) |
-| `docs/NON_CLINICAL_TERMS_AND_FIDUCIARY_CHARTER.md` | Non-clinical boundary, hospital-funded facilitation disclosure, and direct-payment terms (`BS-DOC-02`) |
-| `docs/PATIENT_PRE_TRAVEL_CHECKLIST.md` | Family readiness guide for scans, visas, banking, BLR arrival, and discharge records (`BS-DOC-03`) |
+| `docs/NON_CLINICAL_TERMS_AND_FIDUCIARY_CHARTER.md` | Non-medical boundary, how fees work, and direct-payment terms (`BS-DOC-02`) |
+| `docs/PATIENT_PRE_TRAVEL_CHECKLIST.md` | Family Before You Travel Checklist for scans, visas, banking, BLR arrival, and hospital papers (`BS-DOC-03`) |
 | `docs/HOSPITAL_ESTIMATE_REQUEST_TEMPLATE.md` | Standardized brief sent to partner hospital international billing desks (`BS-OPS-01`) |

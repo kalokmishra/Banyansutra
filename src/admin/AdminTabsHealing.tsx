@@ -87,18 +87,48 @@ export function HeroHealingTab({ draft, onChange }: TabProps) {
         </p>
       </div>
 
-      <div className="pt-3 border-t border-[var(--sand)]">
-        <label htmlFor="hero-subline" className={labelCls}>
-          Supporting paragraph (hero.subline) — {hero.subline.length}/400
-        </label>
-        <textarea
-          id="hero-subline"
-          rows={3}
-          maxLength={400}
-          value={hero.subline}
-          onChange={(e) => updateHero({ subline: e.target.value })}
-          className={inputCls}
-        />
+      <div className="pt-3 border-t border-[var(--sand)] space-y-4">
+        <div>
+          <label htmlFor="hero-subline" className={labelCls}>
+            Supporting paragraph (hero.subline) — {hero.subline.length}/400
+          </label>
+          <textarea
+            id="hero-subline"
+            rows={3}
+            maxLength={400}
+            value={hero.subline}
+            onChange={(e) => updateHero({ subline: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="hero-no-fee-line" className={labelCls}>
+            Free planning note below buttons (hero_no_fee_line)
+          </label>
+          <input
+            id="hero-no-fee-line"
+            type="text"
+            maxLength={200}
+            value={hero.hero_no_fee_line}
+            onChange={(e) => updateHero({ hero_no_fee_line: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="hero-hospital-line" className={labelCls}>
+            Approved hospitals line (hero_hospital_line)
+          </label>
+          <input
+            id="hero-hospital-line"
+            type="text"
+            maxLength={240}
+            value={hero.hero_hospital_line}
+            onChange={(e) => updateHero({ hero_hospital_line: e.target.value })}
+            className={inputCls}
+          />
+        </div>
       </div>
     </div>
   );

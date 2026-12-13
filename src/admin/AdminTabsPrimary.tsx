@@ -40,7 +40,7 @@ export function CostTab({ draft, onChange }: TabProps) {
   const warnings = getCostWarnings(cost);
   const publishCheck = validateForPublish(draft);
   const fullySourced = isValidPublishedCost(cost);
-  const hasBallpark = hasDisplayableCostNumbers(cost);
+  const hasEstimates = hasDisplayableCostNumbers(cost);
 
   return (
     <div className="space-y-6">
@@ -49,13 +49,13 @@ export function CostTab({ draft, onChange }: TabProps) {
           Live public status:{' '}
           {fullySourced
             ? 'Shown on homepage with verified sources & exchange rate'
-            : hasBallpark
-              ? 'Shown on homepage as clearly labeled ballpark estimates (add sources, dates & FX rate anytime)'
+            : hasEstimates
+              ? 'Shown on homepage as Price Estimates (add sources, dates & FX rate anytime)'
               : 'Hidden until US and Bengaluru dollar ranges are entered'}
         </p>
         <p className="text-[15.5px] text-[var(--ink)]">
           {ratio
-            ? ratio.sentence
+            ? cost.cost_section_subtitle
             : 'Figures are being updated. Ask us on WhatsApp for current estimates.'}
         </p>
         {warnings.length > 0 && (
@@ -72,9 +72,38 @@ export function CostTab({ draft, onChange }: TabProps) {
         )}
       </div>
 
+      <div className="grid grid-cols-1 gap-4 pb-4 border-b border-[var(--sand)]">
+        <div>
+          <label htmlFor="cost-section-title" className={labelCls}>
+            Section heading (cost_section_title)
+          </label>
+          <input
+            id="cost-section-title"
+            type="text"
+            maxLength={160}
+            value={cost.cost_section_title}
+            onChange={(e) => updateCost({ cost_section_title: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+        <div>
+          <label htmlFor="cost-section-subtitle" className={labelCls}>
+            Section subtitle (cost_section_subtitle)
+          </label>
+          <textarea
+            id="cost-section-subtitle"
+            rows={2}
+            maxLength={320}
+            value={cost.cost_section_subtitle}
+            onChange={(e) => updateCost({ cost_section_subtitle: e.target.value })}
+            className={inputCls}
+          />
+        </div>
+      </div>
+
       <fieldset className="space-y-4">
         <legend className="font-serif text-[20px] font-medium text-[var(--green)]">
-          US self-pay benchmark (whole USD)
+          US self-pay estimate (whole USD)
         </legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
